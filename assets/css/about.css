@@ -71,28 +71,6 @@
 }
 
 
-.profile-placeholder {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border: 1px solid #eeeeee;
-  border-radius: 10px;
-
-  background: #fafafa;
-
-  color: #bbb;
-
-  font-size: 10px; /* 프로필 이미지 대체 문구 글씨 크기 */
-
-  letter-spacing: 1.2px;
-}
-
-
-
 /* =========================
    INTRO
 ========================= */
@@ -149,20 +127,9 @@
   border-top: 1px solid #eeeeee;
 }
 
-
-
 /* =========================
-   ABOUT THIS LOG
+   CATEGORIES
 ========================= */
-
-.about-log {
-  max-width: 520px;
-
-  margin: 0 auto;
-
-  text-align: center;
-}
-
 
 .section-label {
   margin-bottom: 20px;
@@ -176,34 +143,6 @@
   text-transform: uppercase;
 }
 
-
-.about-log h2 {
-  margin: 0 0 28px;
-
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
-
-  font-size: 28px; /* 기록을 남기는 이유 제목 크기 (현재 비활성화) */
-  font-weight: normal;
-}
-
-
-.about-log p {
-  margin: 0 0 22px;
-
-  color: #444;
-
-  font-size: 15px; /* About this log 본문 글씨 크기 (현재 비활성화) */
-  line-height: 2.05;
-}
-
-
-
-/* =========================
-   CATEGORIES
-========================= */
 
 .about-categories {
   max-width: 700px;
