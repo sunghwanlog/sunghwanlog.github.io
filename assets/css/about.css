@@ -76,7 +76,7 @@
 ========================= */
 
 .about-intro {
-  max-width: 500px;
+  max-width: 600px;
 
   margin: 42px auto 0;
 
@@ -105,6 +105,8 @@
 
   font-size: 22px; /* 삶의 시간은 생각보다 너무 빠르게 흐르고... 한글 소개글 크기 */
   line-height: 2;
+
+   word-break: keep-all;
 }
 
 
@@ -121,7 +123,7 @@
 .divider {
   max-width: 700px;
 
-  margin: 70px auto;
+  margin: 70px auto 50px;
 
   border: 0;
   border-top: 1px solid #eeeeee;
@@ -152,7 +154,7 @@
 
 
 .about-categories-header {
-  margin-bottom: 35px;
+  margin-bottom: 50px;
 
   text-align: center;
 }
@@ -268,7 +270,7 @@ footer {
 
 
   .divider {
-    margin: 55px auto;
+    margin: 55px auto 50px;
   }
 
 
