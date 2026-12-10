@@ -25,7 +25,7 @@
 
   color: #999;
 
-  font-size: 18px;
+  font-size: 22px; /* A PERSONAL ARCHIVE BY SUNGHWAN 글씨 크기 */
 
   letter-spacing: 1.3px;
 
@@ -41,7 +41,7 @@
     "Noto Serif KR",
     serif;
 
-  font-size: 52px;
+  font-size: 52px; /* SH's Archive 글씨 크기 */
   line-height: 1.2;
 
   font-weight: normal;
@@ -86,7 +86,7 @@
 
   color: #bbb;
 
-  font-size: 10px;
+  font-size: 10px; /* 프로필 이미지 대체 문구 글씨 크기 */
 
   letter-spacing: 1.2px;
 }
@@ -115,7 +115,7 @@
     Georgia,
     serif;
 
-  font-size: 28px;
+  font-size: 28px; /* A Finite, Fleeting Life 글씨 크기 */
   font-style: italic;
 }
 
@@ -125,7 +125,7 @@
 
   color: #999;
 
-  font-size: 22px;
+  font-size: 22px; /* 삶의 시간은 생각보다 너무 빠르게 흐르고... 한글 소개글 크기 */
   line-height: 2;
 }
 
@@ -169,7 +169,7 @@
 
   color: #999;
 
-  font-size: 15px;
+  font-size: 16px; /* THE LOG 글씨 크기 */
 
   letter-spacing: 1.4px;
 
@@ -185,7 +185,7 @@
     "Noto Serif KR",
     serif;
 
-  font-size: 28px;
+  font-size: 28px; /* 기록을 남기는 이유 제목 크기 (현재 비활성화) */
   font-weight: normal;
 }
 
@@ -195,7 +195,7 @@
 
   color: #444;
 
-  font-size: 15px;
+  font-size: 15px; /* About this log 본문 글씨 크기 (현재 비활성화) */
   line-height: 2.05;
 }
 
@@ -227,7 +227,7 @@
     "Noto Serif KR",
     serif;
 
-  font-size: 28px;
+  font-size: 28px; /* What I keep here 글씨 크기 */
   font-weight: normal;
 }
 
@@ -265,7 +265,7 @@
     "Noto Serif KR",
     serif;
 
-  font-size: 22px;
+  font-size: 22px; /* Photography, Daily, Running 등 카테고리 제목 크기 */
   font-weight: normal;
 }
 
@@ -275,7 +275,7 @@
 
   color: #888;
 
-  font-size: 12px;
+  font-size: 16px; /* 각 카테고리 아래 설명 문구의 글씨 크기 */
   line-height: 1.7;
 }
 
@@ -308,7 +308,7 @@ footer {
 
 
   .about-header h1 {
-    font-size: 42px;
+    font-size: 42px; /* 모바일 SH's Archive 글씨 크기 */
   }
 
 
@@ -323,7 +323,7 @@ footer {
 
 
   .about-short {
-    font-size: 15px;
+    font-size: 15px; /* 모바일 한글 소개글 크기 */
     line-height: 1.95;
   }
 
