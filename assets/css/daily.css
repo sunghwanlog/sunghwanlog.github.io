@@ -8,35 +8,36 @@
 ========================= */
 
 .daily-header {
-  max-width: 820px;
+  max-width: 820px; /* 페이지 제목 영역 최대 너비 */
 
-  margin: 75px auto 0;
+  margin: 75px auto 0; /* 헤더와 페이지 제목 사이의 간격 */
 }
 
 
 .daily-header h1 {
   margin: 12px 0 14px;
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 52px;
+  font-size: 52px; /* Daily 페이지 제목 글씨 크기 */
+
   line-height: 1.2;
 }
 
 
 .daily-intro {
-  max-width: 620px;
+  max-width: 620px; /* 페이지 소개 문구 최대 너비 */
 
   margin: 0;
 
-  color: #777;
+  color: #777; /* 페이지 소개 문구 글씨 색상 */
 
-  font-size: 15px;
+  font-size: 15px; /* 페이지 소개 문구 글씨 크기 */
+
   line-height: 1.8;
 }
+
 
 
 /* =========================
@@ -44,30 +45,34 @@
 ========================= */
 
 .daily-list {
-  max-width: 820px;
+  max-width: 820px; /* 게시글 목록 최대 너비 */
 
-  margin: 65px auto 0;
+  margin: 65px auto 0; /* 페이지 소개 문구와 게시글 목록 사이의 간격 */
 }
 
 
 .daily-post {
   display: grid;
 
+  /* 날짜 영역 90px / 게시글 영역 나머지 너비 */
   grid-template-columns:
     90px
     1fr;
 
-  gap: 30px;
+  gap: 30px; /* 날짜와 게시글 내용 사이의 간격 */
 
-  padding: 30px 0;
+  padding: 30px 0; /* 각 게시글의 상하 여백 */
 
   border-top: 1px solid #eeeeee;
 }
 
 
+/* 마지막 게시글 아래에 구분선 추가 */
+
 .daily-post:last-child {
   border-bottom: 1px solid #eeeeee;
 }
+
 
 
 /* =========================
@@ -79,32 +84,42 @@
 }
 
 
+
+/* 날짜 숫자 (일) */
+
 .daily-day {
   display: block;
 
+  /* 숫자 표시 영역은 기존 Georgia 폰트 유지 */
   font-family:
     Georgia,
     serif;
 
-  font-size: 30px;
+  font-size: 30px; /* 날짜 숫자 크기 */
+
   line-height: 1;
 
-  color: #333;
+  color: #333; /* 날짜 숫자 색상 */
 }
 
+
+
+/* 월 및 연도 표시 */
 
 .daily-month {
   display: block;
 
-  margin-top: 7px;
+  margin-top: 7px; /* 날짜 숫자와 월 표시 사이의 간격 */
 
   color: #999;
 
-  font-size: 11px;
+  font-size: 11px; /* 월 및 연도 글씨 크기 */
 
-  letter-spacing: 0.8px;
+  letter-spacing: 0.8px; /* 글자 사이의 간격 */
+
   text-transform: uppercase;
 }
+
 
 
 /* =========================
@@ -118,65 +133,83 @@
 }
 
 
+
+/* 게시글 제목 */
+
 .daily-content h2 {
-  margin: 0 0 9px;
+  margin: 0 0 9px; /* 게시글 제목과 설명 사이의 간격 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 23px;
-  line-height: 1.4;
+  font-size: 23px; /* 게시글 제목 글씨 크기 */
 
-  font-weight: normal;
+  line-height: 1.4; /* 게시글 제목 줄 높이 */
+
+  font-weight: normal; /* 게시글 제목 글씨 굵기 (400) */
 }
 
+
+
+/* 게시글 제목에 커서를 올렸을 때 */
 
 .daily-content a:hover h2 {
   color: #777;
 }
 
 
+
+/* 게시글 요약 설명 */
+
 .daily-description {
   margin: 0;
 
-  color: #777;
+  color: #777; /* 게시글 설명 글씨 색상 */
 
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 14px; /* 게시글 설명 글씨 크기 */
+
+  line-height: 1.8; /* 게시글 설명 줄 높이 */
 }
 
+
+
+/* 게시글 카테고리 */
 
 .daily-category {
   display: inline-block;
 
-  margin-top: 13px;
+  margin-top: 13px; /* 게시글 설명과 카테고리 사이의 간격 */
 
   color: #999;
 
-  font-size: 10px;
+  font-size: 10px; /* 카테고리 글씨 크기 */
 
   letter-spacing: 1px;
+
   text-transform: uppercase;
 }
+
 
 
 /* =========================
    EMPTY STATE
 ========================= */
 
+/* 등록된 게시글이 없을 때 표시되는 안내 문구 */
+
 .empty-daily {
-  padding: 50px 0;
+  padding: 50px 0; /* 안내 문구 영역 상하 여백 */
 
   border-top: 1px solid #eeeeee;
   border-bottom: 1px solid #eeeeee;
 
   color: #999;
 
-  font-size: 14px;
+  font-size: 14px; /* 안내 문구 글씨 크기 */
+
   line-height: 1.8;
 }
+
 
 
 /* =========================
@@ -184,54 +217,59 @@
 ========================= */
 
 footer {
-  margin-top: 90px;
+  margin-top: 90px; /* 게시글 목록과 Footer 사이의 간격 */
 }
+
 
 
 /* =========================
    MOBILE
 ========================= */
 
+/* 화면 너비가 650px 이하일 때 적용 */
+
 @media (max-width: 650px) {
 
   .daily-header {
-    margin-top: 50px;
+    margin-top: 50px; /* 모바일 페이지 제목 상단 여백 */
   }
 
 
   .daily-header h1 {
-    font-size: 42px;
+    font-size: 42px; /* 모바일 Daily 페이지 제목 글씨 크기 */
   }
 
 
   .daily-list {
-    margin-top: 45px;
+    margin-top: 45px; /* 모바일 게시글 목록 상단 여백 */
   }
 
 
   .daily-post {
+
+    /* 날짜 영역 58px / 게시글 영역 나머지 너비 */
     grid-template-columns:
       58px
       1fr;
 
-    gap: 18px;
+    gap: 18px; /* 모바일 날짜와 게시글 내용 사이의 간격 */
 
-    padding: 24px 0;
+    padding: 24px 0; /* 모바일 게시글 상하 여백 */
   }
 
 
   .daily-day {
-    font-size: 25px;
+    font-size: 25px; /* 모바일 날짜 숫자 크기 */
   }
 
 
   .daily-content h2 {
-    font-size: 20px;
+    font-size: 20px; /* 모바일 게시글 제목 글씨 크기 */
   }
 
 
   .daily-description {
-    font-size: 13px;
+    font-size: 13px; /* 모바일 게시글 설명 글씨 크기 */
   }
 
 }
