@@ -104,7 +104,8 @@
 
     <!--
       _posts 폴더에 있는 글 가운데
-      Running을 제외한 최신 글 3개를 자동으로 불러옵니다.
+      Daily와 Running을 제외한 최신 글 3개를
+      자동으로 불러옵니다.
 
       기존 running 카테고리와
       새로운 activity 카테고리의 Running 유형을 제외합니다.
@@ -113,32 +114,43 @@
     {% assign recent_count = 0 %}
 
 
-{% for post in site.posts %}
+    {% for post in site.posts %}
 
 
-  <!-- 기존 Running 게시글 제외 -->
+      <!-- DAILY 게시글 제외 -->
 
-  {% if post.category == "running" %}
-    {% continue %}
-  {% endif %}
-
-
-  <!-- 새로운 Activity의 Running 게시글 제외 -->
-
-  {% if post.category == "activity"
-    and post.type == "Running" %}
-    {% continue %}
-  {% endif %}
+      {% if post.category == "daily" %}
+        {% continue %}
+      {% endif %}
 
 
-  <!-- 최신 게시글 3개까지만 표시 -->
 
-  {% if recent_count >= 3 %}
-    {% break %}
-  {% endif %}
+      <!-- 기존 Running 게시글 제외 -->
+
+      {% if post.category == "running" %}
+        {% continue %}
+      {% endif %}
 
 
-  {% assign recent_count = recent_count | plus: 1 %}
+
+      <!-- 새로운 Activity의 Running 게시글 제외 -->
+
+      {% if post.category == "activity"
+        and post.type == "Running" %}
+        {% continue %}
+      {% endif %}
+
+
+
+      <!-- 최신 게시글 3개까지만 표시 -->
+
+      {% if recent_count >= 3 %}
+        {% break %}
+      {% endif %}
+
+
+      {% assign recent_count = recent_count | plus: 1 %}
+
 
 
       <!-- 카드 클릭 시 해당 게시물로 이동 -->
@@ -160,9 +172,19 @@
 
 
 
-          <!-- 대표 이미지 우선 -->
+          <!-- Thoughts 고정 이미지 -->
 
-          {% if post.image != blank %}
+          {% if post.category == "thoughts" %}
+
+            {% assign card_image =
+              "/images/thoughts/thoughts_image.jpg" %}
+
+
+
+          <!-- 다른 카테고리의 대표 이미지 -->
+
+          {% elsif post.image
+            and post.image != "" %}
 
             {% assign card_image = post.image %}
 
@@ -171,7 +193,8 @@
           <!-- Activity의 대체 GPS 이미지 -->
 
           {% elsif post.category == "activity"
-            and post.gps_image != blank %}
+            and post.gps_image
+            and post.gps_image != "" %}
 
             {% assign card_image = post.gps_image %}
 
@@ -204,24 +227,10 @@
             ========================= -->
 
 
-            {% if post.category == "daily" %}
-
-              <div
-                class="card-placeholder placeholder-daily">
-              </div>
-
-
-            {% elsif post.category == "reflections" %}
+            {% if post.category == "reflections" %}
 
               <div
                 class="card-placeholder placeholder-reflections">
-              </div>
-
-
-            {% elsif post.category == "thoughts" %}
-
-              <div
-                class="card-placeholder placeholder-thoughts">
               </div>
 
 
@@ -313,7 +322,8 @@
               <!-- Activity는 하위 유형을 표시 -->
 
               {% if post.category == "activity"
-                and post.type != blank %}
+                and post.type
+                and post.type != "" %}
 
                 {{ post.type }}
 
