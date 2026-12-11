@@ -8,39 +8,48 @@
 ========================= */
 
 .article {
-  max-width: 760px;
+  max-width: 760px; /* 게시글 콘텐츠 최대 너비 */
 
-  margin: 70px auto 0;
+  margin: 70px auto 0; /* 헤더와 게시글 사이의 간격 */
 }
 
+
+
+/* 게시글 카테고리 */
 
 .category {
-  color: #888;
+  color: #888; /* 카테고리 글씨 색상 */
 
-  font-size: 12px;
+  font-size: 12px; /* 카테고리 글씨 크기 */
 
   text-transform: uppercase;
-  letter-spacing: 1px;
+
+  letter-spacing: 1px; /* 글자 사이의 간격 */
 }
 
+
+
+/* 게시글 제목 */
 
 .article h1 {
-  margin: 14px 0;
+  margin: 14px 0; /* 게시글 제목 상하 여백 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 46px;
-  line-height: 1.3;
+  font-size: 46px; /* 게시글 제목 글씨 크기 */
+
+  line-height: 1.3; /* 게시글 제목 줄 높이 */
 }
 
 
-.date {
-  color: #999;
 
-  font-size: 13px;
+/* 게시글 날짜 */
+
+.date {
+  color: #999; /* 날짜 글씨 색상 */
+
+  font-size: 13px; /* 날짜 글씨 크기 */
 }
 
 
@@ -49,8 +58,10 @@
    OPTIONAL DAILY IMAGE
 ========================= */
 
+/* 대표 이미지가 있는 게시글에 적용 */
+
 .daily-image {
-  margin-top: 40px;
+  margin-top: 40px; /* 게시글 정보와 대표 이미지 사이의 간격 */
 }
 
 
@@ -58,13 +69,13 @@
   width: 100%;
   height: auto;
 
-  max-height: 620px;
+  max-height: 620px; /* 대표 이미지 최대 높이 */
 
   display: block;
 
-  object-fit: cover;
+  object-fit: cover; /* 이미지 비율을 유지하면서 영역 채우기 */
 
-  border-radius: 14px;
+  border-radius: 14px; /* 대표 이미지 모서리 둥글기 */
 }
 
 
@@ -73,77 +84,93 @@
    STORY
 ========================= */
 
+/* 게시글 본문 */
+
 .story {
-  max-width: 680px;
+  max-width: 680px; /* 본문 영역 최대 너비 */
 
-  margin: 55px auto 0;
+  margin: 55px auto 0; /* 본문 영역 상단 여백 */
 
-  color: #444;
+  color: #444; /* 본문 글씨 색상 */
 
-  font-size: 16px;
-  line-height: 2;
+  font-size: 16px; /* 본문 글씨 크기 */
+
+  line-height: 2; /* 본문 줄 높이 */
 }
 
+
+
+/* 본문 문단 */
 
 .story p {
-  margin: 0 0 28px;
+  margin: 0 0 28px; /* 문단 사이의 간격 */
 }
 
+
+
+/* 본문 대소제목 (Markdown ##) */
 
 .story h2 {
-  margin: 50px 0 20px;
+  margin: 50px 0 20px; /* 소제목 상하 여백 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 25px;
+  font-size: 25px; /* 본문 대소제목 글씨 크기 */
+
   line-height: 1.5;
 }
 
+
+
+/* 본문 하위 소제목 (Markdown ###) */
 
 .story h3 {
-  margin: 40px 0 18px;
+  margin: 40px 0 18px; /* 하위 소제목 상하 여백 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 20px;
+  font-size: 20px; /* 본문 하위 소제목 글씨 크기 */
+
   line-height: 1.5;
 }
 
 
-.story blockquote {
-  margin: 45px 0;
 
-  padding-left: 22px;
+/* 본문 인용문 (Markdown >) */
+
+.story blockquote {
+  margin: 45px 0; /* 인용문 상하 여백 */
+
+  padding-left: 22px; /* 왼쪽 구분선과 인용문 사이의 간격 */
 
   border-left: 2px solid #dddddd;
 
-  color: #777;
+  color: #777; /* 인용문 글씨 색상 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 20px;
-  line-height: 1.8;
+  font-size: 20px; /* 인용문 글씨 크기 */
+
+  line-height: 1.8; /* 인용문 줄 높이 */
 }
 
 
-.story img {
-  max-width: 100%;
-  height: auto;
 
-  margin: 30px auto;
+/* 본문 내부 이미지 */
+
+.story img {
+  max-width: 100%; /* 이미지가 본문 영역을 벗어나지 않도록 설정 */
+
+  height: auto; /* 원본 이미지 비율 유지 */
+
+  margin: 30px auto; /* 이미지 상하 여백 및 가운데 정렬 */
 
   display: block;
 
-  border-radius: 12px;
+  border-radius: 12px; /* 본문 이미지 모서리 둥글기 */
 }
 
 
@@ -152,21 +179,24 @@
    POST NAVIGATION
 ========================= */
 
+/* 이전 글 / 다음 글 / Daily 카테고리 */
+
 .post-navigation {
   display: grid;
 
+  /* 이전 글, 다음 글, 카테고리 영역의 너비 비율 */
   grid-template-columns:
     1fr
     1fr
     1.25fr;
 
-  gap: 36px;
+  gap: 36px; /* 각 영역 사이의 간격 */
 
   align-items: start;
 
-  margin-top: 75px;
+  margin-top: 75px; /* 본문과 게시글 탐색 영역 사이의 간격 */
 
-  padding-top: 30px;
+  padding-top: 30px; /* 구분선 아래 여백 */
 
   border-top: 1px solid #eeeeee;
 }
@@ -189,35 +219,45 @@
 }
 
 
+
+/* PREVIOUS / NEXT 표시 문구 */
+
 .nav-label {
   display: block;
 
-  margin-bottom: 9px;
+  margin-bottom: 9px; /* 표시 문구와 게시글 제목 사이의 간격 */
 
   color: #777;
 
-  font-size: 11px;
+  font-size: 11px; /* 이전 글 / 다음 글 표시 문구 크기 */
+
   line-height: 1.4;
 
   letter-spacing: 1px;
+
   text-transform: uppercase;
 }
 
 
+
+/* 이전 글 / 다음 글 제목 */
+
 .nav-title {
   display: block;
 
-  color: #444;
+  color: #444; /* 게시글 제목 색상 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 15px;
+  font-size: 15px; /* 이전 글 / 다음 글 제목 크기 */
+
   line-height: 1.5;
 }
 
+
+
+/* 이전 글 / 다음 글에 커서를 올렸을 때 */
 
 .nav-side a:hover .nav-title {
   color: #777;
@@ -234,22 +274,30 @@
 }
 
 
+
+/* DAILY 카테고리 표시 문구 */
+
 .daily-nav-heading {
   display: inline-block;
 
-  margin-bottom: 12px;
+  margin-bottom: 12px; /* 카테고리 제목과 미리보기 목록 사이의 간격 */
 
   color: #666;
 
   text-decoration: none;
 
-  font-size: 12px;
+  font-size: 12px; /* Daily 카테고리 글씨 크기 */
+
   line-height: 1.4;
 
   letter-spacing: 1px;
+
   text-transform: uppercase;
 }
 
+
+
+/* Daily 카테고리에 커서를 올렸을 때 */
 
 .daily-nav-heading:hover {
   color: #000;
@@ -261,22 +309,25 @@
    DAILY PREVIEW
 ========================= */
 
+/* Daily 카테고리의 다른 게시글 미리보기 */
+
 .daily-preview {
   display: flex;
   flex-direction: column;
 
-  gap: 9px;
+  gap: 9px; /* 미리보기 게시글 사이의 간격 */
 }
 
 
 .daily-preview-item {
   display: grid;
 
+  /* 날짜 영역 42px / 게시글 제목 영역 나머지 너비 */
   grid-template-columns:
     42px
     1fr;
 
-  gap: 10px;
+  gap: 10px; /* 날짜와 게시글 제목 사이의 간격 */
 
   align-items: baseline;
 
@@ -284,31 +335,40 @@
 }
 
 
-.daily-preview-date {
-  color: #aaa;
 
-  font-size: 10px;
+/* 미리보기 게시글 날짜 */
+
+.daily-preview-date {
+  color: #aaa; /* 미리보기 날짜 글씨 색상 */
+
+  font-size: 10px; /* 미리보기 날짜 글씨 크기 */
+
   line-height: 1.4;
 
   letter-spacing: 0.3px;
 }
 
 
+
+/* 미리보기 게시글 제목 */
+
 .daily-preview-title {
-  color: #666;
+  color: #666; /* 미리보기 제목 글씨 색상 */
 
-  font-family:
-    Georgia,
-    "Noto Serif KR",
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 12px;
+  font-size: 12px; /* 미리보기 제목 글씨 크기 */
+
   line-height: 1.45;
 
   transition:
     color 0.2s;
 }
 
+
+
+/* 미리보기 게시글에 커서를 올렸을 때 */
 
 .daily-preview-item:hover .daily-preview-title {
   color: #000;
@@ -321,7 +381,7 @@
 ========================= */
 
 footer {
-  margin-top: 90px;
+  margin-top: 90px; /* 게시글 탐색 영역과 Footer 사이의 간격 */
 }
 
 
@@ -330,38 +390,44 @@ footer {
    MOBILE
 ========================= */
 
+/* 화면 너비가 650px 이하일 때 적용 */
+
 @media (max-width: 650px) {
 
   .article {
-    margin-top: 45px;
+    margin-top: 45px; /* 모바일 헤더와 게시글 사이의 간격 */
   }
 
 
   .article h1 {
-    font-size: 36px;
+    font-size: 36px; /* 모바일 게시글 제목 글씨 크기 */
   }
 
 
   .daily-image img {
-    border-radius: 10px;
+    border-radius: 10px; /* 모바일 대표 이미지 모서리 둥글기 */
   }
 
 
   .story {
-    font-size: 15px;
+    font-size: 15px; /* 모바일 본문 글씨 크기 */
   }
 
 
   .post-navigation {
+
+    /* 이전 글과 다음 글을 한 줄에 표시 */
     grid-template-columns:
       1fr
       1fr;
 
-    gap: 24px 18px;
+    gap: 24px 18px; /* 게시글 탐색 영역 상하 및 좌우 간격 */
   }
 
 
   .nav-daily {
+
+    /* Daily 카테고리를 별도의 줄에 표시 */
     grid-column: 1 / -1;
 
     margin-top: 6px;
