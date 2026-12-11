@@ -110,12 +110,35 @@
       새로운 activity 카테고리의 Running 유형을 제외합니다.
     -->
 
-    {% assign recent_posts = site.posts
-      | where_exp: "post", "post.category != 'running'"
-      | where_exp: "post", "post.category != 'activity' or post.type != 'Running'" %}
+    {% assign recent_count = 0 %}
 
 
-    {% for post in recent_posts limit:3 %}
+{% for post in site.posts %}
+
+
+  <!-- 기존 Running 게시글 제외 -->
+
+  {% if post.category == "running" %}
+    {% continue %}
+  {% endif %}
+
+
+  <!-- 새로운 Activity의 Running 게시글 제외 -->
+
+  {% if post.category == "activity"
+    and post.type == "Running" %}
+    {% continue %}
+  {% endif %}
+
+
+  <!-- 최신 게시글 3개까지만 표시 -->
+
+  {% if recent_count >= 3 %}
+    {% break %}
+  {% endif %}
+
+
+  {% assign recent_count = recent_count | plus: 1 %}
 
 
       <!-- 카드 클릭 시 해당 게시물로 이동 -->
