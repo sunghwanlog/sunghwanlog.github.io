@@ -46,6 +46,7 @@
 }
 
 
+
 /* =========================
    PROFILE IMAGE
 ========================= */
@@ -66,6 +67,7 @@
 
   border-radius: 10px;
 }
+
 
 
 /* =========================
@@ -103,7 +105,7 @@
   font-size: 20px; /* 삶의 시간은 생각보다 너무 빠르게 흐르고... 한글 소개글 크기 */
   line-height: 2;
 
-   word-break: keep-all;
+  word-break: keep-all;
 }
 
 
@@ -125,6 +127,8 @@
   border: 0;
   border-top: 1px solid #eeeeee;
 }
+
+
 
 /* =========================
    CATEGORIES
@@ -218,8 +222,85 @@
 }
 
 
-.category-item:hover .category-name {
+
+/* 카테고리 링크에 마우스를 올렸을 때 */
+
+a.category-item:hover .category-name,
+.category-main-link:hover .category-name {
   color: #777;
+}
+
+
+
+/* =========================
+   CATEGORY MAIN LINK
+========================= */
+
+/* Reflections 제목 및 소개 문구 링크 */
+
+.category-main-link {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+
+/* =========================
+   CATEGORY SUBMENU
+========================= */
+
+/* Films / Books / Papers 하위 메뉴 */
+
+.category-submenu {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: 10px; /* 하위 메뉴 사이의 간격 */
+
+  margin-top: 12px; /* 소개 문구와 하위 메뉴 사이의 간격 */
+
+  font-size: 16px; /* Films, Books, Papers 글씨 크기 */
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+
+
+/* 하위 메뉴 링크 */
+
+.category-submenu a {
+  color: #888;
+
+  text-decoration: none;
+
+  transition: color 0.15s ease;
+}
+
+
+
+/* 하위 메뉴에 마우스를 올렸을 때 */
+
+.category-submenu a:hover,
+.category-submenu a:focus-visible {
+  color: #222;
+}
+
+
+
+/* 하위 메뉴 사이의 구분점 */
+
+.category-submenu-dot {
+  color: #bbb;
+
+  font-size: 14px; /* 하위 메뉴 사이 구분점 크기 */
 }
 
 
