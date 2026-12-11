@@ -26,9 +26,12 @@ header nav {
 
 header .logo {
   font-family: Georgia, serif;
+
   font-size: 30px; /* 상단 SH's Archive 로고 글씨 크기 */
+
   font-weight: bold;
 }
+
 
 header .logo a {
   margin: 0;
@@ -52,7 +55,7 @@ header .menu {
   justify-content: flex-end;
   align-items: center;
 
-  gap: 28px;
+  gap: 28px; /* 상단 메뉴 사이의 간격 */
 
   margin: 0;
   padding: 0;
@@ -75,7 +78,7 @@ header .menu .menu-item > a {
 
   color: #777;
 
-  /* 메뉴 글씨 크기와 굵기 */
+  /* Home, About, Photography 등 상단 메뉴 글씨 크기와 굵기 */
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
@@ -89,34 +92,43 @@ header .menu .menu-item > a {
 
 
 /* 커서를 올렸을 때 */
+
 header .menu .menu-item > a:hover {
   color: #222;
 }
 
 
 /* 현재 보고 있는 페이지 */
+
 header .menu .menu-item > a.active {
   color: #222;
 }
 
 
+
 /* =========================
-   ACTIVITY DROPDOWN
+   COMMON DROPDOWN
+   Activity / Reflections
 ========================= */
 
-header .menu .activity-menu {
+header .menu .activity-menu,
+header .menu .reflections-menu {
   position: relative;
 }
 
-/* 기본 상태에서는 반드시 숨김 */
-header .menu .activity-menu .activity-dropdown {
+
+
+/* 기본 상태에서는 하위 메뉴 숨김 */
+
+header .menu .activity-menu .activity-dropdown,
+header .menu .reflections-menu .reflections-dropdown {
   position: absolute;
 
   top: calc(100% + 8px);
   left: 50%;
 
   width: max-content;
-  min-width: 90px;
+  min-width: 90px; /* 하위 메뉴 상자의 최소 너비 */
 
   margin: 0;
   padding: 5px 0;
@@ -144,9 +156,10 @@ header .menu .activity-menu .activity-dropdown {
 
 
 
-/* Activity와 dropdown 사이의 마우스 이동 공간 */
+/* 상위 메뉴와 하위 메뉴 사이의 마우스 이동 공간 */
 
-header .menu .activity-menu .activity-dropdown::before {
+header .menu .activity-menu .activity-dropdown::before,
+header .menu .reflections-menu .reflections-dropdown::before {
   content: "";
 
   position: absolute;
@@ -160,17 +173,22 @@ header .menu .activity-menu .activity-dropdown::before {
 
 
 
-/* Dropdown 안의 Running / Hiking */
+/* =========================
+   DROPDOWN ITEMS
+========================= */
 
-header .menu .activity-menu .activity-dropdown > a {
+/* Running / Hiking / Films / Books / Papers */
+
+header .menu .activity-menu .activity-dropdown > a,
+header .menu .reflections-menu .reflections-dropdown > a {
   display: block;
 
   margin: 0;
-  padding: 8px 16px;
+  padding: 8px 16px; /* 하위 메뉴 내부 여백 */
 
   color: #777;
 
-  font-size: 16px; /* Running, Hiking 하위 메뉴 글씨 크기 */
+  font-size: 16px; /* 하위 메뉴 글씨 크기 */
   font-weight: 500;
   line-height: 1.4;
 
@@ -186,27 +204,38 @@ header .menu .activity-menu .activity-dropdown > a {
 }
 
 
-/* Running / Hiking에 커서를 올렸을 때 */
 
-header .menu .activity-menu .activity-dropdown > a:hover {
+/* 하위 메뉴에 커서를 올렸을 때 */
+
+header .menu .activity-menu .activity-dropdown > a:hover,
+header .menu .reflections-menu .reflections-dropdown > a:hover {
   color: #222;
 
   background: #f5f5f5;
 }
 
 
-/* 현재 선택된 Activity 하위 메뉴 */
 
-header .menu .activity-menu .activity-dropdown > a.active {
+/* 현재 선택된 하위 메뉴 */
+
+header .menu .activity-menu .activity-dropdown > a.active,
+header .menu .reflections-menu .reflections-dropdown > a.active {
   color: #222;
 }
 
 
 
-/* Activity에 마우스를 올렸을 때만 표시 */
+/* =========================
+   DROPDOWN DISPLAY
+========================= */
+
+/* Activity 또는 Reflections에 마우스를 올리거나
+   키보드 포커스가 들어왔을 때 하위 메뉴 표시 */
 
 header .menu .activity-menu:hover .activity-dropdown,
-header .menu .activity-menu:focus-within .activity-dropdown {
+header .menu .activity-menu:focus-within .activity-dropdown,
+header .menu .reflections-menu:hover .reflections-dropdown,
+header .menu .reflections-menu:focus-within .reflections-dropdown {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
