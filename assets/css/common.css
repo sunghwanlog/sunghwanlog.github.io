@@ -39,6 +39,14 @@ body {
   margin: auto;
 }
 
+/* =========================
+   SCROLLBAR
+========================= */
+
+html {
+  scrollbar-gutter: stable;
+}
+
 
 /* =========================
    FOOTER
