@@ -80,7 +80,7 @@ header .menu .menu-item > a {
   color: #777;
 
   /* 메뉴 글씨 크기와 굵기 */
-  font-size: 15.2px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
 
@@ -93,18 +93,15 @@ header .menu .menu-item > a {
 
 
 /* 커서를 올렸을 때 */
-
 header .menu .menu-item > a:hover {
   color: #222;
 }
 
 
 /* 현재 보고 있는 페이지 */
-
 header .menu .menu-item > a.active {
   color: #222;
 }
-
 
 
 /* =========================
@@ -115,10 +112,7 @@ header .menu .activity-menu {
   position: relative;
 }
 
-
-
 /* 기본 상태에서는 반드시 숨김 */
-
 header .menu .activity-menu .activity-dropdown {
   position: absolute;
 
