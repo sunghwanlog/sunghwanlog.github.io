@@ -67,7 +67,9 @@
 <main class="container">
 
 
-  <!-- Reflections 소개 -->
+  <!-- =========================
+       REFLECTIONS HEADER
+  ========================= -->
 
   <section class="reflections-header">
 
@@ -76,7 +78,7 @@
     </h1>
 
     <p class="reflections-intro">
-      Things seen, read, heard, and remembered.
+      Reflections on films, books, and academic papers.
     </p>
 
   </section>
@@ -89,6 +91,8 @@
 
   <section class="reflections-list">
 
+
+    <!-- Reflections 전체 게시글 불러오기 -->
 
     {% assign reflection_posts = site.posts
       | where: "category", "reflections" %}
