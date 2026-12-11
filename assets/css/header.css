@@ -27,7 +27,7 @@ header nav {
 header .logo {
   font-family: Georgia, serif;
 
-  font-size: 30px; /* 상단 SH's Archive 로고 글씨 크기 */
+  font-size: 28px; /* 상단 SH's Archive 로고 글씨 크기 */
 
   font-weight: bold;
 }
@@ -79,7 +79,7 @@ header .menu .menu-item > a {
   color: #777;
 
   /* Home, About, Photography 등 상단 메뉴 글씨 크기와 굵기 */
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
 
