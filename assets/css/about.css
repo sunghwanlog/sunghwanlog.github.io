@@ -18,21 +18,6 @@
   text-align: center;
 }
 
-
-.about-label {
-  margin-top: 18px;
-  margin-bottom: 0;
-
-  color: #999;
-
-  font-size: 22px; /* A PERSONAL ARCHIVE BY SUNGHWAN 글씨 크기 */
-
-  letter-spacing: 1.3px;
-
-  text-transform: uppercase;
-}
-
-
 .about-header h1 {
   margin: 0;
 
@@ -47,6 +32,18 @@
   font-weight: normal;
 }
 
+.about-label {
+  margin-top: 18px;
+  margin-bottom: 0;
+
+  color: #999;
+
+  font-size: 22px; /* A PERSONAL ARCHIVE BY SUNGHWAN 글씨 크기 */
+
+  letter-spacing: 1.3px;
+
+  text-transform: uppercase;
+}
 
 
 /* =========================
@@ -93,7 +90,7 @@
     Georgia,
     serif;
 
-  font-size: 28px; /* A Finite, Fleeting Life 글씨 크기 */
+  font-size: 26px; /* A Finite, Fleeting Life 글씨 크기 */
   font-style: italic;
 }
 
@@ -103,7 +100,7 @@
 
   color: #999;
 
-  font-size: 22px; /* 삶의 시간은 생각보다 너무 빠르게 흐르고... 한글 소개글 크기 */
+  font-size: 20px; /* 삶의 시간은 생각보다 너무 빠르게 흐르고... 한글 소개글 크기 */
   line-height: 2;
 
    word-break: keep-all;
@@ -216,7 +213,7 @@
 
   color: #888;
 
-  font-size: 16px; /* 각 카테고리 아래 설명 문구의 글씨 크기 */
+  font-size: 18px; /* 각 카테고리 아래 설명 문구의 글씨 크기 */
   line-height: 1.7;
 }
 
