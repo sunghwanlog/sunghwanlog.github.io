@@ -207,7 +207,7 @@
   /* common.css의 기본 폰트(Pretendard) 사용 */
   font-family: inherit;
 
-  font-size: 22px; /* Photography, Daily, Activity 등 카테고리 제목 크기 */
+  font-size: 23px; /* Photography, Daily, Activity 등 카테고리 제목 크기 */
 
   font-weight: normal; /* 카테고리 제목 글씨 굵기 (400) */
 }
@@ -218,7 +218,7 @@
 
   color: #888; /* 카테고리 설명 글씨 색상 */
 
-  font-size: 18px; /* 각 카테고리 아래 설명 문구의 글씨 크기 */
+  font-size: 19x; /* 각 카테고리 아래 설명 문구의 글씨 크기 */
 
   line-height: 1.7; /* 카테고리 설명 줄 높이 */
 }
