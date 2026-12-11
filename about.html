@@ -192,41 +192,60 @@
 
 
 
-        <!-- RUNNING -->
+        <!-- =========================
+             ACTIVITY
+        ========================= -->
 
-        <a
-          class="category-item"
-          href="{{ '/running.html' | relative_url }}"
-        >
-
-          <h3 class="category-name">
-            Running
-          </h3>
-
-          <p class="category-description">
-            Miles, routes, and days on the run.
-          </p>
-
-        </a>
+        <div class="category-item">
 
 
+          <!-- ACTIVITY MAIN LINK -->
 
-        <!-- HIKING -->
+          <a
+            class="category-main-link"
+            href="{{ '/activity.html' | relative_url }}"
+          >
 
-        <a
-          class="category-item"
-          href="{{ '/hiking.html' | relative_url }}"
-        >
+            <h3 class="category-name">
+              Activity
+            </h3>
 
-          <h3 class="category-name">
-            Hiking
-          </h3>
+            <p class="category-description">
+              Miles, trails, and days spent moving.
+            </p>
 
-          <p class="category-description">
-            Trails, mountains, and days spent walking.
-          </p>
+          </a>
 
-        </a>
+
+
+          <!-- ACTIVITY SUBCATEGORIES -->
+
+          <div class="category-submenu">
+
+
+            <!-- RUNNING -->
+
+            <a href="{{ '/running.html' | relative_url }}">
+              Running
+            </a>
+
+
+            <span class="category-submenu-dot">
+              ·
+            </span>
+
+
+            <!-- HIKING -->
+
+            <a href="{{ '/hiking.html' | relative_url }}">
+              Hiking
+            </a>
+
+
+          </div>
+
+
+        </div>
 
 
 
