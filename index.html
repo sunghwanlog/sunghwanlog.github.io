@@ -105,9 +105,15 @@
     <!--
       _posts 폴더에 있는 글 가운데
       Running을 제외한 최신 글 3개를 자동으로 불러옵니다.
+
+      기존 running 카테고리와
+      새로운 activity 카테고리의 Running 유형을 제외합니다.
     -->
 
-    {% assign recent_posts = site.posts | where_exp: "post", "post.category != 'running'" %}
+    {% assign recent_posts = site.posts
+      | where_exp: "post", "post.category != 'running'"
+      | where_exp: "post", "post.category != 'activity' or post.type != 'Running'" %}
+
 
     {% for post in recent_posts limit:3 %}
 
@@ -124,18 +130,46 @@
 
 
           <!-- =========================
+               SELECT CARD IMAGE
+          ========================= -->
+
+          {% assign card_image = nil %}
+
+
+
+          <!-- 대표 이미지 우선 -->
+
+          {% if post.image != blank %}
+
+            {% assign card_image = post.image %}
+
+
+
+          <!-- Activity의 대체 GPS 이미지 -->
+
+          {% elsif post.category == "activity"
+            and post.gps_image != blank %}
+
+            {% assign card_image = post.gps_image %}
+
+
+          {% endif %}
+
+
+
+          <!-- =========================
                대표 이미지
           ========================= -->
 
-          {% if post.image %}
+          {% if card_image %}
 
 
             <!-- 이미지가 있는 게시물 -->
 
             <img
               class="card-image-real"
-              src="{{ post.image | relative_url }}"
-              alt="{{ post.title }}"
+              src="{{ card_image | relative_url }}"
+              alt="{{ post.title | escape }}"
             >
 
 
@@ -151,13 +185,6 @@
 
               <div
                 class="card-placeholder placeholder-daily">
-              </div>
-
-
-            {% elsif post.category == "running" %}
-
-              <div
-                class="card-placeholder placeholder-running">
               </div>
 
 
@@ -253,10 +280,31 @@
 
 
 
-            <!-- 카테고리 -->
+            <!-- =========================
+                 CATEGORY
+            ========================= -->
 
             <span class="category">
-              {{ post.category | capitalize }}
+
+
+              <!-- Activity는 하위 유형을 표시 -->
+
+              {% if post.category == "activity"
+                and post.type != blank %}
+
+                {{ post.type }}
+
+
+              <!-- 다른 게시글은 기존 카테고리를 표시 -->
+
+              {% else %}
+
+                {{ post.category | capitalize }}
+
+
+              {% endif %}
+
+
             </span>
 
 
@@ -287,8 +335,8 @@
     </h2>
 
     <p>
-      흘러가는 삶 속에서<br> 
-      생각하고, 느끼고, 경험한 것들을 기록하기 시작한다 
+      흘러가는 삶 속에서<br>
+      생각하고, 느끼고, 경험한 것들을 기록하기 시작한다
     </p>
 
   </section>
