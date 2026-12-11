@@ -160,20 +160,86 @@
 
 
 
-        <!-- REFLECTIONS -->
+        <!-- =========================
+             REFLECTIONS DROPDOWN
+        ========================= -->
 
-        <div class="menu-item">
+        <div class="menu-item reflections-menu">
+
+
+          <!-- REFLECTIONS -->
 
           <a
+            class="reflections-link{% if page.url == '/reflections.html'
+              or page.url == '/films.html'
+              or page.url == '/books.html'
+              or page.url == '/papers.html'
+              or page.category == 'reflections'
+            %} active{% endif %}"
             href="{{ '/reflections.html' | relative_url }}"
-            {% if page.url == "/reflections.html"
-              or page.category == "reflections"
-            %}
-              class="active"
-            {% endif %}
           >
             Reflections
           </a>
+
+
+
+          <!-- DROPDOWN -->
+
+          <div class="reflections-dropdown">
+
+
+            <!-- FILMS -->
+
+            <a
+              href="{{ '/films.html' | relative_url }}"
+              {% if page.url == "/films.html" %}
+                class="active"
+              {% elsif page.category == "reflections"
+                and page.type == "Film"
+              %}
+                class="active"
+              {% endif %}
+            >
+              Films
+            </a>
+
+
+
+            <!-- BOOKS -->
+
+            <a
+              href="{{ '/books.html' | relative_url }}"
+              {% if page.url == "/books.html" %}
+                class="active"
+              {% elsif page.category == "reflections"
+                and page.type == "Book"
+              %}
+                class="active"
+              {% endif %}
+            >
+              Books
+            </a>
+
+
+
+            <!-- PAPERS -->
+
+            <a
+              href="{{ '/papers.html' | relative_url }}"
+              {% if page.url == "/papers.html" %}
+                class="active"
+              {% elsif page.category == "reflections"
+                and page.type == "Paper"
+              %}
+                class="active"
+              {% endif %}
+            >
+              Papers
+            </a>
+
+
+          </div>
+
 
         </div>
 
