@@ -107,12 +107,12 @@
           <!-- ACTIVITY -->
 
           <a
-            class="activity-link{% if page.url == '/running.html'
+            class="activity-link{% if page.url == '/activity.html'
+              or page.url == '/running.html'
               or page.url == '/hiking.html'
-              or page.category == 'running'
-              or page.category == 'hiking'
+              or page.category == 'activity'
             %} active{% endif %}"
-            href="{{ '/running.html' | relative_url }}"
+            href="{{ '/activity.html' | relative_url }}"
           >
             Activity
           </a>
@@ -128,8 +128,10 @@
 
             <a
               href="{{ '/running.html' | relative_url }}"
-              {% if page.url == "/running.html"
-                or page.category == "running"
+              {% if page.url == "/running.html" %}
+                class="active"
+              {% elsif page.category == "activity"
+                and page.type == "Running"
               %}
                 class="active"
               {% endif %}
@@ -143,8 +145,10 @@
 
             <a
               href="{{ '/hiking.html' | relative_url }}"
-              {% if page.url == "/hiking.html"
-                or page.category == "hiking"
+              {% if page.url == "/hiking.html" %}
+                class="active"
+              {% elsif page.category == "activity"
+                and page.type == "Hiking"
               %}
                 class="active"
               {% endif %}
