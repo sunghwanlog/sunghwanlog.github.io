@@ -3,7 +3,7 @@
 ========================= */
 
 header {
-  padding: 28px 0;
+  padding: 28px 0; /* 헤더 상하 여백 */
 
   border-bottom: 1px solid #eeeeee;
 
@@ -25,11 +25,13 @@ header nav {
 ========================= */
 
 header .logo {
-  font-family: Georgia, serif;
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
   font-size: 28px; /* 상단 SH's Archive 로고 글씨 크기 */
 
-  font-weight: bold;
+  font-weight: bold; /* 로고 글씨 굵기 (700) */
 }
 
 
@@ -37,7 +39,7 @@ header .logo a {
   margin: 0;
   padding: 0;
 
-  color: #222;
+  color: #222; /* 로고 글씨 색상 */
 
   text-decoration: none;
 }
@@ -76,12 +78,12 @@ header .menu .menu-item > a {
   margin: 0;
   padding: 0;
 
-  color: #777;
+  color: #777; /* 기본 메뉴 글씨 색상 */
 
-  /* Home, About, Photography 등 상단 메뉴 글씨 크기와 굵기 */
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.4;
+  /* Home, About, Photography 등 상단 메뉴 */
+  font-size: 18px; /* 글씨 크기 */
+  font-weight: 600; /* 글씨 굵기 */
+  line-height: 1.4; /* 줄 높이 */
 
   text-decoration: none;
   white-space: nowrap;
@@ -124,7 +126,7 @@ header .menu .activity-menu .activity-dropdown,
 header .menu .reflections-menu .reflections-dropdown {
   position: absolute;
 
-  top: calc(100% + 8px);
+  top: calc(100% + 8px); /* 상위 메뉴와 하위 메뉴 사이 간격 */
   left: 50%;
 
   width: max-content;
@@ -137,6 +139,7 @@ header .menu .reflections-menu .reflections-dropdown {
 
   border: none;
 
+  /* 하위 메뉴 상자의 그림자 */
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.06);
 
@@ -146,6 +149,7 @@ header .menu .reflections-menu .reflections-dropdown {
 
   transform: translate(-50%, 4px);
 
+  /* 하위 메뉴가 부드럽게 나타나도록 설정 */
   transition:
     opacity 0.15s ease,
     visibility 0.15s ease,
@@ -186,11 +190,11 @@ header .menu .reflections-menu .reflections-dropdown > a {
   margin: 0;
   padding: 8px 16px; /* 하위 메뉴 내부 여백 */
 
-  color: #777;
+  color: #777; /* 하위 메뉴 기본 글씨 색상 */
 
   font-size: 16px; /* 하위 메뉴 글씨 크기 */
-  font-weight: 500;
-  line-height: 1.4;
+  font-weight: 500; /* 하위 메뉴 글씨 굵기 */
+  line-height: 1.4; /* 줄 높이 */
 
   text-align: center;
   text-decoration: none;
@@ -249,6 +253,8 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
    TABLET / MOBILE
 ========================= */
 
+/* 화면 너비가 900px 이하일 때 적용 */
+
 @media (max-width: 900px) {
 
   header nav {
@@ -259,12 +265,12 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
 
 
   header .menu {
-    margin-top: 18px;
+    margin-top: 18px; /* 로고와 메뉴 사이의 간격 */
 
     justify-content: flex-start;
 
-    column-gap: 18px;
-    row-gap: 8px;
+    column-gap: 18px; /* 메뉴 좌우 간격 */
+    row-gap: 8px; /* 메뉴 상하 간격 */
   }
 
 
