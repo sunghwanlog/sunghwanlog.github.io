@@ -37,12 +37,12 @@
 
 
   <!-- =========================
-       HIKING CSS
+       ACTIVITY CSS
   ========================= -->
 
   <link
     rel="stylesheet"
-    href="{{ '/assets/css/hiking.css' | relative_url }}"
+    href="{{ '/assets/css/activity.css' | relative_url }}"
   >
 
 </head>
@@ -67,15 +67,17 @@
 <main class="container">
 
 
-  <!-- Hiking 소개 -->
+  <!-- =========================
+       HIKING HEADER
+  ========================= -->
 
-  <section class="hiking-header">
+  <section class="activity-header">
 
     <h1>
       Hiking
     </h1>
 
-    <p class="hiking-intro">
+    <p class="activity-intro">
       Trails, mountains, and days spent walking.
     </p>
 
@@ -87,11 +89,12 @@
        HIKING LIST
   ========================= -->
 
-  <section class="hiking-list">
+  <section class="activity-list">
 
 
     {% assign hiking_posts = site.posts
-      | where: "category", "hiking" %}
+      | where: "category", "activity"
+      | where: "type", "Hiking" %}
 
 
     {% if hiking_posts.size > 0 %}
@@ -103,12 +106,12 @@
         <!-- 카드 전체가 개별 Hiking 글로 이동 -->
 
         <a
-          class="hiking-link"
+          class="activity-link"
           href="{{ post.url | relative_url }}"
         >
 
 
-          <article class="hiking-post">
+          <article class="activity-post">
 
 
 
@@ -116,13 +119,13 @@
                  DATE
             ========================= -->
 
-            <div class="hiking-date">
+            <div class="activity-date">
 
-              <span class="hiking-day">
+              <span class="activity-day">
                 {{ post.date | date: "%d" }}
               </span>
 
-              <span class="hiking-month">
+              <span class="activity-month">
                 {{ post.date | date: "%b %Y" }}
               </span>
 
@@ -134,15 +137,14 @@
                  HIKING CONTENT
             ========================= -->
 
-            <div class="hiking-content">
+            <div class="activity-content">
 
 
               <!-- LOCATION -->
 
-              {% if post.location
-                and post.location != "" %}
+              {% if post.location != blank %}
 
-                <div class="hiking-location">
+                <div class="activity-location">
                   {{ post.location }}
                 </div>
 
@@ -152,85 +154,118 @@
 
               <!-- TITLE -->
 
-              <h2 class="hiking-title">
+              <h2 class="activity-title">
                 {{ post.title }}
               </h2>
 
 
 
               <!-- =========================
-                   거리 / 시간 / 상승고도
+                   ACTIVITY STATS
               ========================= -->
 
-              <div class="hiking-stats">
+              {% if post.distance != blank
+                or post.duration != blank
+                or post.pace != blank
+                or post.elevation != blank %}
 
 
-                {% if post.distance
-                  and post.distance != "" %}
-
-                  <div class="hiking-stat">
-
-                    <span class="hiking-stat-value">
-                      {{ post.distance }}
-                    </span>
-
-                    <span class="hiking-stat-label">
-                      Distance
-                    </span>
-
-                  </div>
-
-                {% endif %}
+                <div class="activity-stats">
 
 
+                  <!-- DISTANCE -->
 
-                {% if post.duration
-                  and post.duration != "" %}
+                  {% if post.distance != blank %}
 
-                  <div class="hiking-stat">
+                    <div class="activity-stat">
 
-                    <span class="hiking-stat-value">
-                      {{ post.duration }}
-                    </span>
+                      <span class="activity-stat-value">
+                        {{ post.distance }}
+                      </span>
 
-                    <span class="hiking-stat-label">
-                      Time
-                    </span>
+                      <span class="activity-stat-label">
+                        Distance
+                      </span>
 
-                  </div>
+                    </div>
 
-                {% endif %}
+                  {% endif %}
 
 
 
-                {% if post.elevation
-                  and post.elevation != "" %}
+                  <!-- TIME -->
 
-                  <div class="hiking-stat">
+                  {% if post.duration != blank %}
 
-                    <span class="hiking-stat-value">
-                      {{ post.elevation }}
-                    </span>
+                    <div class="activity-stat">
 
-                    <span class="hiking-stat-label">
-                      Elevation
-                    </span>
+                      <span class="activity-stat-value">
+                        {{ post.duration }}
+                      </span>
 
-                  </div>
+                      <span class="activity-stat-label">
+                        Time
+                      </span>
 
-                {% endif %}
+                    </div>
 
-
-              </div>
+                  {% endif %}
 
 
 
-              <!-- DESCRIPTION -->
+                  <!-- PACE -->
 
-              {% if post.description
-                and post.description != "" %}
+                  {% if post.pace != blank %}
 
-                <p class="hiking-description">
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.pace }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Pace
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+
+                  <!-- ELEVATION -->
+
+                  {% if post.elevation != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.elevation }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Elevation
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                </div>
+
+
+              {% endif %}
+
+
+
+              <!-- =========================
+                   DESCRIPTION
+              ========================= -->
+
+              {% if post.description != blank %}
+
+                <p class="activity-description">
                   {{ post.description }}
                 </p>
 
@@ -242,17 +277,49 @@
 
 
             <!-- =========================
+                 SELECT HIKING IMAGE
+            ========================= -->
+
+            {% assign activity_image = nil %}
+
+            {% assign image_is_gps = false %}
+
+
+
+            <!-- REPRESENTATIVE IMAGE -->
+
+            {% if post.image != blank %}
+
+              {% assign activity_image =
+                post.image %}
+
+
+
+            <!-- ALTERNATIVE GPS IMAGE -->
+
+            {% elsif post.gps_image != blank %}
+
+              {% assign activity_image =
+                post.gps_image %}
+
+              {% assign image_is_gps = true %}
+
+            {% endif %}
+
+
+
+            <!-- =========================
                  HIKING IMAGE
             ========================= -->
 
-            {% if post.image
-              and post.image != "" %}
+            {% if activity_image %}
 
-              <div class="hiking-image">
+
+              <div class="activity-image">
 
                 <img
-                  src="{{ post.image | relative_url }}"
-                  alt="{{ post.title }}"
+                  src="{{ activity_image | relative_url }}"
+                  alt="{{ post.title | escape }}{% if image_is_gps %} GPS 기록{% endif %}"
                 >
 
               </div>
@@ -261,7 +328,7 @@
             {% else %}
 
 
-              <div class="hiking-image-empty">
+              <div class="activity-image-empty">
                 HIKING
               </div>
 
@@ -282,7 +349,7 @@
     {% else %}
 
 
-      <div class="empty-hiking">
+      <div class="empty-activity">
 
         아직 작성된 Hiking 기록이 없습니다.
 
