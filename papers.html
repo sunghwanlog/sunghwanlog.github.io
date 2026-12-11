@@ -1,0 +1,265 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Papers | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       REFLECTIONS CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/reflections.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- =========================
+       PAPERS HEADER
+  ========================= -->
+
+  <section class="reflections-header">
+
+    <h1>
+      Papers
+    </h1>
+
+    <p class="reflections-intro">
+      Research findings, new perspectives, and questions worth exploring.
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       PAPERS LIST
+  ========================= -->
+
+  <section class="reflections-list">
+
+
+    <!-- Reflections 중 Paper 게시글만 불러오기 -->
+
+    {% assign reflection_posts = site.posts
+      | where: "category", "reflections"
+      | where: "type", "Paper" %}
+
+
+    {% if reflection_posts.size > 0 %}
+
+
+      {% for post in reflection_posts %}
+
+
+        <a
+          class="reflection-link"
+          href="{{ post.url | relative_url }}"
+        >
+
+
+          <article class="reflection-post">
+
+
+
+            <!-- DATE -->
+
+            <div class="reflection-date">
+
+              <span class="reflection-day">
+                {{ post.date | date: "%d" }}
+              </span>
+
+              <span class="reflection-month">
+                {{ post.date | date: "%b %Y" }}
+              </span>
+
+            </div>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="reflection-content">
+
+
+              <div class="reflection-meta">
+
+
+                {% if post.type
+                  and post.type != "" %}
+
+                  <span>
+                    {{ post.type }}
+                  </span>
+
+                {% endif %}
+
+
+
+                {% if post.creator
+                  and post.creator != "" %}
+
+
+                  {% if post.type
+                    and post.type != "" %}
+
+                    <span class="reflection-dot">
+                      ·
+                    </span>
+
+                  {% endif %}
+
+
+                  <span>
+                    {{ post.creator }}
+                  </span>
+
+
+                {% endif %}
+
+
+              </div>
+
+
+
+              <h2>
+                {{ post.title }}
+              </h2>
+
+
+
+              {% if post.description
+                and post.description != "" %}
+
+                <p class="reflection-description">
+                  {{ post.description }}
+                </p>
+
+              {% endif %}
+
+
+            </div>
+
+
+
+            <!-- IMAGE -->
+
+            {% if post.image
+              and post.image != "" %}
+
+
+              <div class="reflection-image">
+
+                <img
+                  src="{{ post.image | relative_url }}"
+                  alt="{{ post.title }}"
+                >
+
+              </div>
+
+
+            {% else %}
+
+
+              <div class="reflection-image-empty">
+                PAPER
+              </div>
+
+
+            {% endif %}
+
+
+          </article>
+
+
+        </a>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-reflections">
+
+        아직 작성된 Papers 기록이 없습니다.
+
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>
