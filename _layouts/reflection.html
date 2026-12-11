@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>{{ page.title }} | In Passing</title>
+  <title>{{ page.title }} | SH's Archive</title>
 
 
   <!-- =========================
@@ -58,6 +58,58 @@
 
 
 <!-- =========================
+     REFLECTION TYPE
+========================= -->
+
+{% assign reflection_category = "Reflections" %}
+{% assign reflection_url = "/reflections.html" %}
+
+
+{% assign reflection_posts = site.posts
+  | where: "category", "reflections" %}
+
+
+
+<!-- FILMS -->
+
+{% if page.type == "Film" %}
+
+  {% assign reflection_category = "Films" %}
+  {% assign reflection_url = "/films.html" %}
+
+  {% assign reflection_posts = reflection_posts
+    | where: "type", "Film" %}
+
+
+
+<!-- BOOKS -->
+
+{% elsif page.type == "Book" %}
+
+  {% assign reflection_category = "Books" %}
+  {% assign reflection_url = "/books.html" %}
+
+  {% assign reflection_posts = reflection_posts
+    | where: "type", "Book" %}
+
+
+
+<!-- PAPERS -->
+
+{% elsif page.type == "Paper" %}
+
+  {% assign reflection_category = "Papers" %}
+  {% assign reflection_url = "/papers.html" %}
+
+  {% assign reflection_posts = reflection_posts
+    | where: "type", "Paper" %}
+
+
+{% endif %}
+
+
+
+<!-- =========================
      ARTICLE
 ========================= -->
 
@@ -75,7 +127,7 @@
 
 
       <div class="article-category">
-        Reflections
+        {{ reflection_category }}
       </div>
 
 
@@ -119,8 +171,25 @@
 
 
 
+        {% assign has_meta = false %}
+
         {% if page.type
-          or page.creator %}
+          and page.type != "" %}
+
+          {% assign has_meta = true %}
+
+        {% endif %}
+
+
+        {% if page.creator
+          and page.creator != "" %}
+
+          {% assign has_meta = true %}
+
+        {% endif %}
+
+
+        {% if has_meta %}
 
           <span class="meta-dot">
             ·
@@ -179,9 +248,7 @@
          FIND PREVIOUS / NEXT
     ========================= -->
 
-    {% assign reflection_posts = site.posts
-      | where: "category", "reflections" %}
-
+    <!-- 동일한 유형의 게시글에서 이전 글과 다음 글 찾기 -->
 
     {% assign older_reflection = nil %}
     {% assign newer_reflection = nil %}
@@ -217,6 +284,9 @@
             reflection_posts[newer_index] %}
 
         {% endunless %}
+
+
+        {% break %}
 
 
       {% endif %}
@@ -304,17 +374,19 @@
 
 
 
-      <!-- REFLECTIONS CATEGORY -->
+      <!-- =========================
+           REFLECTION CATEGORY
+      ========================= -->
 
       <div class="category-block">
 
 
         <span class="category-title">
-          Reflections
+          {{ reflection_category }}
         </span>
 
 
-        <a href="{{ '/reflections.html' | relative_url }}">
+        <a href="{{ reflection_url | relative_url }}">
 
           <div class="category-name">
             View all
@@ -323,6 +395,8 @@
         </a>
 
 
+
+        <!-- 동일한 유형의 다른 게시글 미리보기 -->
 
         <div class="category-preview">
 
