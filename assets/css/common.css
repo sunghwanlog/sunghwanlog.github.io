@@ -4,6 +4,25 @@
 
 
 /* =========================
+   PRETENDARD VARIABLE FONT
+========================= */
+
+/* GitHub 저장소에 직접 업로드한 웹폰트 사용 */
+
+@font-face {
+  font-family: "Pretendard Variable";
+
+  src: url("../fonts/PretendardVariable.woff2") format("woff2");
+
+  font-weight: 100 900; /* 지원하는 글자 굵기 범위 */
+
+  font-style: normal;
+
+  font-display: swap; /* 폰트 로딩 중에도 텍스트 표시 */
+}
+
+
+/* =========================
    BOX SIZING
 ========================= */
 
@@ -19,13 +38,17 @@
 body {
   margin: 0;
 
+  /* 홈페이지 기본 폰트 및 대체 폰트 */
+
   font-family:
-    Arial,
+    "Pretendard Variable",
     "Noto Sans KR",
+    Arial,
     sans-serif;
 
-  color: #222;
-  background: #ffffff;
+  color: #222; /* 기본 글자 색상 */
+
+  background: #ffffff; /* 홈페이지 배경 색상 */
 }
 
 
@@ -34,16 +57,21 @@ body {
 ========================= */
 
 .container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
+  width: 90%; /* 화면 대비 콘텐츠 영역 너비 */
+
+  max-width: 1100px; /* 콘텐츠 영역 최대 너비 */
+
+  margin: auto; /* 콘텐츠 영역 가운데 정렬 */
 }
+
 
 /* =========================
    SCROLLBAR
 ========================= */
 
 html {
+  /* 스크롤바 유무에 따른 화면 좌우 이동 방지 */
+
   scrollbar-gutter: stable;
 }
 
@@ -53,13 +81,13 @@ html {
 ========================= */
 
 footer {
-  padding: 35px 0;
+  padding: 35px 0; /* 하단 영역의 상하 여백 */
 
   border-top: 1px solid #eeeeee;
 
   text-align: center;
 
-  color: #999;
+  color: #999; /* 하단 글자 색상 */
 
-  font-size: 13px;
+  font-size: 13px; /* 하단 글자 크기 */
 }
