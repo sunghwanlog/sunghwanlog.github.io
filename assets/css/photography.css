@@ -8,29 +8,30 @@
 ========================= */
 
 .page-header {
-  padding: 70px 0 45px;
+  padding: 70px 0 45px; /* 페이지 제목 영역 상하 여백 */
 }
 
 
 .page-header h1 {
-  margin: 0 0 15px;
+  margin: 0 0 15px; /* 제목과 소개 문구 사이의 간격 */
 
-  font-family:
-    Georgia,
-    serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 48px;
+  font-size: 48px; /* Photography 페이지 제목 글씨 크기 */
 }
 
 
 .page-header p {
   margin: 0;
 
-  color: #666;
+  color: #666; /* 페이지 소개 문구 글씨 색상 */
 
-  line-height: 1.8;
-  font-size: 15px;
+  line-height: 1.8; /* 소개 문구 줄 높이 */
+
+  font-size: 15px; /* 페이지 소개 문구 글씨 크기 */
 }
+
 
 
 /* =========================
@@ -40,88 +41,123 @@
 .gallery {
   display: grid;
 
+  /* 한 줄에 사진 카드 3개 표시 */
   grid-template-columns:
     repeat(3, 1fr);
 
-  gap: 25px;
+  gap: 25px; /* 사진 카드 사이의 간격 */
 }
 
 
 .photo-card {
   overflow: hidden;
 
-  border-radius: 14px;
+  border-radius: 14px; /* 사진 카드 모서리 둥글기 */
+
   border: 1px solid #e8e8e8;
 
   background: white;
 
+  /* 카드 이동 및 그림자 효과를 부드럽게 처리 */
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 
 
+
+/* 사진 카드에 커서를 올렸을 때 */
+
 .photo-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px); /* 카드를 위로 이동 */
 
   box-shadow:
     0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
 
+
+/* 사진 카드 전체를 클릭 가능하게 */
+
 .photo-link {
   display: block;
 
   color: inherit;
+
   text-decoration: none;
 }
 
 
+
+/* =========================
+   PHOTO IMAGE
+========================= */
+
 .photo-card img {
   width: 100%;
-  height: 260px;
+
+  height: 260px; /* 사진 카드의 이미지 높이 */
 
   display: block;
 
-  object-fit: cover;
+  object-fit: cover; /* 이미지 비율을 유지하면서 영역 채우기 */
 
   transition:
     transform 0.4s ease;
 }
 
 
+
+/* 사진 카드에 커서를 올렸을 때 이미지 확대 */
+
 .photo-card:hover img {
   transform: scale(1.03);
 }
 
 
+
+/* =========================
+   PHOTO CONTENT
+========================= */
+
 .photo-content {
-  padding: 18px;
+  padding: 18px; /* 사진 카드 텍스트 영역 내부 여백 */
 }
 
+
+
+/* 촬영 날짜 */
 
 .photo-date {
-  color: #888;
+  color: #888; /* 촬영 날짜 글씨 색상 */
 
-  font-size: 12px;
+  font-size: 12px; /* 촬영 날짜 글씨 크기 */
 }
 
+
+
+/* 사진 게시글 제목 */
 
 .photo-content h2 {
   margin: 10px 0 8px;
 
-  font-size: 18px;
+  font-size: 18px; /* 사진 게시글 제목 글씨 크기 */
 }
 
+
+
+/* 사진 게시글 요약 설명 */
 
 .photo-content p {
   margin: 0;
 
-  color: #666;
+  color: #666; /* 게시글 설명 글씨 색상 */
 
-  line-height: 1.7;
-  font-size: 14px;
+  line-height: 1.7; /* 게시글 설명 줄 높이 */
+
+  font-size: 14px; /* 게시글 설명 글씨 크기 */
 }
+
 
 
 /* =========================
@@ -129,17 +165,22 @@
 ========================= */
 
 footer {
-  margin-top: 80px;
+  margin-top: 80px; /* 사진 목록과 Footer 사이의 간격 */
 }
+
 
 
 /* =========================
    TABLET
 ========================= */
 
+/* 화면 너비가 900px 이하일 때 적용 */
+
 @media (max-width: 900px) {
 
   .gallery {
+
+    /* 한 줄에 사진 카드 2개 표시 */
     grid-template-columns:
       repeat(2, 1fr);
   }
@@ -147,19 +188,22 @@ footer {
 }
 
 
+
 /* =========================
    MOBILE
 ========================= */
 
+/* 화면 너비가 650px 이하일 때 적용 */
+
 @media (max-width: 650px) {
 
   .gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* 한 줄에 사진 카드 1개 표시 */
   }
 
 
   .page-header h1 {
-    font-size: 38px;
+    font-size: 38px; /* 모바일 Photography 페이지 제목 글씨 크기 */
   }
 
 }
