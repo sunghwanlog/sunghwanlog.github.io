@@ -37,12 +37,12 @@
 
 
   <!-- =========================
-       RUNNING CSS
+       ACTIVITY CSS
   ========================= -->
 
   <link
     rel="stylesheet"
-    href="{{ '/assets/css/running.css' | relative_url }}"
+    href="{{ '/assets/css/activity.css' | relative_url }}"
   >
 
 </head>
@@ -67,15 +67,17 @@
 <main class="container">
 
 
-  <!-- Running 소개 -->
+  <!-- =========================
+       RUNNING HEADER
+  ========================= -->
 
-  <section class="running-header">
+  <section class="activity-header">
 
     <h1>
       Running
     </h1>
 
-    <p class="running-intro">
+    <p class="activity-intro">
       Miles, routes, pace, and the days in between.
     </p>
 
@@ -87,11 +89,12 @@
        RUNNING LIST
   ========================= -->
 
-  <section class="running-list">
+  <section class="activity-list">
 
 
     {% assign running_posts = site.posts
-      | where: "category", "running" %}
+      | where: "category", "activity"
+      | where: "type", "Running" %}
 
 
     {% if running_posts.size > 0 %}
@@ -103,12 +106,12 @@
         <!-- 카드 전체가 개별 Running 글로 이동 -->
 
         <a
-          class="running-link"
+          class="activity-link"
           href="{{ post.url | relative_url }}"
         >
 
 
-          <article class="running-post">
+          <article class="activity-post">
 
 
 
@@ -116,13 +119,13 @@
                  DATE
             ========================= -->
 
-            <div class="running-date">
+            <div class="activity-date">
 
-              <span class="running-day">
+              <span class="activity-day">
                 {{ post.date | date: "%d" }}
               </span>
 
-              <span class="running-month">
+              <span class="activity-month">
                 {{ post.date | date: "%b %Y" }}
               </span>
 
@@ -134,15 +137,14 @@
                  RUNNING CONTENT
             ========================= -->
 
-            <div class="running-content">
+            <div class="activity-content">
 
 
               <!-- LOCATION -->
 
-              {% if post.location
-                and post.location != "" %}
+              {% if post.location != blank %}
 
-                <div class="running-location">
+                <div class="activity-location">
                   {{ post.location }}
                 </div>
 
@@ -152,85 +154,118 @@
 
               <!-- TITLE -->
 
-              <h2 class="running-title">
+              <h2 class="activity-title">
                 {{ post.title }}
               </h2>
 
 
 
               <!-- =========================
-                   거리 / 시간 / 페이스
+                   ACTIVITY STATS
               ========================= -->
 
-              <div class="running-stats">
+              {% if post.distance != blank
+                or post.duration != blank
+                or post.pace != blank
+                or post.elevation != blank %}
 
 
-                {% if post.distance
-                  and post.distance != "" %}
-
-                  <div class="running-stat">
-
-                    <span class="running-stat-value">
-                      {{ post.distance }}
-                    </span>
-
-                    <span class="running-stat-label">
-                      Distance
-                    </span>
-
-                  </div>
-
-                {% endif %}
+                <div class="activity-stats">
 
 
+                  <!-- DISTANCE -->
 
-                {% if post.duration
-                  and post.duration != "" %}
+                  {% if post.distance != blank %}
 
-                  <div class="running-stat">
+                    <div class="activity-stat">
 
-                    <span class="running-stat-value">
-                      {{ post.duration }}
-                    </span>
+                      <span class="activity-stat-value">
+                        {{ post.distance }}
+                      </span>
 
-                    <span class="running-stat-label">
-                      Time
-                    </span>
+                      <span class="activity-stat-label">
+                        Distance
+                      </span>
 
-                  </div>
+                    </div>
 
-                {% endif %}
+                  {% endif %}
 
 
 
-                {% if post.pace
-                  and post.pace != "" %}
+                  <!-- TIME -->
 
-                  <div class="running-stat">
+                  {% if post.duration != blank %}
 
-                    <span class="running-stat-value">
-                      {{ post.pace }}
-                    </span>
+                    <div class="activity-stat">
 
-                    <span class="running-stat-label">
-                      Pace
-                    </span>
+                      <span class="activity-stat-value">
+                        {{ post.duration }}
+                      </span>
 
-                  </div>
+                      <span class="activity-stat-label">
+                        Time
+                      </span>
 
-                {% endif %}
+                    </div>
 
-
-              </div>
+                  {% endif %}
 
 
 
-              <!-- DESCRIPTION -->
+                  <!-- PACE -->
 
-              {% if post.description
-                and post.description != "" %}
+                  {% if post.pace != blank %}
 
-                <p class="running-description">
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.pace }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Pace
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+
+                  <!-- ELEVATION -->
+
+                  {% if post.elevation != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.elevation }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Elevation
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                </div>
+
+
+              {% endif %}
+
+
+
+              <!-- =========================
+                   DESCRIPTION
+              ========================= -->
+
+              {% if post.description != blank %}
+
+                <p class="activity-description">
                   {{ post.description }}
                 </p>
 
@@ -242,17 +277,49 @@
 
 
             <!-- =========================
-                 GPS IMAGE
+                 SELECT RUNNING IMAGE
             ========================= -->
 
-            {% if post.gps_image
-              and post.gps_image != "" %}
+            {% assign activity_image = nil %}
 
-              <div class="running-gps">
+            {% assign image_is_gps = false %}
+
+
+
+            <!-- GPS IMAGE -->
+
+            {% if post.gps_image != blank %}
+
+              {% assign activity_image =
+                post.gps_image %}
+
+              {% assign image_is_gps = true %}
+
+
+
+            <!-- ALTERNATIVE IMAGE -->
+
+            {% elsif post.image != blank %}
+
+              {% assign activity_image =
+                post.image %}
+
+            {% endif %}
+
+
+
+            <!-- =========================
+                 RUNNING IMAGE
+            ========================= -->
+
+            {% if activity_image %}
+
+
+              <div class="activity-image">
 
                 <img
-                  src="{{ post.gps_image | relative_url }}"
-                  alt="{{ post.title }} GPS 기록"
+                  src="{{ activity_image | relative_url }}"
+                  alt="{{ post.title | escape }}{% if image_is_gps %} GPS 기록{% endif %}"
                 >
 
               </div>
@@ -261,7 +328,7 @@
             {% else %}
 
 
-              <div class="running-gps-empty">
+              <div class="activity-image-empty">
                 GPS RECORD
               </div>
 
@@ -282,7 +349,7 @@
     {% else %}
 
 
-      <div class="empty-running">
+      <div class="empty-activity">
 
         아직 작성된 Running 기록이 없습니다.
 
