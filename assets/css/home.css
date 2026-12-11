@@ -8,7 +8,7 @@
 ========================= */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* 페이지 스크롤을 부드럽게 처리 */
 }
 
 
@@ -18,9 +18,14 @@ html {
 ========================= */
 
 .hero {
-  margin-top: 35px;
-  height: 430px;
-  border-radius: 18px;
+  margin-top: 35px; /* 헤더와 대표 이미지 사이의 간격 */
+
+  height: 430px; /* 대표 이미지 영역 높이 */
+
+  border-radius: 18px; /* 대표 이미지 모서리 둥글기 */
+
+
+  /* 대표 이미지 및 어두운 그라데이션 효과 */
 
   background:
     linear-gradient(
@@ -30,7 +35,9 @@ html {
     url("../../images/hero.jpg");
 
   background-size: cover;
-  background-position: center 70%;
+
+  background-position: center 70%; /* 대표 이미지 표시 위치 */
+
   background-repeat: no-repeat;
 
   display: flex;
@@ -43,8 +50,12 @@ html {
 
 
 .hero h1 {
-  font-family: Georgia, serif;
-  font-size: 52px;
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+  font-size: 52px; /* 대표 이미지 위 제목 글씨 크기 */
+
   margin: 0 0 12px;
 }
 
@@ -52,7 +63,8 @@ html {
 .hero p {
   margin: 0;
 
-  font-size: 17px;
+  font-size: 17px; /* 대표 이미지 위 설명 글씨 크기 */
+
   line-height: 1.7;
 }
 
@@ -63,18 +75,23 @@ html {
 ========================= */
 
 .section-title {
-  margin-top: 55px;
-  margin-bottom: 25px;
+  margin-top: 55px; /* 대표 이미지와 Recent Stories 사이 간격 */
+
+  margin-bottom: 25px; /* Recent Stories 제목과 카드 사이 간격 */
 
   display: flex;
+
   justify-content: space-between;
   align-items: center;
 }
 
 
 .section-title h2 {
-  font-family: Georgia, serif;
-  font-size: 28px;
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+  font-size: 28px; /* Recent Stories 제목 글씨 크기 */
 
   margin: 0;
 }
@@ -88,9 +105,9 @@ html {
 .posts {
   display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr); /* 한 줄에 카드 3개 표시 */
 
-  gap: 25px;
+  gap: 25px; /* 게시글 카드 사이의 간격 */
 }
 
 
@@ -108,7 +125,8 @@ html {
   height: 100%;
 
   border: 1px solid #e7e7e7;
-  border-radius: 14px;
+
+  border-radius: 14px; /* 카드 모서리 둥글기 */
 
   overflow: hidden;
 
@@ -120,8 +138,10 @@ html {
 }
 
 
+/* 카드에 커서를 올렸을 때 */
+
 .card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px); /* 카드를 위로 이동 */
 
   box-shadow:
     0 10px 25px
@@ -136,15 +156,18 @@ html {
 
 .card-image-real {
   width: 100%;
-  height: 190px;
 
-  object-fit: cover;
+  height: 190px; /* 게시글 카드 대표 이미지 높이 */
+
+  object-fit: cover; /* 이미지 비율을 유지하면서 영역 채우기 */
 
   display: block;
 
   transition: transform 0.4s ease;
 }
 
+
+/* 카드에 커서를 올렸을 때 이미지 확대 */
 
 .card:hover .card-image-real {
   transform: scale(1.03);
@@ -156,9 +179,12 @@ html {
    PLACEHOLDER
 ========================= */
 
+/* 대표 이미지가 없는 게시글의 대체 이미지 영역 */
+
 .card-placeholder {
   width: 100%;
-  height: 190px;
+
+  height: 190px; /* 실제 대표 이미지와 동일한 높이 */
 }
 
 
@@ -252,49 +278,59 @@ html {
 ========================= */
 
 .card-content {
-  padding: 20px;
+  padding: 20px; /* 카드 텍스트 영역 내부 여백 */
 }
 
+
+/* 게시글 날짜 */
 
 .date {
-  color: #888;
+  color: #888; /* 날짜 글씨 색상 */
 
-  font-size: 12px;
+  font-size: 12px; /* 날짜 글씨 크기 */
 }
 
+
+/* 게시글 카테고리 */
 
 .category {
   display: inline-block;
 
-  margin-top: 14px;
+  margin-top: 14px; /* 게시글 설명과 카테고리 사이 간격 */
 
   padding: 5px 10px;
 
-  background: #f1f3f5;
+  background: #f1f3f5; /* 카테고리 배경 색상 */
 
   border-radius: 20px;
 
-  font-size: 11px;
+  font-size: 11px; /* 카테고리 글씨 크기 */
+
   color: #555;
 }
 
 
+/* 게시글 제목 */
+
 .card h3 {
   margin: 12px 0 8px;
 
-  font-size: 19px;
+  font-size: 19px; /* 게시글 제목 글씨 크기 */
+
   line-height: 1.4;
 }
 
 
+/* 게시글 요약 설명 */
+
 .card p {
   margin: 0;
 
-  color: #666;
+  color: #666; /* 게시글 설명 글씨 색상 */
 
   line-height: 1.7;
 
-  font-size: 14px;
+  font-size: 14px; /* 게시글 설명 글씨 크기 */
 }
 
 
@@ -304,9 +340,9 @@ html {
 ========================= */
 
 .archive-intro {
-  margin-top: 75px;
+  margin-top: 75px; /* 게시글 카드와 홈페이지 소개 영역 사이 간격 */
 
-  padding: 50px;
+  padding: 50px; /* 홈페이지 소개 영역 내부 여백 */
 
   background: #f8f8f6;
 
@@ -319,9 +355,10 @@ html {
 .archive-intro h2 {
   margin: 0 0 18px;
 
-  font-family: Georgia, serif;
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
 
-  font-size: 27px;
+  font-size: 27px; /* '삶을 기록하다' 제목 글씨 크기 */
 }
 
 
@@ -332,7 +369,8 @@ html {
 
   color: #666;
 
-  font-size: 14px;
+  font-size: 14px; /* 홈페이지 소개 문구 글씨 크기 */
+
   line-height: 1.9;
 }
 
@@ -343,7 +381,7 @@ html {
 ========================= */
 
 footer {
-  margin-top: 80px;
+  margin-top: 80px; /* 홈페이지 콘텐츠와 Footer 사이 간격 */
 }
 
 
@@ -352,10 +390,12 @@ footer {
    TABLET
 ========================= */
 
+/* 화면 너비가 950px 이하일 때 적용 */
+
 @media (max-width: 950px) {
 
   .posts {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr); /* 한 줄에 카드 2개 표시 */
   }
 
 }
@@ -366,37 +406,39 @@ footer {
    MOBILE
 ========================= */
 
+/* 화면 너비가 650px 이하일 때 적용 */
+
 @media (max-width: 650px) {
 
   .container {
-    width: 92%;
+    width: 92%; /* 모바일 콘텐츠 영역 너비 */
   }
 
 
   .hero {
-    height: 330px;
+    height: 330px; /* 모바일 대표 이미지 높이 */
 
     padding: 30px;
   }
 
 
   .hero h1 {
-    font-size: 38px;
+    font-size: 38px; /* 모바일 대표 이미지 위 제목 글씨 크기 */
   }
 
 
   .hero p {
-    font-size: 15px;
+    font-size: 15px; /* 모바일 대표 이미지 위 설명 글씨 크기 */
   }
 
 
   .posts {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* 한 줄에 카드 1개 표시 */
   }
 
 
   .archive-intro {
-    padding: 35px 25px;
+    padding: 35px 25px; /* 모바일 홈페이지 소개 영역 내부 여백 */
   }
 
 }
