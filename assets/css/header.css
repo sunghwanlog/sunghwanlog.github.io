@@ -25,14 +25,10 @@ header nav {
 ========================= */
 
 header .logo {
-  font-family:
-    Georgia,
-    serif;
-
-  font-size: 25px;
+  font-family: Georgia, serif;
+  font-size: 32px; /* 상단 SH's Archive 로고 글씨 크기 */
   font-weight: bold;
 }
-
 
 header .logo a {
   margin: 0;
