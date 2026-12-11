@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>{{ page.title }} | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       ACTIVITY POST CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/activity-post.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     ACTIVITY TYPE
+========================= -->
+
+{% assign activity_category = "Activity" %}
+
+{% assign activity_url = "/activity.html" %}
+
+{% assign activity_posts = site.posts
+  | where: "category", "activity" %}
+
+
+
+<!-- RUNNING -->
+
+{% if page.type == "Running" %}
+
+  {% assign activity_category = "Running" %}
+
+  {% assign activity_url = "/running.html" %}
+
+  {% assign activity_posts = activity_posts
+    | where: "type", "Running" %}
+
+
+
+<!-- HIKING -->
+
+{% elsif page.type == "Hiking" %}
+
+  {% assign activity_category = "Hiking" %}
+
+  {% assign activity_url = "/hiking.html" %}
+
+  {% assign activity_posts = activity_posts
+    | where: "type", "Hiking" %}
+
+{% endif %}
+
+
+
+<!-- =========================
+     ACTIVITY HERO IMAGE
+========================= -->
+
+{% assign hero_image = nil %}
+{% assign hero_is_gps = false %}
+
+
+
+{% if page.type == "Running" %}
+
+
+  {% if page.gps_image and page.gps_image != "" %}
+
+    {% assign hero_image = page.gps_image %}
+    {% assign hero_is_gps = true %}
+
+  {% elsif page.image and page.image != "" %}
+
+    {% assign hero_image = page.image %}
+
+  {% endif %}
+
+
+
+{% else %}
+
+
+  {% if page.image and page.image != "" %}
+
+    {% assign hero_image = page.image %}
+
+  {% elsif page.gps_image and page.gps_image != "" %}
+
+    {% assign hero_image = page.gps_image %}
+    {% assign hero_is_gps = true %}
+
+  {% endif %}
+
+
+{% endif %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <article class="article">
+
+
+    <!-- =========================
+         ARTICLE HEADER
+    ========================= -->
+
+    <div class="article-header">
+
+
+      <!-- CATEGORY -->
+
+      <div class="article-category">
+        {{ activity_category }}
+      </div>
+
+
+
+      <!-- TITLE -->
+
+      <h1 class="article-title">
+        {{ page.title }}
+      </h1>
+
+
+
+      <!-- META -->
+
+      <div class="article-meta">
+
+
+        {% if page.location and page.location != "" %}
+
+          <span class="article-location">
+            {{ page.location }}
+          </span>
+
+          <span class="meta-dot">
+            ·
+          </span>
+
+        {% endif %}
+
+
+        <span>
+          {{ page.date | date: "%B %d, %Y" }}
+        </span>
+
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         HERO IMAGE
+    ========================= -->
+
+    {% if hero_image %}
+
+
+      <div class="activity-hero{% if hero_is_gps %} is-gps{% endif %}">
+
+        <img
+          src="{{ hero_image | relative_url }}"
+          alt="{{ page.title | escape }}{% if hero_is_gps %} GPS 기록{% endif %}"
+        >
+
+      </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         CHECK ACTIVITY STATS
+    ========================= -->
+
+    {% assign has_stats = false %}
+
+
+    {% if page.distance and page.distance != "" %}
+
+      {% assign has_stats = true %}
+
+    {% endif %}
+
+
+    {% if page.duration and page.duration != "" %}
+
+      {% assign has_stats = true %}
+
+    {% endif %}
+
+
+    {% if page.pace and page.pace != "" %}
+
+      {% assign has_stats = true %}
+
+    {% endif %}
+
+
+    {% if page.elevation and page.elevation != "" %}
+
+      {% assign has_stats = true %}
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         ACTIVITY STATS
+    ========================= -->
+
+    {% if has_stats %}
+
+
+      <div class="activity-stats">
+
+
+        <!-- DISTANCE -->
+
+        {% if page.distance and page.distance != "" %}
+
+
+          <div class="activity-stat">
+
+            <span class="stat-label">
+              Distance
+            </span>
+
+            <span class="stat-value">
+              {{ page.distance }}
+            </span>
+
+          </div>
+
+
+        {% endif %}
+
+
+
+        <!-- TIME -->
+
+        {% if page.duration and page.duration != "" %}
+
+
+          <div class="activity-stat">
+
+            <span class="stat-label">
+              Time
+            </span>
+
+            <span class="stat-value">
+              {{ page.duration }}
+            </span>
+
+          </div>
+
+
+        {% endif %}
+
+
+
+        <!-- PACE -->
+
+        {% if page.pace and page.pace != "" %}
+
+
+          <div class="activity-stat">
+
+            <span class="stat-label">
+              Pace
+            </span>
+
+            <span class="stat-value">
+              {{ page.pace }}
+            </span>
+
+          </div>
+
+
+        {% endif %}
+
+
+
+        <!-- ELEVATION -->
+
+        {% if page.elevation and page.elevation != "" %}
+
+
+          <div class="activity-stat">
+
+            <span class="stat-label">
+              Elevation
+            </span>
+
+            <span class="stat-value">
+              {{ page.elevation }}
+            </span>
+
+          </div>
+
+
+        {% endif %}
+
+
+      </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         STORY
+    ========================= -->
+
+    <section class="story">
+
+      {{ content }}
+
+    </section>
+
+
+
+    <!-- =========================
+         FIND PREVIOUS / NEXT
+    ========================= -->
+
+    {% assign older_activity = nil %}
+
+    {% assign newer_activity = nil %}
+
+
+
+    {% for post in activity_posts %}
+
+
+      {% if post.url == page.url %}
+
+
+        {% assign current_index =
+          forloop.index0 %}
+
+
+
+        <!-- OLDER POST -->
+
+        {% unless forloop.last %}
+
+          {% assign older_index =
+            current_index | plus: 1 %}
+
+          {% assign older_activity =
+            activity_posts[older_index] %}
+
+        {% endunless %}
+
+
+
+        <!-- NEWER POST -->
+
+        {% unless forloop.first %}
+
+          {% assign newer_index =
+            current_index | minus: 1 %}
+
+          {% assign newer_activity =
+            activity_posts[newer_index] %}
+
+        {% endunless %}
+
+
+
+        {% break %}
+
+
+      {% endif %}
+
+
+    {% endfor %}
+
+
+
+    <!-- =========================
+         BOTTOM NAVIGATION
+    ========================= -->
+
+    <section class="post-navigation">
+
+
+      <!-- PREVIOUS : NEWER POST -->
+
+      <div class="nav-item">
+
+
+        <span class="nav-label">
+          Previous
+        </span>
+
+
+        {% if newer_activity %}
+
+
+          <a
+            href="{{ newer_activity.url | relative_url }}"
+          >
+
+            <div class="nav-title">
+              {{ newer_activity.title }}
+            </div>
+
+          </a>
+
+
+        {% else %}
+
+
+          <div class="nav-title">
+            —
+          </div>
+
+
+        {% endif %}
+
+
+      </div>
+
+
+
+      <!-- NEXT : OLDER POST -->
+
+      <div class="nav-item">
+
+
+        <span class="nav-label">
+          Next
+        </span>
+
+
+        {% if older_activity %}
+
+
+          <a
+            href="{{ older_activity.url | relative_url }}"
+          >
+
+            <div class="nav-title">
+              {{ older_activity.title }}
+            </div>
+
+          </a>
+
+
+        {% else %}
+
+
+          <div class="nav-title">
+            —
+          </div>
+
+
+        {% endif %}
+
+
+      </div>
+
+
+
+      <!-- =========================
+           ACTIVITY CATEGORY
+      ========================= -->
+
+      <div class="category-block">
+
+
+        <span class="category-title">
+          {{ activity_category }}
+        </span>
+
+
+        <a
+          href="{{ activity_url | relative_url }}"
+        >
+
+          <div class="category-name">
+            View all
+          </div>
+
+        </a>
+
+
+
+        <!-- CATEGORY PREVIEW -->
+
+        <div class="category-preview">
+
+
+          {% assign preview_count = 0 %}
+
+
+
+          {% for post in activity_posts %}
+
+
+            {% if post.url != page.url
+              and preview_count < 3 %}
+
+
+
+              <!-- SELECT PREVIEW IMAGE -->
+
+              {% assign preview_image = nil %}
+
+              {% assign preview_is_gps = false %}
+
+
+
+              {% if post.type == "Running" %}
+
+
+                {% if post.gps_image and post.gps_image != "" %}
+
+                  {% assign preview_image = post.gps_image %}
+
+                  {% assign preview_is_gps = true %}
+
+                {% elsif post.image and post.image != "" %}
+
+                  {% assign preview_image = post.image %}
+
+                {% endif %}
+
+
+
+              {% else %}
+
+
+                {% if post.image and post.image != "" %}
+
+                  {% assign preview_image = post.image %}
+
+                {% elsif post.gps_image and post.gps_image != "" %}
+
+                  {% assign preview_image = post.gps_image %}
+
+                  {% assign preview_is_gps = true %}
+
+                {% endif %}
+
+
+              {% endif %}
+
+
+
+              <!-- PREVIEW ITEM -->
+
+              <a
+                class="category-preview-item{% if preview_is_gps %} is-gps{% endif %}"
+                href="{{ post.url | relative_url }}"
+                aria-label="{{ post.title | escape }}"
+              >
+
+
+                {% if preview_image %}
+
+
+                  <img
+                    src="{{ preview_image | relative_url }}"
+                    alt="{{ post.title | escape }}"
+                  >
+
+
+                {% else %}
+
+
+                  <div class="category-preview-empty">
+                  </div>
+
+
+                {% endif %}
+
+
+              </a>
+
+
+
+              {% assign preview_count =
+                preview_count | plus: 1 %}
+
+
+            {% endif %}
+
+
+          {% endfor %}
+
+
+        </div>
+
+
+      </div>
+
+
+    </section>
+
+
+  </article>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>
