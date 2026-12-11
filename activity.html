@@ -1,0 +1,446 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Activity | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       ACTIVITY CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/activity.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- =========================
+       ACTIVITY HEADER
+  ========================= -->
+
+  <section class="activity-header">
+
+    <h1>
+      Activity
+    </h1>
+
+    <p class="activity-intro">
+      Miles, trails, and days spent moving.
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       ACTIVITY LIST
+  ========================= -->
+
+  <section class="activity-list">
+
+
+    {% assign activity_posts = site.posts
+      | where: "category", "activity" %}
+
+
+    {% if activity_posts.size > 0 %}
+
+
+      {% for post in activity_posts %}
+
+
+        <!-- 카드 전체가 개별 게시글로 이동 -->
+
+        <a
+          class="activity-link"
+          href="{{ post.url | relative_url }}"
+        >
+
+
+          <article class="activity-post">
+
+
+
+            <!-- =========================
+                 DATE
+            ========================= -->
+
+            <div class="activity-date">
+
+              <span class="activity-day">
+                {{ post.date | date: "%d" }}
+              </span>
+
+              <span class="activity-month">
+                {{ post.date | date: "%b %Y" }}
+              </span>
+
+            </div>
+
+
+
+            <!-- =========================
+                 ACTIVITY CONTENT
+            ========================= -->
+
+            <div class="activity-content">
+
+
+              <!-- TYPE / LOCATION -->
+
+              {% if post.type != blank
+                or post.location != blank %}
+
+                <div class="activity-location">
+
+
+                  {% if post.type != blank %}
+
+                    {{ post.type }}
+
+                  {% endif %}
+
+
+                  {% if post.location != blank %}
+
+
+                    {% if post.type != blank %}
+
+                      ·
+
+                    {% endif %}
+
+
+                    {{ post.location }}
+
+
+                  {% endif %}
+
+
+                </div>
+
+              {% endif %}
+
+
+
+              <!-- TITLE -->
+
+              <h2 class="activity-title">
+                {{ post.title }}
+              </h2>
+
+
+
+              <!-- =========================
+                   ACTIVITY STATS
+              ========================= -->
+
+              {% if post.distance != blank
+                or post.duration != blank
+                or post.pace != blank
+                or post.elevation != blank %}
+
+
+                <div class="activity-stats">
+
+
+                  <!-- DISTANCE -->
+
+                  {% if post.distance != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.distance }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Distance
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+
+                  <!-- TIME -->
+
+                  {% if post.duration != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.duration }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Time
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+
+                  <!-- PACE -->
+
+                  {% if post.pace != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.pace }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Pace
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+
+                  <!-- ELEVATION -->
+
+                  {% if post.elevation != blank %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ post.elevation }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Elevation
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                </div>
+
+
+              {% endif %}
+
+
+
+              <!-- =========================
+                   DESCRIPTION
+              ========================= -->
+
+              {% if post.description != blank %}
+
+                <p class="activity-description">
+                  {{ post.description }}
+                </p>
+
+              {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 SELECT ACTIVITY IMAGE
+            ========================= -->
+
+            {% assign activity_image = nil %}
+
+            {% assign image_is_gps = false %}
+
+
+
+            <!-- RUNNING -->
+
+            {% if post.type == "Running" %}
+
+
+              {% if post.gps_image != blank %}
+
+                {% assign activity_image =
+                  post.gps_image %}
+
+                {% assign image_is_gps = true %}
+
+
+              {% elsif post.image != blank %}
+
+                {% assign activity_image =
+                  post.image %}
+
+              {% endif %}
+
+
+
+            <!-- HIKING / OTHER ACTIVITY -->
+
+            {% else %}
+
+
+              {% if post.image != blank %}
+
+                {% assign activity_image =
+                  post.image %}
+
+
+              {% elsif post.gps_image != blank %}
+
+                {% assign activity_image =
+                  post.gps_image %}
+
+                {% assign image_is_gps = true %}
+
+              {% endif %}
+
+
+            {% endif %}
+
+
+
+            <!-- =========================
+                 ACTIVITY IMAGE
+            ========================= -->
+
+            {% if activity_image %}
+
+
+              <div class="activity-image">
+
+                <img
+                  src="{{ activity_image | relative_url }}"
+                  alt="{{ post.title | escape }}{% if image_is_gps %} GPS 기록{% endif %}"
+                >
+
+              </div>
+
+
+            {% else %}
+
+
+              <div class="activity-image-empty">
+
+
+                {% if post.type == "Running" %}
+
+                  GPS RECORD
+
+
+                {% elsif post.type == "Hiking" %}
+
+                  HIKING
+
+
+                {% else %}
+
+                  ACTIVITY
+
+
+                {% endif %}
+
+
+              </div>
+
+
+            {% endif %}
+
+
+          </article>
+
+
+        </a>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-activity">
+
+        아직 작성된 Activity 기록이 없습니다.
+
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>
