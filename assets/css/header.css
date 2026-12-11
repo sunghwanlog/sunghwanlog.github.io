@@ -166,11 +166,11 @@ header .menu .activity-menu .activity-dropdown > a {
   display: block;
 
   margin: 0;
-  padding: 6px 12px;
+  padding: 8px 16px;
 
-  color: #999;
+  color: #777;
 
-  font-size: 13.2px;
+  font-size: 16px; /* Running, Hiking 하위 메뉴 글씨 크기 */
   font-weight: 500;
   line-height: 1.4;
 
