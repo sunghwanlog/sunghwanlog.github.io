@@ -1,20 +1,80 @@
 /* =========================
    COMMON HEADER
+
+   홈페이지 공통 상단 헤더 디자인
+
+   1. 헤더 기본 설정
+   2. 로고 디자인
+   3. 상단 메인 메뉴
+   4. 공통 드롭다운 메뉴
+   5. 드롭다운 내부 메뉴
+   6. 드롭다운 표시 방식
+   7. 태블릿 및 모바일 반응형 설정
+
+   글씨 색상은 common.css의
+   공통 색상 변수를 참조
+
+   메뉴의 크기, 굵기, 간격 및 배치 방식은
+   이 파일에서 독립적으로 관리
+========================= */
+
+
+
+/* =========================
+   COMMON HEADER
+   홈페이지 상단 헤더 기본 설정
 ========================= */
 
 header {
-  padding: 28px 0; /* 헤더 상하 여백 */
 
+  /* 헤더 영역의 내부 여백
+
+     상하 : 28px
+     좌우 : 0
+
+     값을 키우면 상단 헤더의 높이가 증가하고
+     로고와 메뉴 위아래에 더 넓은 공간이 생김
+  */
+  padding: 28px 0;
+
+
+  /* 헤더 하단 구분선
+
+     1px     : 구분선 두께
+     solid   : 실선
+     #eeeeee : 밝은 회색
+
+     글씨 색상과는 별도로 관리
+  */
   border-bottom: 1px solid #eeeeee;
 
+
+  /* 헤더 영역 배경 색상
+
+     #ffffff : 흰색
+  */
   background: #ffffff;
 }
 
 
+
+/* 헤더 내부 로고 및 메뉴 배치 */
+
 header nav {
+
+  /* 로고와 메뉴를 가로 방향으로 배치 */
   display: flex;
 
+
+  /* 로고와 메뉴를 양쪽 끝으로 배치
+
+     왼쪽 : 홈페이지 로고
+     오른쪽 : 상단 메뉴
+  */
   justify-content: space-between;
+
+
+  /* 로고와 메뉴의 세로 위치를 가운데 정렬 */
   align-items: center;
 }
 
@@ -22,6 +82,9 @@ header nav {
 
 /* =========================
    LOGO
+   홈페이지 상단 로고
+
+   SH's Archive
 ========================= */
 
 header .logo {
@@ -29,18 +92,57 @@ header .logo {
   /* common.css의 기본 폰트(Pretendard) 사용 */
   font-family: inherit;
 
-  font-size: 28px; /* 상단 SH's Archive 로고 글씨 크기 */
 
-  font-weight: bold; /* 로고 글씨 굵기 (700) */
+  /* 홈페이지 로고 글씨 크기
+
+     값이 클수록 로고가 크게 표시됨
+
+     PC 및 모바일 모두 28px 적용
+  */
+  font-size: 28px;
+
+
+  /* 홈페이지 로고 글씨 굵기
+
+     normal : 400 (Regular)
+     500    : Medium
+     600    : SemiBold
+     bold   : 700 (Bold)
+
+     현재 bold(700) 적용
+  */
+  font-weight: bold;
 }
 
 
+
+/* 홈페이지 로고 링크 */
+
 header .logo a {
+
+  /* 링크의 기본 외부 여백 제거 */
   margin: 0;
+
+
+  /* 링크의 기본 내부 여백 제거 */
   padding: 0;
 
-  color: #222; /* 로고 글씨 색상 */
 
+  /* 홈페이지 로고 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     현재 #222 적용
+
+     페이지 대제목 및 게시글 제목과
+     동일한 색상으로 관리
+  */
+  color: var(--text-title-color);
+
+
+  /* 링크의 기본 밑줄 제거 */
   text-decoration: none;
 }
 
@@ -48,73 +150,203 @@ header .logo a {
 
 /* =========================
    MAIN MENU
+   홈페이지 상단 메인 메뉴
+
+   Home
+   About
+   Photography
+   Daily
+   Activity
+   Reflections
+   Thoughts
+   Moments
 ========================= */
 
 header .menu {
+
+  /* 상단 메뉴를 가로 방향으로 배치 */
   display: flex;
+
+
+  /* 메뉴를 표시할 공간이 부족하면
+     다음 줄로 자동 줄바꿈 */
   flex-wrap: wrap;
 
+
+  /* PC 화면에서 메뉴를 오른쪽으로 정렬 */
   justify-content: flex-end;
+
+
+  /* 각 메뉴의 세로 위치를 가운데 정렬 */
   align-items: center;
 
-  gap: 28px; /* 상단 메뉴 사이의 간격 */
 
+  /* 상단 메뉴 사이의 가로 및 세로 간격
+
+     값이 클수록 메뉴 사이의 간격이 넓어짐
+
+     PC : 28px
+     태블릿 및 모바일 : 별도 설정 적용
+  */
+  gap: 28px;
+
+
+  /* 메뉴 영역의 기본 외부 여백 제거 */
   margin: 0;
+
+
+  /* 메뉴 영역의 기본 내부 여백 제거 */
   padding: 0;
 }
 
+
+
+/* 개별 상단 메뉴 영역 */
 
 header .menu .menu-item {
+
+  /* 하위 메뉴의 위치를 계산하기 위한 기준 설정 */
   position: relative;
 
+
+  /* 개별 메뉴의 외부 여백 제거 */
   margin: 0;
+
+
+  /* 개별 메뉴의 내부 여백 제거 */
   padding: 0;
 }
 
 
+
+/* 상단 메인 메뉴 링크 */
+
 header .menu .menu-item > a {
+
+  /* 메뉴 링크를 블록 요소로 표시 */
   display: block;
 
+
+  /* 메뉴 링크의 외부 여백 제거 */
   margin: 0;
+
+
+  /* 메뉴 링크의 내부 여백 제거 */
   padding: 0;
 
-  color: #777; /* 기본 메뉴 글씨 색상 */
 
-  /* Home, About, Photography 등 상단 메뉴 */
-  font-size: 18px; /* 글씨 크기 */
-  font-weight: 600; /* 글씨 굵기 */
-  line-height: 1.4; /* 줄 높이 */
+  /* 기본 상단 메뉴 글씨 색상
 
+     common.css의 공통 소개 및 설명 색상 참조
+
+     --text-description-color
+
+     기존 : #777
+     변경 : #666
+
+     현재 선택된 메뉴보다 밝게 표시하면서
+     기본 메뉴의 가독성을 유지
+  */
+  color: var(--text-description-color);
+
+
+  /* 상단 메뉴 글씨 크기
+
+     PC 및 모바일 모두 18px 적용
+  */
+  font-size: 18px;
+
+
+  /* 상단 메뉴 글씨 굵기
+
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+
+     현재 600(SemiBold) 적용
+  */
+  font-weight: 600;
+
+
+  /* 상단 메뉴 줄 높이
+
+     글씨 크기의 1.4배
+
+     현재 18px × 1.4 = 25.2px
+  */
+  line-height: 1.4;
+
+
+  /* 링크의 기본 밑줄 제거 */
   text-decoration: none;
+
+
+  /* 하나의 메뉴 이름이 여러 줄로
+     나뉘어 표시되지 않도록 설정 */
   white-space: nowrap;
 
-  /* 커서를 올렸을 때 색상이 부드럽게 변하도록 설정 */
+
+  /* 마우스를 올렸을 때 글씨 색상이
+     0.15초 동안 부드럽게 변경되도록 설정
+
+     값이 클수록 색상이 천천히 변경됨
+  */
   transition: color 0.15s ease;
 }
 
 
-/* 커서를 올렸을 때 */
+
+/* 상단 메뉴에 마우스 커서를 올렸을 때 */
 
 header .menu .menu-item > a:hover {
-  color: #222;
+
+  /* 공통 제목 색상 적용
+
+     기본 상태 : #666
+     마우스를 올렸을 때 : #222
+
+     메뉴를 진하게 표시하여
+     현재 마우스 위치를 쉽게 구분
+  */
+  color: var(--text-title-color);
 }
 
 
-/* 현재 보고 있는 페이지 */
+
+/* 현재 보고 있는 페이지의 상단 메뉴 */
 
 header .menu .menu-item > a.active {
-  color: #222;
+
+  /* 현재 선택된 메뉴에 공통 제목 색상 적용
+
+     기본 메뉴 : #666
+     선택된 메뉴 : #222
+  */
+  color: var(--text-title-color);
 }
 
 
 
 /* =========================
    COMMON DROPDOWN
-   Activity / Reflections
+   공통 드롭다운 메뉴
+
+   Activity
+     Running
+     Hiking
+
+   Reflections
+     Films
+     Books
+     Papers
 ========================= */
 
 header .menu .activity-menu,
 header .menu .reflections-menu {
+
+  /* 각 상위 메뉴를 하위 메뉴의
+     위치 계산 기준으로 설정 */
   position: relative;
 }
 
@@ -124,54 +356,167 @@ header .menu .reflections-menu {
 
 header .menu .activity-menu .activity-dropdown,
 header .menu .reflections-menu .reflections-dropdown {
+
+  /* 하위 메뉴를 일반적인 메뉴 배치에서 분리하여
+     상위 메뉴를 기준으로 독립적으로 배치 */
   position: absolute;
 
-  top: calc(100% + 8px); /* 상위 메뉴와 하위 메뉴 사이 간격 */
+
+  /* 상위 메뉴와 하위 메뉴 사이의 세로 간격
+
+     100% : 상위 메뉴 높이
+     8px  : 추가 간격
+
+     8px 값을 키우면 하위 메뉴가
+     상위 메뉴에서 더 멀리 표시됨
+
+     아래 ::before의 높이 및 위치와
+     함께 조정하는 것이 좋음
+  */
+  top: calc(100% + 8px);
+
+
+  /* 하위 메뉴를 상위 메뉴의 가로 중앙에 배치하기 위한
+     기준 위치 설정
+
+     실제 가운데 정렬은 아래 transform과 함께 적용
+  */
   left: 50%;
 
-  width: max-content;
-  min-width: 90px; /* 하위 메뉴 상자의 최소 너비 */
 
+  /* 하위 메뉴 내부 텍스트 길이에 맞춰
+     메뉴 상자의 너비를 자동으로 계산 */
+  width: max-content;
+
+
+  /* 하위 메뉴 상자의 최소 너비
+
+     값이 클수록 하위 메뉴 상자가 넓어짐
+  */
+  min-width: 90px;
+
+
+  /* 하위 메뉴 상자의 외부 여백 제거 */
   margin: 0;
+
+
+  /* 하위 메뉴 상자의 내부 여백
+
+     상하 : 5px
+     좌우 : 0
+  */
   padding: 5px 0;
 
+
+  /* 하위 메뉴 상자의 배경 색상 */
   background: #ffffff;
 
+
+  /* 하위 메뉴 상자의 테두리 제거 */
   border: none;
 
-  /* 하위 메뉴 상자의 그림자 */
+
+  /* 하위 메뉴 상자의 그림자
+
+     0    : 그림자의 가로 방향 이동 거리
+     4px  : 그림자의 세로 방향 이동 거리
+     12px : 그림자의 흐림 정도
+     0.06 : 검은색 그림자의 불투명도 (6%)
+
+     불투명도가 높을수록 그림자가 진해짐
+  */
   box-shadow:
     0 4px 12px rgba(0, 0, 0, 0.06);
 
+
+  /* 기본 상태에서는 하위 메뉴를 투명하게 표시
+
+     0 : 완전히 투명
+     1 : 완전히 불투명
+  */
   opacity: 0;
+
+
+  /* 기본 상태에서는 하위 메뉴를 숨김 */
   visibility: hidden;
+
+
+  /* 숨겨진 하위 메뉴에 마우스 클릭이나
+     포인터 이벤트가 발생하지 않도록 설정 */
   pointer-events: none;
 
+
+  /* 하위 메뉴의 기본 위치
+
+     -50% : 하위 메뉴 자체 너비의 절반만큼 왼쪽 이동
+            상위 메뉴를 기준으로 가운데 정렬
+
+     4px  : 기본 상태에서 아래쪽으로 4px 이동
+
+     메뉴가 나타날 때 자연스러운 이동 효과를 제공
+  */
   transform: translate(-50%, 4px);
 
-  /* 하위 메뉴가 부드럽게 나타나도록 설정 */
+
+  /* 하위 메뉴가 부드럽게 나타나고
+     사라지도록 전환 효과 설정
+
+     opacity    : 투명도 변화
+     visibility : 표시 여부 변화
+     transform  : 위치 변화
+
+     0.15s : 0.15초 동안 전환
+  */
   transition:
     opacity 0.15s ease,
     visibility 0.15s ease,
     transform 0.15s ease;
 
+
+  /* 하위 메뉴가 다른 콘텐츠보다
+     앞쪽에 표시되도록 설정
+
+     값이 클수록 동일한 쌓임 맥락에서
+     앞쪽에 표시될 가능성이 높아짐
+  */
   z-index: 1000;
 }
 
 
 
-/* 상위 메뉴와 하위 메뉴 사이의 마우스 이동 공간 */
+/* 상위 메뉴와 하위 메뉴 사이의 마우스 이동 공간
+
+   마우스를 상위 메뉴에서 하위 메뉴로 이동할 때
+   빈 공간으로 인해 하위 메뉴가 사라지는 현상을 방지
+*/
 
 header .menu .activity-menu .activity-dropdown::before,
 header .menu .reflections-menu .reflections-dropdown::before {
+
+  /* 화면에 별도의 문구를 표시하지 않는
+     가상 요소 생성 */
   content: "";
 
+
+  /* 하위 메뉴 상자를 기준으로 독립적인 위치 지정 */
   position: absolute;
 
+
+  /* 하위 메뉴 상단에서 위쪽으로 8px 이동 */
   top: -8px;
+
+
+  /* 하위 메뉴 상자의 전체 너비를 사용 */
   left: 0;
   right: 0;
 
+
+  /* 상위 메뉴와 하위 메뉴 사이의
+     빈 공간을 채우는 가상 요소의 높이
+
+     위의 top: calc(100% + 8px) 설정과
+     동일한 간격을 유지하는 것이 좋음
+  */
   height: 8px;
 }
 
@@ -179,29 +524,98 @@ header .menu .reflections-menu .reflections-dropdown::before {
 
 /* =========================
    DROPDOWN ITEMS
-========================= */
+   드롭다운 내부 메뉴 디자인
 
-/* Running / Hiking / Films / Books / Papers */
+   Running
+   Hiking
+   Films
+   Books
+   Papers
+========================= */
 
 header .menu .activity-menu .activity-dropdown > a,
 header .menu .reflections-menu .reflections-dropdown > a {
+
+  /* 각 하위 메뉴를 독립적인 줄에 표시 */
   display: block;
 
+
+  /* 하위 메뉴 링크의 외부 여백 제거 */
   margin: 0;
-  padding: 8px 16px; /* 하위 메뉴 내부 여백 */
 
-  color: #777; /* 하위 메뉴 기본 글씨 색상 */
 
-  font-size: 16px; /* 하위 메뉴 글씨 크기 */
-  font-weight: 500; /* 하위 메뉴 글씨 굵기 */
-  line-height: 1.4; /* 줄 높이 */
+  /* 개별 하위 메뉴의 내부 여백
 
+     상하 : 8px
+     좌우 : 16px
+
+     상하 값을 키우면 메뉴 사이의 간격이 넓어짐
+     좌우 값을 키우면 메뉴 상자의 너비가 넓어질 수 있음
+  */
+  padding: 8px 16px;
+
+
+  /* 하위 메뉴 기본 글씨 색상
+
+     common.css의 공통 소개 및 설명 색상 참조
+
+     --text-description-color
+
+     기존 : #777
+     변경 : #666
+
+     상단 메인 메뉴와 동일한 색상 적용
+  */
+  color: var(--text-description-color);
+
+
+  /* 하위 메뉴 글씨 크기
+
+     상단 메인 메뉴 : 18px
+     하위 메뉴 : 16px
+
+     상위 메뉴보다 조금 작게 표시하여
+     메뉴의 계층 구조를 구분
+  */
+  font-size: 16px;
+
+
+  /* 하위 메뉴 글씨 굵기
+
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+
+     현재 500(Medium) 적용
+  */
+  font-weight: 500;
+
+
+  /* 하위 메뉴 줄 높이
+
+     글씨 크기의 1.4배
+
+     현재 16px × 1.4 = 22.4px
+  */
+  line-height: 1.4;
+
+
+  /* 하위 메뉴 텍스트 가운데 정렬 */
   text-align: center;
+
+
+  /* 링크의 기본 밑줄 제거 */
   text-decoration: none;
 
+
+  /* 하위 메뉴 이름이 여러 줄로
+     나뉘어 표시되지 않도록 설정 */
   white-space: nowrap;
 
-  /* 글씨 색과 배경색이 부드럽게 변하도록 설정 */
+
+  /* 마우스를 올렸을 때 글씨 색상과 배경색이
+     0.15초 동안 부드럽게 변경되도록 설정 */
   transition:
     color 0.15s ease,
     background 0.15s ease;
@@ -209,12 +623,26 @@ header .menu .reflections-menu .reflections-dropdown > a {
 
 
 
-/* 하위 메뉴에 커서를 올렸을 때 */
+/* 하위 메뉴에 마우스 커서를 올렸을 때 */
 
 header .menu .activity-menu .activity-dropdown > a:hover,
 header .menu .reflections-menu .reflections-dropdown > a:hover {
-  color: #222;
 
+  /* 공통 제목 색상 적용
+
+     기본 상태 : #666
+     마우스를 올렸을 때 : #222
+  */
+  color: var(--text-title-color);
+
+
+  /* 마우스를 올린 하위 메뉴의 배경 색상
+
+     #f5f5f5 : 매우 밝은 회색
+
+     글씨 색상과는 별도로 관리하며
+     기존 배경 색상 유지
+  */
   background: #f5f5f5;
 }
 
@@ -224,26 +652,55 @@ header .menu .reflections-menu .reflections-dropdown > a:hover {
 
 header .menu .activity-menu .activity-dropdown > a.active,
 header .menu .reflections-menu .reflections-dropdown > a.active {
-  color: #222;
+
+  /* 현재 보고 있는 하위 페이지의 메뉴를
+     공통 제목 색상으로 표시
+
+     기본 하위 메뉴 : #666
+     선택된 하위 메뉴 : #222
+  */
+  color: var(--text-title-color);
 }
 
 
 
 /* =========================
    DROPDOWN DISPLAY
+   드롭다운 메뉴 표시 방식
 ========================= */
 
 /* Activity 또는 Reflections에 마우스를 올리거나
-   키보드 포커스가 들어왔을 때 하위 메뉴 표시 */
+   키보드 포커스가 들어왔을 때 하위 메뉴 표시
+
+   hover        : 마우스를 올린 상태
+   focus-within : 메뉴 내부에 키보드 포커스가 있는 상태
+*/
 
 header .menu .activity-menu:hover .activity-dropdown,
 header .menu .activity-menu:focus-within .activity-dropdown,
 header .menu .reflections-menu:hover .reflections-dropdown,
 header .menu .reflections-menu:focus-within .reflections-dropdown {
+
+  /* 하위 메뉴를 완전히 불투명하게 표시 */
   opacity: 1;
+
+
+  /* 숨겨져 있던 하위 메뉴를 화면에 표시 */
   visibility: visible;
+
+
+  /* 하위 메뉴를 클릭할 수 있도록 설정 */
   pointer-events: auto;
 
+
+  /* 하위 메뉴의 최종 표시 위치
+
+     -50% : 상위 메뉴를 기준으로 가로 가운데 정렬
+     0    : 세로 방향 추가 이동 없음
+
+     기본 상태의 4px 위치에서 위쪽으로 이동하면서
+     하위 메뉴가 자연스럽게 나타남
+  */
   transform: translate(-50%, 0);
 }
 
@@ -251,37 +708,85 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
 
 /* =========================
    TABLET / MOBILE
-========================= */
+   태블릿 및 모바일 화면 설정
 
-/* 화면 너비가 900px 이하일 때 적용 */
+   화면 너비가 900px 이하일 때 적용
+
+   글씨 색상, 폰트, 글씨 크기 및 굵기는
+   PC와 동일하게 유지
+
+   좁은 화면에 맞춰 로고와 메뉴의
+   배치 및 간격만 별도로 변경
+========================= */
 
 @media (max-width: 900px) {
 
   header nav {
+
+    /* 로고와 메뉴를 세로 방향으로 배치
+
+       첫 번째 줄 : 홈페이지 로고
+       두 번째 줄 : 상단 메뉴
+    */
     flex-direction: column;
 
+
+    /* 로고와 메뉴를 왼쪽으로 정렬 */
     align-items: flex-start;
   }
 
 
-  header .menu {
-    margin-top: 18px; /* 로고와 메뉴 사이의 간격 */
 
+  header .menu {
+
+    /* 로고와 상단 메뉴 사이의 세로 간격
+
+       값이 클수록 로고와 메뉴가 멀어짐
+    */
+    margin-top: 18px;
+
+
+    /* 태블릿 및 모바일에서 메뉴를 왼쪽으로 정렬 */
     justify-content: flex-start;
 
-    column-gap: 18px; /* 메뉴 좌우 간격 */
-    row-gap: 8px; /* 메뉴 상하 간격 */
+
+    /* 메뉴 사이의 가로 간격
+
+       PC : 28px
+       태블릿 및 모바일 : 18px
+
+       좁은 화면에서 메뉴가 사용할 수 있는
+       공간을 확보하기 위해 간격을 줄임
+    */
+    column-gap: 18px;
+
+
+    /* 메뉴가 여러 줄로 배치될 때
+       각 줄 사이의 세로 간격 */
+    row-gap: 8px;
   }
 
 
+
   header .menu .menu-item {
+
+    /* 개별 메뉴의 외부 여백 제거 */
     margin: 0;
+
+
+    /* 개별 메뉴의 내부 여백 제거 */
     padding: 0;
   }
 
 
+
   header .menu .menu-item > a {
+
+    /* 메뉴 링크의 외부 여백 제거 */
     margin: 0;
+
+
+    /* 메뉴 링크의 내부 여백 제거 */
     padding: 0;
   }
 
