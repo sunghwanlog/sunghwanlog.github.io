@@ -476,49 +476,6 @@
    홈페이지 카테고리 소개 영역
 ========================= */
 
-/* 카테고리 영역의 상단 보조 문구
-   THE LOG */
-
-.section-label {
-
-  /* 보조 문구와 다음 제목 사이의 간격 */
-  margin-bottom: 20px;
-
-
-  /* 보조 문구 글씨 색상
-
-     common.css의 공통 색상 변수 참조
-
-     --text-meta-color
-
-     현재 #888 적용
-  */
-  color: var(--text-meta-color);
-
-
-  /* 보조 문구 글씨 크기 */
-  font-size: 16px;
-
-
-  /* 보조 문구 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-
-     페이지 부제목과 달리 영역 구분을 위한
-     보조 문구이므로 기존 자간 유지
-  */
-  letter-spacing: 1.4px;
-
-
-  /* 영문 보조 문구를 대문자로 변환
-
-     The Log → THE LOG
-  */
-  text-transform: uppercase;
-}
-
-
-
 /* 전체 카테고리 소개 영역 */
 
 .about-categories {
