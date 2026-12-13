@@ -15,6 +15,7 @@
 
   <!-- =========================
        COMMON CSS
+       기본 폰트 및 공통 디자인 설정
   ========================= -->
 
   <link
@@ -25,6 +26,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       상단 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -35,12 +37,69 @@
 
   <!-- =========================
        THOUGHT POST CSS
+       Thoughts 게시글 상세 페이지 디자인
+
+       게시글 전체 영역의 최대 너비
+       게시글 제목 및 작성 날짜
+       본문 글씨 크기 및 굵기
+       본문 줄 높이 및 문단 사이의 여백
+       인용문 및 본문 내부 요소
+       PC 및 모바일 반응형 디자인
+
+       Thoughts의 개별 디자인 설정을 관리
   ========================= -->
 
   <link
     rel="stylesheet"
     href="{{ '/assets/css/thought-post.css' | relative_url }}"
   >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       게시글 하단 공통 목록 디자인
+
+       목록 영역의 최대 너비 및 상단 여백
+       카테고리 이름의 글씨 크기 및 굵기
+       게시글 제목 및 작성 날짜의 글씨 크기
+       현재 게시글의 강조 표시
+       게시글 사이의 구분선 및 여백
+       Previous / Next 버튼
+       View all 및 TOP 버튼
+       PC 및 모바일 반응형 디자인
+
+       다른 카테고리와 동일한 디자인 적용
+
+       하단 목록의 디자인을 변경하려면
+       post-list.css에서 공통으로 수정
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       게시글 하단 공통 목록 기능
+
+       현재 게시글이 포함된 목록 표시
+       페이지당 게시물 수에 따른 목록 이동
+       Previous / Next 버튼의 상태 관리
+       카테고리별 탐색 범위 관리
+
+       Thoughts는 하위 카테고리가 없으므로
+       Thoughts 전체 게시물을 탐색 대상으로 사용
+
+       defer 속성을 사용하여
+       HTML 문서 해석 후 JavaScript 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
 
 </head>
 
@@ -51,6 +110,7 @@
 
 <!-- =========================
      COMMON HEADER
+     홈페이지 상단 공통 헤더
 ========================= -->
 
 {% include header.html %}
@@ -59,6 +119,11 @@
 
 <!-- =========================
      ARTICLE
+     게시글 전체 콘텐츠 영역
+
+     게시글 전체 영역의 최대 너비와
+     헤더 및 게시글 사이의 상단 여백은
+     thought-post.css에서 관리
 ========================= -->
 
 <main class="container">
@@ -67,20 +132,67 @@
   <article class="article">
 
 
-    <!-- ARTICLE HEADER -->
+    <!-- =========================
+         ARTICLE HEADER
+         게시글 제목 및 기본 정보
+
+         1. 카테고리 이름
+         2. 게시글 제목
+         3. 게시글 작성 날짜
+
+         각 항목의 글씨 크기, 굵기,
+         색상, 줄 높이 및 여백은
+         thought-post.css에서 관리
+    ========================= -->
 
     <div class="article-header">
 
+
+      <!-- =========================
+           CATEGORY
+           게시글 상단 카테고리 이름
+
+           Thoughts로 고정하여 표시
+
+           글씨 크기, 색상, 글자 사이 간격 및
+           제목과의 여백은
+           thought-post.css에서 관리
+      ========================= -->
 
       <div class="article-category">
         Thoughts
       </div>
 
 
+
+      <!-- =========================
+           TITLE
+           게시글 제목
+
+           Front Matter의 title 값 사용
+
+           제목의 글씨 크기, 굵기,
+           줄 높이, 정렬 및 여백은
+           thought-post.css에서 관리
+      ========================= -->
+
       <h1 class="article-title">
         {{ page.title }}
       </h1>
 
+
+
+      <!-- =========================
+           DATE
+           게시글 작성 날짜
+
+           Front Matter의 date 값 사용
+
+           표시 형식 : December 13, 2026
+
+           글씨 크기, 색상 및 상단 여백은
+           thought-post.css에서 관리
+      ========================= -->
 
       <div class="article-date">
         {{ page.date | date: "%B %d, %Y" }}
@@ -93,6 +205,22 @@
 
     <!-- =========================
          STORY
+         게시글 본문
+
+         Markdown 파일에 작성한 내용을 표시
+
+         본문 텍스트 영역의 최대 너비
+         본문 글씨 크기 및 색상
+         본문 줄 높이
+         문단 사이의 여백
+         중간 제목 및 소제목
+         인용문 및 본문 내부 요소
+
+         위 디자인 설정은
+         thought-post.css에서 개별 관리
+
+         기본 폰트 및 공통 글씨 색상은
+         common.css의 설정을 참조
     ========================= -->
 
     <div class="story">
@@ -104,185 +232,77 @@
 
 
     <!-- =========================
-         FIND PREVIOUS / NEXT
+         COMMON POST LIST
+         게시글 하단 공통 탐색 영역
+
+         Front Matter의 category 값을 기준으로
+         동일한 카테고리의 게시물을 불러옴
+
+         category: thoughts
+
+         Thoughts는 별도의 하위 카테고리가
+         존재하지 않으므로 접근 경로와 관계없이
+         Thoughts 전체 게시물을 탐색 대상으로 사용
+
+
+         [목록 구성]
+
+         1. Thoughts 카테고리 이름
+         2. View all 링크
+         3. 게시글 제목
+         4. 게시글 작성 날짜
+         5. Previous / Next 버튼
+         6. TOP 버튼
+
+
+         [목록 표시 방식]
+
+         최신 게시물부터 내림차순으로 정렬
+
+         페이지당 게시물 수 : 5개
+
+         현재 읽고 있는 게시물이 포함된
+         목록 페이지를 처음에 표시
+
+         현재 게시글은 글씨 굵기로 강조
+
+         게시글 작성 날짜 표시 형식
+         : 2026. 12. 13.
+
+         View all 이동 주소
+         : /thoughts.html
+
+         Previous / Next 버튼은
+         개별 게시글이 아닌 목록 페이지를 이동
+
+         TOP 버튼을 누르면 페이지 최상단으로 이동
+
+
+         [관련 파일]
+
+         HTML 구조
+         : _includes/post-list.html
+
+         글씨 크기, 굵기, 색상, 너비 및 여백
+         : assets/css/post-list.css
+
+         목록 이동 및 현재 게시글 표시 기능
+         : assets/js/post-list.js
+
+
+         [설정 변경]
+
+         페이지당 게시물 수를 변경하려면
+         post-list.html의 posts_per_page 수정
+
+         하단 목록의 디자인을 변경하려면
+         post-list.css의 공통 디자인 변수 수정
+
+         변경된 설정은 공통 목록을 사용하는
+         다른 카테고리에도 동일하게 적용
     ========================= -->
 
-    {% assign thought_posts = site.posts
-      | where: "category", "thoughts" %}
-
-
-    {% assign older_thought = nil %}
-    {% assign newer_thought = nil %}
-
-
-    {% for post in thought_posts %}
-
-
-      {% if post.url == page.url %}
-
-
-        {% assign current_index =
-          forloop.index0 %}
-
-
-        {% unless forloop.last %}
-
-          {% assign older_index =
-            current_index | plus: 1 %}
-
-          {% assign older_thought =
-            thought_posts[older_index] %}
-
-        {% endunless %}
-
-
-        {% unless forloop.first %}
-
-          {% assign newer_index =
-            current_index | minus: 1 %}
-
-          {% assign newer_thought =
-            thought_posts[newer_index] %}
-
-        {% endunless %}
-
-
-      {% endif %}
-
-
-    {% endfor %}
-
-
-
-    <!-- =========================
-         BOTTOM NAVIGATION
-    ========================= -->
-
-    <section class="post-navigation">
-
-
-
-      <!-- PREVIOUS -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Previous
-        </span>
-
-
-        {% if newer_thought %}
-
-          <a href="{{ newer_thought.url | relative_url }}">
-
-            <div class="nav-title">
-              {{ newer_thought.title }}
-            </div>
-
-          </a>
-
-        {% else %}
-
-          <div class="nav-title">
-            —
-          </div>
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- NEXT -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Next
-        </span>
-
-
-        {% if older_thought %}
-
-          <a href="{{ older_thought.url | relative_url }}">
-
-            <div class="nav-title">
-              {{ older_thought.title }}
-            </div>
-
-          </a>
-
-        {% else %}
-
-          <div class="nav-title">
-            —
-          </div>
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- THOUGHTS CATEGORY -->
-
-      <div class="category-block">
-
-
-        <span class="category-title">
-          Thoughts
-        </span>
-
-
-        <a href="{{ '/thoughts.html' | relative_url }}">
-
-          <div class="category-name">
-            View all
-          </div>
-
-        </a>
-
-
-
-        <div class="category-preview">
-
-
-          {% assign preview_count = 0 %}
-
-
-          {% for post in thought_posts %}
-
-
-            {% if post.url != page.url
-              and preview_count < 3 %}
-
-
-              <a href="{{ post.url | relative_url }}">
-                {{ post.title }}
-              </a>
-
-
-              {% assign preview_count =
-                preview_count | plus: 1 %}
-
-
-            {% endif %}
-
-
-          {% endfor %}
-
-
-        </div>
-
-
-      </div>
-
-
-    </section>
+    {% include post-list.html %}
 
 
   </article>
@@ -294,6 +314,7 @@
 
 <!-- =========================
      FOOTER
+     홈페이지 하단 공통 영역
 ========================= -->
 
 {% include footer.html %}
