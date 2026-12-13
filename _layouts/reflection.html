@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 
@@ -15,6 +16,7 @@
 
   <!-- =========================
        COMMON CSS
+       기본 폰트 및 공통 디자인 설정
   ========================= -->
 
   <link
@@ -25,6 +27,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       상단 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -35,12 +38,55 @@
 
   <!-- =========================
        REFLECTION POST CSS
+       Reflections 게시글 상세 페이지 디자인
+
+       게시글 제목, 기본 정보, 대표 이미지,
+       본문 글씨 크기, 줄 높이 및 여백 등을 관리
   ========================= -->
 
   <link
     rel="stylesheet"
     href="{{ '/assets/css/reflection-post.css' | relative_url }}"
   >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       게시글 하단 공통 목록 디자인
+
+       목록 제목 및 게시글 글씨 크기
+       현재 게시글의 강조 표시
+       작성 날짜 및 구분선
+       목록 이동 버튼 및 TOP 버튼
+       PC 및 모바일 반응형 디자인
+
+       다른 카테고리와 동일한 디자인 적용
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       게시글 하단 공통 목록 기능
+
+       접근 경로에 따른 게시물 목록 구분
+       현재 게시글이 포함된 목록 표시
+       페이지당 게시물 수에 따른 목록 이동
+       이전 및 다음 목록 버튼 상태 관리
+       게시물 이동 시 탐색 범위 유지
+
+       defer 속성을 사용하여
+       HTML 문서 해석 후 JavaScript 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
 
 </head>
 
@@ -59,14 +105,24 @@
 
 <!-- =========================
      REFLECTION TYPE
+     게시글 상단 카테고리 이름 설정
+
+     Front Matter의 type 값을 기준으로
+     게시글 상단에 표시할 카테고리 이름 결정
+
+     Film  : Films
+     Book  : Books
+     Paper : Papers
+
+     별도의 유형이 지정되지 않은 경우
+     기본값인 Reflections 표시
+
+     게시글 하단 목록의 카테고리 이름과
+     탐색 범위는 접근 경로를 기준으로
+     post-list.js에서 별도로 관리
 ========================= -->
 
 {% assign reflection_category = "Reflections" %}
-{% assign reflection_url = "/reflections.html" %}
-
-
-{% assign reflection_posts = site.posts
-  | where: "category", "reflections" %}
 
 
 
@@ -75,10 +131,6 @@
 {% if page.type == "Film" %}
 
   {% assign reflection_category = "Films" %}
-  {% assign reflection_url = "/films.html" %}
-
-  {% assign reflection_posts = reflection_posts
-    | where: "type", "Film" %}
 
 
 
@@ -87,10 +139,6 @@
 {% elsif page.type == "Book" %}
 
   {% assign reflection_category = "Books" %}
-  {% assign reflection_url = "/books.html" %}
-
-  {% assign reflection_posts = reflection_posts
-    | where: "type", "Book" %}
 
 
 
@@ -99,10 +147,6 @@
 {% elsif page.type == "Paper" %}
 
   {% assign reflection_category = "Papers" %}
-  {% assign reflection_url = "/papers.html" %}
-
-  {% assign reflection_posts = reflection_posts
-    | where: "type", "Paper" %}
 
 
 {% endif %}
@@ -111,6 +155,7 @@
 
 <!-- =========================
      ARTICLE
+     게시글 전체 콘텐츠 영역
 ========================= -->
 
 <main class="container">
@@ -121,15 +166,30 @@
 
     <!-- =========================
          ARTICLE HEADER
+         게시글 제목 및 기본 정보
+
+         1. 카테고리 이름
+         2. 게시글 제목
+         3. 게시글 유형
+         4. 감독 / 저자 / 연구자
+         5. 게시글 작성 날짜
+
+         글씨 크기, 굵기, 색상 및 여백은
+         reflection-post.css에서 관리
     ========================= -->
 
     <header class="article-header">
 
 
+      <!-- 게시글 상단 카테고리 이름 -->
+
       <div class="article-category">
         {{ reflection_category }}
       </div>
 
+
+
+      <!-- 게시글 제목 -->
 
       <h1 class="article-title">
         {{ page.title }}
@@ -137,8 +197,23 @@
 
 
 
+      <!-- =========================
+           ARTICLE META
+           게시글 기본 정보
+
+           유형 · 창작자 · 작성 날짜
+
+           입력되지 않은 항목은 표시하지 않으며
+           구분점도 필요한 경우에만 표시
+      ========================= -->
+
       <div class="article-meta">
 
+
+        <!-- 게시글 유형
+
+             Film / Book / Paper
+        -->
 
         {% if page.type
           and page.type != "" %}
@@ -151,8 +226,20 @@
 
 
 
+        <!-- 창작자 정보
+
+             Film  : 감독
+             Book  : 저자
+             Paper : 연구자
+
+             Front Matter의 creator 값 사용
+        -->
+
         {% if page.creator
           and page.creator != "" %}
+
+
+          <!-- 게시글 유형과 창작자 사이의 구분점 -->
 
           {% if page.type
             and page.type != "" %}
@@ -163,6 +250,7 @@
 
           {% endif %}
 
+
           <span>
             {{ page.creator }}
           </span>
@@ -171,7 +259,19 @@
 
 
 
+        <!-- =========================
+             META CHECK
+             날짜 앞에 구분점이 필요한지 확인
+
+             유형 또는 창작자 정보가 존재하면
+             작성 날짜 앞에 구분점 표시
+
+             두 정보가 모두 존재하지 않으면
+             작성 날짜만 표시
+        ========================= -->
+
         {% assign has_meta = false %}
+
 
         {% if page.type
           and page.type != "" %}
@@ -179,6 +279,7 @@
           {% assign has_meta = true %}
 
         {% endif %}
+
 
 
         {% if page.creator
@@ -189,6 +290,7 @@
         {% endif %}
 
 
+
         {% if has_meta %}
 
           <span class="meta-dot">
@@ -197,6 +299,15 @@
 
         {% endif %}
 
+
+
+        <!-- 게시글 작성 날짜
+
+             표시 형식 : December 13, 2026
+
+             작품의 개봉일이나 출판일이 아닌
+             Front Matter의 date 값 사용
+        -->
 
         <span>
           {{ page.date | date: "%B %d, %Y" }}
@@ -212,6 +323,13 @@
 
     <!-- =========================
          IMAGE
+         게시글 대표 이미지
+
+         Front Matter에 image 값이 존재하는
+         경우에만 대표 이미지 영역 표시
+
+         이미지 최대 너비, 모서리 둥글기 및
+         상단 여백은 reflection-post.css에서 관리
     ========================= -->
 
     {% if page.image
@@ -234,6 +352,17 @@
 
     <!-- =========================
          STORY
+         게시글 본문
+
+         Markdown 파일에 작성한 내용을 표시
+
+         본문 최대 너비
+         본문 글씨 크기 및 줄 높이
+         문단 사이의 여백
+         중간 제목 및 소제목
+         인용문 및 본문 이미지
+
+         reflection-post.css에서 개별 관리
     ========================= -->
 
     <div class="story">
@@ -245,215 +374,47 @@
 
 
     <!-- =========================
-         FIND PREVIOUS / NEXT
+         COMMON POST LIST
+         게시글 하단 공통 탐색 영역
+
+         접근 경로에 따른 목록 표시
+
+         Reflections
+         : Films, Books, Papers 전체 게시물
+
+         Films
+         : Film 유형의 게시물만 표시
+
+         Books
+         : Book 유형의 게시물만 표시
+
+         Papers
+         : Paper 유형의 게시물만 표시
+
+         접근 경로 정보가 없는 경우
+         Reflections 전체 게시물 표시
+
+         현재 읽고 있는 게시물 강조
+         게시물 작성 날짜 표시
+         해당 카테고리 전체 글 보기
+         이전 및 다음 목록 이동
+         페이지 최상단 이동
+
+         HTML 구조 : _includes/post-list.html
+         디자인 설정 : assets/css/post-list.css
+         목록 기능 : assets/js/post-list.js
+
+         페이지당 게시물 수 : 5개
+
+         게시물 수를 변경하려면
+         post-list.html의 posts_per_page 수정
+
+         접근 경로별 목록 구분을 위해
+         각 카테고리 목록 페이지의
+         게시물 링크에도 접근 경로 정보 설정 필요
     ========================= -->
 
-    <!-- 동일한 유형의 게시글에서 이전 글과 다음 글 찾기 -->
-
-    {% assign older_reflection = nil %}
-    {% assign newer_reflection = nil %}
-
-
-    {% for post in reflection_posts %}
-
-
-      {% if post.url == page.url %}
-
-
-        {% assign current_index =
-          forloop.index0 %}
-
-
-        {% unless forloop.last %}
-
-          {% assign older_index =
-            current_index | plus: 1 %}
-
-          {% assign older_reflection =
-            reflection_posts[older_index] %}
-
-        {% endunless %}
-
-
-        {% unless forloop.first %}
-
-          {% assign newer_index =
-            current_index | minus: 1 %}
-
-          {% assign newer_reflection =
-            reflection_posts[newer_index] %}
-
-        {% endunless %}
-
-
-        {% break %}
-
-
-      {% endif %}
-
-
-    {% endfor %}
-
-
-
-    <!-- =========================
-         BOTTOM NAVIGATION
-    ========================= -->
-
-    <section class="post-navigation">
-
-
-
-      <!-- PREVIOUS -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Previous
-        </span>
-
-
-        {% if newer_reflection %}
-
-          <a
-            href="{{ newer_reflection.url | relative_url }}"
-          >
-
-            <div class="nav-title">
-              {{ newer_reflection.title }}
-            </div>
-
-          </a>
-
-        {% else %}
-
-          <div class="nav-title">
-            —
-          </div>
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- NEXT -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Next
-        </span>
-
-
-        {% if older_reflection %}
-
-          <a
-            href="{{ older_reflection.url | relative_url }}"
-          >
-
-            <div class="nav-title">
-              {{ older_reflection.title }}
-            </div>
-
-          </a>
-
-        {% else %}
-
-          <div class="nav-title">
-            —
-          </div>
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- =========================
-           REFLECTION CATEGORY
-      ========================= -->
-
-      <div class="category-block">
-
-
-        <span class="category-title">
-          {{ reflection_category }}
-        </span>
-
-
-        <a href="{{ reflection_url | relative_url }}">
-
-          <div class="category-name">
-            View all
-          </div>
-
-        </a>
-
-
-
-        <!-- 동일한 유형의 다른 게시글 미리보기 -->
-
-        <div class="category-preview">
-
-
-          {% assign preview_count = 0 %}
-
-
-          {% for post in reflection_posts %}
-
-
-            {% if post.url != page.url
-              and preview_count < 3 %}
-
-
-              <a
-                class="category-preview-item"
-                href="{{ post.url | relative_url }}"
-                aria-label="{{ post.title }}"
-              >
-
-
-                {% if post.image
-                  and post.image != "" %}
-
-                  <img
-                    src="{{ post.image | relative_url }}"
-                    alt="{{ post.title }}"
-                  >
-
-                {% else %}
-
-                  <div class="category-preview-empty">
-                  </div>
-
-                {% endif %}
-
-
-              </a>
-
-
-              {% assign preview_count =
-                preview_count | plus: 1 %}
-
-
-            {% endif %}
-
-
-          {% endfor %}
-
-
-        </div>
-
-
-      </div>
-
-
-    </section>
+    {% include post-list.html %}
 
 
   </article>
