@@ -56,10 +56,10 @@
 
   /* 게시글 본문과 하단 목록 사이의 간격
 
-     PC : 70px
-     모바일 : 50px
+     PC : 90px
+     모바일 : 65px
   */
-  --post-list-margin-top: 70px;
+  --post-list-margin-top: 90px;
 
 
   /* 카테고리 제목 글씨 크기
@@ -67,7 +67,7 @@
      PC : 18px
      모바일 : 16px
   */
-  --post-list-heading-size: 18px;
+  --post-list-heading-size: 15px;
 
 
   /* 카테고리 제목 글씨 굵기
@@ -89,7 +89,7 @@
      PC : 15px
      모바일 : 14px
   */
-  --post-list-view-all-size: 15px;
+  --post-list-view-all-size: 14px;
 
 
   /* 게시물 제목 글씨 크기
@@ -97,7 +97,7 @@
      PC : 17px
      모바일 : 15px
   */
-  --post-list-title-size: 17px;
+  --post-list-title-size: 14px;
 
 
   /* 일반 게시물 제목 글씨 굵기 */
@@ -867,10 +867,10 @@
 
     /* 게시글 본문과 하단 목록 사이의 간격
 
-       PC : 70px
-       모바일 : 50px
+       PC : 90px
+       모바일 : 65px
     */
-    --post-list-margin-top: 50px;
+    --post-list-margin-top: 65px;
 
 
     /* 카테고리 제목 글씨 크기
