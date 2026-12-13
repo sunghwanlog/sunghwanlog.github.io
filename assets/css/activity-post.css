@@ -21,8 +21,9 @@
    일반 텍스트 : Pretendard
    운동 기록 수치 : Georgia
 
-   게시글 제목 크기, 본문 너비, 이미지 배치,
-   운동 기록 배치 및 여백 등은
+   게시글 제목 및 본문 글씨 설정은 common.css 참조
+
+   본문 너비, 이미지 배치, 운동 기록 배치 및 여백 등은
    이 파일에서 개별적으로 관리
 ========================= */
 
@@ -47,17 +48,17 @@
 
   /* 게시글 전체 영역의 외부 여백
 
-     상단 : 75px
+     상단 : 70px
      좌우 : auto (가운데 배치)
      하단 : 0
 
      상단 값을 키우면 헤더와 게시글 사이의
      간격이 넓어짐
 
-     PC : 75px
-     모바일 : 50px
+     PC : 70px
+     모바일 : 45px
   */
-  margin: 75px auto 0;
+  margin: var(--article-top-margin) auto 0;
 }
 
 
@@ -69,84 +70,268 @@
 
 .article-header {
 
-  /* 게시글 제목 영역의 최대 너비
-
-     게시글 전체 영역 : 820px
-     게시글 제목 영역 : 680px
-
-     제목이 지나치게 넓게 펼쳐지는 것을 방지
-  */
+  /* 제목 영역 최대 너비 680px 및 가운데 배치 유지 */
   max-width: 680px;
-
-
-  /* 게시글 제목 영역을 가운데 배치 */
   margin: 0 auto;
 
+  /* 게시글 상단 정보 및 제목 정렬
 
-  /* 카테고리, 제목, 장소 및 날짜를 가운데 정렬 */
-  text-align: center;
+     common.css의 공통 변수 참조
+
+     --article-header-align
+
+     left   : 왼쪽 정렬
+     center : 가운데 정렬
+     right  : 오른쪽 정렬
+
+     현재 PC 및 모바일 모두 가운데 정렬
+
+     게시글 본문의 정렬 방식과는
+     독립적으로 관리
+  */
+  text-align: var(--article-header-align);
 }
 
 
 
-/* 게시글 카테고리 */
+/* =========================
+   ARTICLE META
+   게시글 카테고리 및 작성 날짜
+========================= */
 
-.article-category {
+.article-meta {
 
-  /* 카테고리와 게시글 제목 사이의 간격
-
-     값이 클수록 카테고리와 제목 사이의
-     세로 공간이 넓어짐
+  /* 카테고리와 작성 날짜를
+     Flexbox 형태로 가로 방향 배치
   */
-  margin-bottom: 18px;
+  display: flex;
 
 
-  /* 카테고리 글씨 색상
+  /* 항목을 가로 방향 가운데 정렬 */
+  justify-content: center;
+
+
+  /* 항목을 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 모바일 등 좁은 화면에서
+     필요한 경우 자동 줄바꿈 허용
+  */
+  flex-wrap: wrap;
+
+
+  /* 카테고리, 구분 기호 및 날짜 사이 간격
+
+     PC 및 모바일 : 6px
+
+     값이 클수록 각 항목 사이의
+     공간이 넓어짐
+  */
+  gap: 6px;
+
+
+  /* 카테고리 및 작성 날짜 글씨 색상
 
      common.css의 공통 부가 정보 색상 참조
 
      --text-meta-color
 
-     기존 : #999
-     변경 : #888
+     현재 #888 적용
 
-     장소, 날짜 및 다른 카테고리의
-     부가 정보와 동일한 색상으로 관리
+     PC와 모바일에 동일한 색상 사용
   */
   color: var(--text-meta-color, #888);
 
 
-  /* RUNNING, HIKING 카테고리 글씨 크기
+  /* 카테고리 및 작성 날짜 글씨 크기
 
-     게시글 제목보다 작은 크기로 표시하여
-     부가 정보임을 시각적으로 표현
+     common.css의 공통 변수 참조
+
+     --article-meta-size
+
+     PC : 16px
+     모바일 : 13px
+
+     카테고리와 작성 날짜에
+     동일한 글씨 크기 적용
   */
-  font-size: 10px;
+  font-size: var(--article-meta-size);
 
 
-  /* 카테고리 글자 사이의 간격
+  /* 카테고리 및 작성 날짜 글씨 굵기
 
-     값이 클수록 글자 사이의 공간이 넓어짐
+     common.css의 공통 변수 참조
+
+     --article-meta-weight
+
+     300 : Light
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+
+     현재 400(Regular) 적용
+
+     PC 및 모바일 동일
   */
-  letter-spacing: 1.5px;
-
-
-  /* 영문 카테고리 이름을 대문자로 변환
-
-     Running → RUNNING
-     Hiking  → HIKING
-  */
-  text-transform: uppercase;
+  font-weight: var(--article-meta-weight);
 }
 
 
 
-/* 게시글 제목 */
+/* =========================
+   ARTICLE CATEGORY
+   게시글 카테고리 이름
+========================= */
+
+.article-category {
+
+  /* 카테고리 이름의 영문 대소문자 표시
+
+     common.css의 공통 변수 참조
+
+     --article-category-transform
+
+     uppercase  : 대문자
+     lowercase  : 소문자
+     capitalize : 각 단어의 첫 글자만 대문자
+     none       : 원래 입력된 형태 유지
+
+     현재 uppercase 적용
+
+     Running → RUNNING
+     Hiking → HIKING
+  */
+  text-transform: var(--article-category-transform);
+
+
+  /* 카테고리 글자 사이의 간격
+
+     common.css의 공통 변수 참조
+
+     --article-category-letter-spacing
+
+     PC 및 모바일 : 1px
+
+     값이 클수록 글자 사이의
+     공간이 넓어짐
+
+     작성 날짜에는 적용하지 않음
+  */
+  letter-spacing: var(--article-category-letter-spacing);
+}
+
+
+
+/* =========================
+   ARTICLE DATE
+   게시글 작성 날짜
+========================= */
+
+.article-date {
+
+  /* 작성 날짜 글씨 색상
+
+     상위 .article-meta의 색상 상속
+
+     현재 #888 적용
+  */
+  color: inherit;
+
+
+  /* 작성 날짜 글씨 크기
+
+     상위 .article-meta의 글씨 크기 상속
+
+     PC : 16px
+     모바일 : 13px
+  */
+  font-size: inherit;
+
+
+  /* 작성 날짜 글씨 굵기
+
+     상위 .article-meta의 글씨 굵기 상속
+
+     PC 및 모바일 : 400(Regular)
+  */
+  font-weight: inherit;
+}
+
+
+
+/* =========================
+   META SEPARATOR
+   카테고리 및 날짜 사이 구분 기호
+
+   DAILY · September 8, 2026
+========================= */
+
+.article-meta .meta-dot {
+
+  /* 구분 기호 글씨 색상
+
+     카테고리 및 작성 날짜와
+     동일한 색상 사용
+
+     현재 #888 적용
+  */
+  color: inherit;
+
+
+  /* 구분 기호 글씨 크기
+
+     카테고리 및 작성 날짜와
+     동일한 글씨 크기 사용
+  */
+  font-size: inherit;
+
+
+  /* 좁은 화면에서 구분 기호가
+     불필요하게 축소되지 않도록 설정
+  */
+  flex-shrink: 0;
+}
+
+
+
+/* =========================
+   ARTICLE TITLE
+   게시글 상세 페이지 제목
+========================= */
 
 .article-title {
 
-  /* 게시글 제목의 기본 외부 여백 제거 */
-  margin: 0;
+  /* 게시글 제목의 정렬 방식
+
+     common.css의 공통 변수 참조
+
+     --article-header-align
+
+     현재 PC 및 모바일 모두 가운데 정렬
+  */
+  text-align: var(--article-header-align);
+
+
+  /* 게시글 제목의 외부 여백
+
+     common.css의 공통 변수 참조
+
+     --article-title-margin
+
+     PC
+     상하 : 14px
+     좌우 : 0
+
+     모바일
+     상하 : 12px
+     좌우 : 0
+
+     카테고리 및 작성 날짜와
+     게시글 제목 사이의 간격을 조절
+  */
+  margin: var(--article-title-margin) 0;
 
 
   /* 게시글 제목 글씨 색상
@@ -157,7 +342,7 @@
 
      현재 #222 적용
 
-     다른 카테고리의 게시글 제목과
+     모든 카테고리의 게시글 제목과
      동일한 색상으로 관리
   */
   color: var(--text-title-color, #222);
@@ -169,102 +354,76 @@
 
   /* 게시글 제목 글씨 크기
 
-     카테고리 목록 페이지의 대제목과 달리
-     개별 게시글 상세 페이지의 제목이므로
-     이 파일에서 별도로 관리
+     common.css의 공통 변수 참조
 
-     PC : 42px
-     모바일 : 34px
+     --article-title-size
+
+     PC : 34px
+     모바일 : 28px
+
+     카테고리 목록 페이지의 대제목과는
+     별도의 공통 변수를 사용
+
+     모바일 글씨 크기는 common.css에서
+     자동으로 변경
   */
-  font-size: 42px;
-
-
-  /* 게시글 제목 줄 높이
-
-     글씨 크기의 1.35배
-
-     PC : 42px × 1.35 = 56.7px
-     모바일 : 34px × 1.35 = 45.9px
-
-     제목이 여러 줄로 표시될 때
-     줄 사이의 간격에 영향을 줌
-  */
-  line-height: 1.35;
+  font-size: var(--article-title-size);
 
 
   /* 게시글 제목 글씨 굵기
 
-     normal : 400 (Regular)
-     500    : Medium
-     600    : SemiBold
-     700    : Bold
+     common.css의 공통 변수 참조
 
-     Activity의 기존 디자인을 유지하기 위해
-     normal 설정을 그대로 사용
+     --article-title-weight
+
+     300 : Light
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+     800 : ExtraBold
+
+     현재 700(Bold) 적용
+
+     PC 및 모바일 동일
   */
-  font-weight: normal;
+  font-weight: var(--article-title-weight);
+
+
+  /* 게시글 제목 줄 높이
+
+     common.css의 공통 변수 참조
+
+     --article-title-line-height
+
+     글씨 크기의 1.3배
+
+     PC : 34px × 1.3 = 44.2px
+     모바일 : 28px × 1.3 = 36.4px
+
+     제목이 여러 줄로 표시될 때
+     줄 사이의 간격에 영향을 줌
+  */
+  line-height: var(--article-title-line-height);
 }
 
 
+/* 제목 아래 운동 장소 (선택적 추가 정보) */
+.article-extra-meta {
 
-/* 게시글 장소 및 날짜 */
-
-.article-meta {
-
-  /* 장소와 날짜를 Flexbox 형태로 배치 */
-  display: flex;
-
-
-  /* 화면 너비가 부족할 경우
-     부가 정보 항목을 다음 줄로 이동
-  */
-  flex-wrap: wrap;
-
-
-  /* 장소와 날짜를 가로 방향 가운데 정렬 */
-  justify-content: center;
-
-
-  /* 장소와 날짜를 세로 방향 가운데 정렬 */
-  align-items: center;
-
-
-  /* 장소, 구분점, 날짜 사이의 간격
-
-     값이 클수록 각 항목 사이의 공간이 넓어짐
-  */
-  gap: 8px;
-
-
-  /* 게시글 제목과 장소 및 날짜 사이의 간격 */
-  margin-top: 18px;
-
-
-  /* 장소 및 날짜 글씨 색상
-
-     common.css의 공통 부가 정보 색상 참조
-
-     --text-meta-color
-
-     기존 : #999
-     변경 : #888
-
-     게시글 카테고리와 동일한 색상 적용
-  */
+  /* 공통 부가 정보 색상 : #888 */
   color: var(--text-meta-color, #888);
 
+  /* PC : 16px / 모바일 : 13px */
+  font-size: var(--article-extra-meta-size);
 
-  /* 장소 및 날짜 글씨 크기
+  /* 400 : Regular */
+  font-weight: var(--article-extra-meta-weight);
 
-     PC : 12px
-     모바일 : 11px
-  */
-  font-size: 12px;
+  /* 제목 아래 가운데 정렬, 별도 상단 여백 없이 제목 하단 여백 사용 */
+  text-align: var(--article-header-align);
 }
 
-
-
-/* 게시글 장소 */
 
 .article-location {
 
@@ -278,23 +437,6 @@
   /* 장소 이름의 글자 사이 간격 */
   letter-spacing: 0.7px;
 }
-
-
-
-/* 장소와 날짜 사이의 구분점 */
-
-.meta-dot {
-
-  /* 장소와 날짜를 구분하는 장식 요소
-
-     일반 텍스트가 아닌 시각적 구분 요소이므로
-     기존의 밝은 회색 #cccccc 유지
-
-     공통 글씨 색상과는 별도로 관리
-  */
-  color: #cccccc;
-}
-
 
 
 /* =========================
@@ -600,8 +742,10 @@
 
    글씨 색상은 common.css에서 공통 관리
 
-   본문 너비, 글씨 크기, 줄 높이 및 여백은
-   Activity 게시글에서 개별적으로 관리
+   본문 글씨 크기, 굵기, 줄 높이 및 문단 간격은
+   common.css에서 공통 관리
+
+   본문 너비 및 시작 여백은 Activity에서 개별 관리
 ========================= */
 
 /* 게시글 본문 */
@@ -655,28 +799,17 @@
   color: var(--text-body-color, #444);
 
 
-  /* 게시글 본문 글씨 크기
+  /* 본문 글씨 크기 : PC 18px / 모바일 15px */
+  font-size: var(--story-font-size);
 
-     PC : 16px
-     모바일 : 15px
+  /* 본문 글씨 굵기 : 400 (Regular) */
+  font-weight: var(--story-font-weight);
+
+  /* 본문 줄 높이 : 글씨 크기의 1.45배
+     PC : 26.1px / 모바일 : 21.75px
+     값이 클수록 줄 사이의 간격이 넓어짐
   */
-  font-size: 16px;
-
-
-  /* 게시글 본문 줄 높이
-
-     글씨 크기의 2.05배
-
-     PC : 16px × 2.05 = 32.8px
-
-     모바일 : 15px × 1.95 = 29.25px
-
-     값이 클수록 본문 줄 사이의
-     세로 간격이 넓어짐
-
-     Activity의 기존 줄 높이 설정 유지
-  */
-  line-height: 2.05;
+  line-height: var(--story-line-height);
 }
 
 
@@ -689,12 +822,12 @@
 
      상단 : 0
      좌우 : 0
-     하단 : 30px
+     하단 : 19px
 
      하단 값을 키우면 문단 사이의
      세로 간격이 넓어짐
   */
-  margin: 0 0 30px;
+  margin: 0 0 var(--story-paragraph-gap);
 }
 
 
@@ -737,10 +870,10 @@
 
   /* 본문 중간 제목의 글씨 크기
 
-     게시글 대제목 : 42px (PC)
+     게시글 대제목 : 34px (PC)
      본문 중간 제목 : 25px
      본문 소제목 : 20px
-     일반 본문 : 16px (PC)
+     일반 본문 : 18px (PC)
   */
   font-size: 25px;
 
@@ -838,32 +971,49 @@
 
   /* 인용문의 외부 여백
 
-     상하 : 45px
+     common.css의 공통 변수 참조
+
+     --story-quote-margin
+
+     상하 : 34px
      좌우 : 0
 
-     값이 클수록 일반 본문과 인용문 사이의
-     세로 간격이 넓어짐
+     PC 및 모바일 동일
+
+     본문과 인용문 사이의 간격을 조절
   */
-  margin: 45px 0;
+  margin: var(--story-quote-margin) 0;
 
 
   /* 왼쪽 구분선과 인용문 텍스트 사이의 간격
 
+     common.css의 공통 변수 참조
+
+     --story-quote-padding-left
+
+     PC 및 모바일 : 22px
+
      값이 클수록 인용문이 오른쪽으로
      더 많이 들여쓰기 됨
   */
-  padding-left: 22px;
+  padding-left: var(--story-quote-padding-left);
 
 
   /* 인용문 왼쪽 구분선
 
-     2px     : 구분선 두께
-     solid   : 실선
-     #dddddd : 밝은 회색
+     common.css의 공통 변수 참조
 
-     글씨 색상과는 별도로 관리
+     --story-quote-border
+
+     2px   : 구분선 두께
+     solid : 실선
+     #ddd  : 밝은 회색
+
+     PC 및 모바일 동일
+
+     글씨 색상과는 독립적으로 관리
   */
-  border-left: 2px solid #dddddd;
+  border-left: var(--story-quote-border);
 
 
   /* 인용문 글씨 색상
@@ -872,11 +1022,10 @@
 
      --text-description-color
 
-     기존 : #777
-     변경 : #666
+     현재 #666 적용
 
-     일반 본문보다 밝은 색상을 사용하여
-     본문과 인용문을 시각적으로 구분
+     본문 색상인 #444보다 밝은 색상을 사용하여
+     일반 본문과 인용문을 시각적으로 구분
   */
   color: var(--text-description-color, #666);
 
@@ -887,21 +1036,37 @@
 
   /* 인용문 글씨 크기
 
-     일반 본문 : 16px (PC)
-     인용문 : 18px
+     common.css의 공통 변수 참조
 
-     Activity의 기존 18px 설정 유지
+     --story-quote-font-size
+
+     PC : 20px
+     모바일 : 20px
+
+     일반 본문 글씨 크기
+     PC : 18px
+     모바일 : 15px
+
+     일반 본문보다 큰 크기로 표시하여
+     인용문을 시각적으로 강조
   */
-  font-size: 18px;
+  font-size: var(--story-quote-font-size);
 
 
   /* 인용문 줄 높이
 
-     글씨 크기의 1.9배
+     common.css의 공통 변수 참조
 
-     현재 18px × 1.9 = 34.2px
+     --story-quote-line-height
+
+     글씨 크기의 1.8배
+
+     PC : 20px × 1.8 = 36px
+     모바일 : 20px × 1.8 = 36px
+
+     일반 본문보다 넓은 줄 간격 적용
   */
-  line-height: 1.9;
+  line-height: var(--story-quote-line-height);
 }
 
 
@@ -1164,8 +1329,10 @@ footer {
    글씨 색상 및 기본 폰트는
    PC와 모바일에서 동일하게 적용
 
+   게시글 상단 및 본문 공통 글씨 설정은 common.css 참조
+
    아래에서는 모바일 화면에 필요한
-   글씨 크기, 여백 및 이미지 배치를
+   운동 기록, 여백 및 이미지 배치를
    개별적으로 관리
 
    별도로 지정하지 않은 속성은
@@ -1173,42 +1340,6 @@ footer {
 ========================= */
 
 @media (max-width: 650px) {
-
-  .article {
-
-    /* 모바일 헤더와 게시글 사이의 간격
-
-       PC : 75px
-       모바일 : 50px
-    */
-    margin-top: 50px;
-  }
-
-
-  .article-title {
-
-    /* 모바일 게시글 제목의 글씨 크기
-
-       PC : 42px
-       모바일 : 34px
-
-       좁은 화면에서 제목이 지나치게
-       많은 줄을 차지하는 것을 방지
-    */
-    font-size: 34px;
-  }
-
-
-  .article-meta {
-
-    /* 모바일 장소 및 날짜의 글씨 크기
-
-       PC : 12px
-       모바일 : 11px
-    */
-    font-size: 11px;
-  }
-
 
   .activity-hero {
 
@@ -1283,25 +1414,7 @@ footer {
     margin-top: 45px;
 
 
-    /* 모바일 본문 글씨 크기
-
-       PC : 16px
-       모바일 : 15px
-    */
-    font-size: 15px;
-
-
-    /* 모바일 본문 줄 높이
-
-       PC : 2.05
-       모바일 : 1.95
-
-       현재 15px × 1.95 = 29.25px
-
-       모바일 화면의 세로 공간을 고려하여
-       PC보다 줄 사이의 간격을 조금 줄임
-    */
-    line-height: 1.95;
+    /* 본문 글씨 크기 및 줄 높이는 common.css의 모바일 변수 참조 */
   }
 
 
