@@ -17,6 +17,9 @@
    페이지 제목 및 부제목의 공통 디자인은
    common.css의 CSS 변수를 참조하여 적용
 
+   제목, 설명 및 보조 정보의 글씨 색상도
+   common.css의 공통 색상 변수를 참조
+
    About 페이지의 고유한 디자인 설정은
    이 파일에서 개별적으로 관리
 ========================= */
@@ -78,6 +81,17 @@
    SH's Archive */
 
 .about-header h1 {
+
+  /* 페이지 대제목 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-title-color
+
+     현재 #222 적용
+  */
+  color: var(--text-title-color);
+
 
   /* 대제목의 외부 여백
 
@@ -158,6 +172,8 @@
      common.css에서 공통 관리
 
      --page-intro-color
+
+     common.css에서 공통 설명 색상과 연결하여 관리
   */
   color: var(--page-intro-color);
 
@@ -312,9 +328,13 @@
 
   /* 영문 소개 문구 글씨 색상
 
-     #222 : 검은색에 가까운 어두운 회색
+     common.css의 공통 색상 변수 참조
+
+     --text-title-color
+
+     현재 #222 적용
   */
-  color: #222;
+  color: var(--text-title-color);
 
 
   /* common.css의 기본 폰트(Pretendard) 사용 */
@@ -356,11 +376,13 @@
 
   /* 한글 소개글 글씨 색상
 
-     #999 : 비교적 밝은 회색
+     common.css의 공통 색상 변수 참조
 
-     기존 소개글 색상 유지
+     --text-description-color
+
+     현재 #666 적용
   */
-  color: #999;
+  color: var(--text-description-color);
 
 
   /* 한글 소개글 글씨 크기 */
@@ -460,8 +482,15 @@
   margin-bottom: 20px;
 
 
-  /* 보조 문구 글씨 색상 */
-  color: #999;
+  /* 보조 문구 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-meta-color
+
+     현재 #888 적용
+  */
+  color: var(--text-meta-color);
 
 
   /* 보조 문구 글씨 크기 */
@@ -525,6 +554,17 @@
    What I keep here */
 
 .about-categories-header h2 {
+
+  /* 카테고리 영역 제목 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-title-color
+
+     현재 #222 적용
+  */
+  color: var(--text-title-color);
+
 
   /* 제목의 기본 외부 여백 제거 */
   margin: 0;
@@ -633,6 +673,17 @@
 
 .category-name {
 
+  /* 개별 카테고리 제목 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-title-color
+
+     현재 #222 적용
+  */
+  color: var(--text-title-color);
+
+
   /* 카테고리 제목의 외부 여백
 
      상단 : 0
@@ -673,8 +724,15 @@
   margin: 0;
 
 
-  /* 카테고리 설명 글씨 색상 */
-  color: #888;
+  /* 카테고리 설명 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-description-color
+
+     현재 #666 적용
+  */
+  color: var(--text-description-color);
 
 
   /* 카테고리 설명 글씨 크기
@@ -699,8 +757,15 @@
 a.category-item:hover .category-name,
 .category-main-link:hover .category-name {
 
-  /* 카테고리 제목을 밝은 회색으로 변경 */
-  color: #777;
+  /* 마우스를 올린 카테고리 제목 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-description-color
+
+     현재 #666 적용
+  */
+  color: var(--text-description-color);
 }
 
 
@@ -803,8 +868,15 @@ a.category-item:hover .category-name,
 
 .category-submenu a {
 
-  /* 하위 메뉴의 기본 글씨 색상 */
-  color: #888;
+  /* 하위 메뉴 기본 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-description-color
+
+     현재 #666 적용
+  */
+  color: var(--text-description-color);
 
 
   /* 링크의 기본 밑줄 제거 */
@@ -827,8 +899,15 @@ a.category-item:hover .category-name,
 .category-submenu a:hover,
 .category-submenu a:focus-visible {
 
-  /* 하위 메뉴 글씨를 어두운 회색으로 변경 */
-  color: #222;
+  /* 하위 메뉴 선택 및 Hover 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-title-color
+
+     현재 #222 적용
+  */
+  color: var(--text-title-color);
 }
 
 
