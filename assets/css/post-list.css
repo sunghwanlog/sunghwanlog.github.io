@@ -1,0 +1,958 @@
+
+/* =========================
+   POST LIST
+
+   게시글 상세 페이지 하단
+   공통 게시물 목록 디자인
+
+   적용 대상
+
+   - Photography
+   - Daily
+   - Activity
+   - Reflections
+   - Thoughts
+   - Moments
+
+   1. 공통 디자인 변수
+   2. 게시물 목록 전체 영역
+   3. 카테고리 제목 및 전체 글 보기
+   4. 게시물 목록
+   5. 게시물 제목 및 현재 게시물 강조
+   6. 게시물 작성 날짜
+   7. 하단 목록 탐색 영역
+   8. 이전 및 다음 목록 이동
+   9. 페이지 최상단 이동
+   10. 모바일 반응형 설정
+
+   기본 폰트 및 글씨 색상은
+   common.css의 공통 디자인 설정을 참조
+
+   목록 표시 개수는 post-list.html에서 관리
+   목록 이동 기능은 post-list.js에서 관리
+========================= */
+
+
+
+/* =========================
+   DESIGN VARIABLES
+   공통 디자인 변수
+
+   아래의 설정값을 변경하면
+   모든 카테고리의 하단 게시물 목록에
+   동일한 디자인이 적용됨
+========================= */
+
+:root {
+
+  /* 게시물 목록 전체 영역의 최대 너비
+
+     값이 클수록 목록이 넓게 표시됨
+
+     상위 콘텐츠 영역의 너비를 초과하지 않음
+  */
+  --post-list-width: 820px;
+
+
+  /* 게시글 본문과 하단 목록 사이의 간격
+
+     PC : 70px
+     모바일 : 50px
+  */
+  --post-list-margin-top: 70px;
+
+
+  /* 카테고리 제목 글씨 크기
+
+     PC : 20px
+     모바일 : 18px
+  */
+  --post-list-heading-size: 20px;
+
+
+  /* 카테고리 제목 글씨 굵기
+
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+  */
+  --post-list-heading-weight: 600;
+
+
+  /* 카테고리 제목 영역과 목록 사이의 간격 */
+  --post-list-header-gap: 16px;
+
+
+  /* 전체 글 보기 글씨 크기
+
+     PC : 15px
+     모바일 : 14px
+  */
+  --post-list-view-all-size: 15px;
+
+
+  /* 게시물 제목 글씨 크기
+
+     PC : 17px
+     모바일 : 15px
+  */
+  --post-list-title-size: 17px;
+
+
+  /* 일반 게시물 제목 글씨 굵기 */
+  --post-list-title-weight: 400;
+
+
+  /* 현재 읽고 있는 게시물 제목 글씨 굵기
+
+     일반 게시물보다 굵게 표시하여
+     현재 게시물의 위치를 쉽게 확인
+  */
+  --post-list-current-weight: 600;
+
+
+  /* 게시물 작성 날짜 글씨 크기
+
+     PC : 15px
+     모바일 : 13px
+  */
+  --post-list-date-size: 15px;
+
+
+  /* 게시물 목록의 줄 높이
+
+     글씨 크기의 1.5배
+
+     PC 제목 : 17px × 1.5 = 25.5px
+     모바일 제목 : 15px × 1.5 = 22.5px
+  */
+  --post-list-line-height: 1.5;
+
+
+  /* 각 게시물 행의 상하 내부 여백
+
+     PC : 14px
+     모바일 : 12px
+
+     값이 클수록 게시물 목록의
+     각 행이 높아짐
+  */
+  --post-list-row-padding: 14px;
+
+
+  /* 게시물 제목과 작성 날짜 사이의 최소 간격
+
+     PC : 24px
+     모바일 : 12px
+  */
+  --post-list-column-gap: 24px;
+
+
+  /* 게시물 목록 상단 구분선 색상 */
+  --post-list-top-border-color: #999999;
+
+
+  /* 게시물 목록 각 행의 구분선 색상 */
+  --post-list-border-color: #e5e5e5;
+
+
+  /* 목록 구분선의 두께 */
+  --post-list-border-width: 1px;
+
+
+  /* 게시물 목록과 하단 탐색 버튼 사이의 간격 */
+  --post-list-footer-gap: 22px;
+
+
+  /* 이전 및 다음 목록 이동 버튼 사이의 간격 */
+  --post-list-pagination-gap: 24px;
+
+
+  /* 이전 및 다음 목록 이동 버튼 글씨 크기
+
+     PC : 15px
+     모바일 : 14px
+  */
+  --post-list-pagination-size: 15px;
+
+
+  /* 페이지 최상단 이동 버튼 글씨 크기 */
+  --post-list-top-size: 13px;
+
+
+  /* 카테고리 제목 색상
+
+     common.css의 공통 제목 색상 참조
+     기본값 : #222
+  */
+  --post-list-heading-color:
+    var(--text-title-color, #222);
+
+
+  /* 일반 게시물 제목 색상
+
+     common.css의 공통 제목 색상 참조
+     기본값 : #222
+  */
+  --post-list-title-color:
+    var(--text-title-color, #222);
+
+
+  /* 게시물 작성 날짜 색상
+
+     common.css의 공통 부가 정보 색상 참조
+     기본값 : #888
+  */
+  --post-list-date-color:
+    var(--text-meta-color, #888);
+
+
+  /* 전체 글 보기 및 TOP 버튼 색상
+
+     common.css의 공통 설명 색상 참조
+     기본값 : #666
+  */
+  --post-list-link-color:
+    var(--text-description-color, #666);
+
+
+  /* 마우스를 올렸을 때의 게시물 제목 색상 */
+  --post-list-hover-color:
+    var(--text-description-color, #666);
+
+
+  /* 비활성화된 목록 이동 버튼 색상 */
+  --post-list-disabled-color:
+    var(--text-muted-color, #999);
+
+}
+
+
+
+/* =========================
+   POST LIST
+   게시물 목록 전체 영역
+========================= */
+
+.post-list {
+
+  /* 게시물 목록의 최대 너비 */
+  max-width: var(--post-list-width);
+
+
+  /* 게시물 목록의 전체 너비 */
+  width: 100%;
+
+
+  /* 게시글 본문과 목록 사이의 외부 여백
+
+     좌우 auto : 가운데 배치
+     하단 0 : Footer 여백은 별도로 관리
+  */
+  margin:
+    var(--post-list-margin-top)
+    auto
+    0;
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 목록 영역의 기본 글씨 색상 */
+  color: var(--post-list-title-color);
+
+}
+
+
+
+/* =========================
+   POST LIST HEADER
+   카테고리 제목 및 전체 글 보기
+========================= */
+
+.post-list-header {
+
+  /* 카테고리 제목과 전체 글 보기를
+     한 줄에 배치
+  */
+  display: flex;
+
+
+  /* 카테고리 제목은 왼쪽,
+     전체 글 보기는 오른쪽에 배치
+  */
+  justify-content: space-between;
+
+
+  /* 두 항목을 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 화면이 좁아질 때 두 항목 사이의 최소 간격 */
+  gap: 16px;
+
+
+  /* 카테고리 제목 영역과 목록 사이의 간격 */
+  margin-bottom: var(--post-list-header-gap);
+
+}
+
+
+
+/* 카테고리 제목 */
+
+.post-list-heading {
+
+  /* h2 요소의 기본 외부 여백 제거 */
+  margin: 0;
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 카테고리 제목 글씨 색상 */
+  color: var(--post-list-heading-color);
+
+
+  /* 카테고리 제목 글씨 크기 */
+  font-size: var(--post-list-heading-size);
+
+
+  /* 카테고리 제목 글씨 굵기 */
+  font-weight: var(--post-list-heading-weight);
+
+
+  /* 카테고리 제목 줄 높이 */
+  line-height: 1.4;
+
+}
+
+
+
+/* 전체 글 보기 링크 */
+
+.post-list-view-all {
+
+  /* 전체 글 보기 글씨 색상 */
+  color: var(--post-list-link-color);
+
+
+  /* 전체 글 보기 글씨 크기 */
+  font-size: var(--post-list-view-all-size);
+
+
+  /* 전체 글 보기 글씨 굵기 */
+  font-weight: 400;
+
+
+  /* 링크의 기본 밑줄 제거 */
+  text-decoration: none;
+
+
+  /* 전체 글 보기 문구가
+     여러 줄로 나뉘지 않도록 설정
+  */
+  white-space: nowrap;
+
+
+  /* 색상 변화를 0.15초 동안 부드럽게 전환 */
+  transition: color 0.15s ease;
+
+}
+
+
+
+.post-list-view-all:hover,
+.post-list-view-all:focus-visible {
+
+  /* 마우스를 올리거나 키보드로 선택하면
+     글씨 색상을 공통 제목 색상으로 변경
+  */
+  color: var(--post-list-heading-color);
+
+}
+
+
+
+/* =========================
+   POST LIST ITEMS
+   게시물 목록
+========================= */
+
+.post-list-items {
+
+  /* ul 요소의 기본 목록 기호 제거 */
+  list-style: none;
+
+
+  /* ul 요소의 기본 외부 여백 제거 */
+  margin: 0;
+
+
+  /* ul 요소의 기본 들여쓰기 제거 */
+  padding: 0;
+
+
+  /* 게시물 목록 상단 구분선 */
+  border-top:
+    var(--post-list-border-width)
+    solid
+    var(--post-list-top-border-color);
+
+}
+
+
+
+/* 개별 게시물 행 */
+
+.post-list-item {
+
+  /* 게시물 제목과 날짜를
+     가로 방향으로 나란히 배치
+  */
+  display: flex;
+
+
+  /* 제목은 왼쪽, 날짜는 오른쪽에 배치 */
+  justify-content: space-between;
+
+
+  /* 제목과 날짜를 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 제목과 날짜 사이의 최소 간격 */
+  gap: var(--post-list-column-gap);
+
+
+  /* 개별 게시물 행의 상하 내부 여백 */
+  padding: var(--post-list-row-padding) 0;
+
+
+  /* 개별 게시물 행의 하단 구분선 */
+  border-bottom:
+    var(--post-list-border-width)
+    solid
+    var(--post-list-border-color);
+
+}
+
+
+
+/* JavaScript에서 숨김 처리한 게시물
+
+   hidden 속성이 적용된 게시물은
+   화면에 표시하지 않음
+
+   display: flex 설정이 hidden 속성을
+   덮어쓰지 않도록 별도로 지정
+*/
+
+.post-list-item[hidden] {
+
+  display: none;
+
+}
+
+
+
+/* =========================
+   POST LIST TITLE
+   게시물 제목
+========================= */
+
+.post-list-title {
+
+  /* 날짜를 제외한 나머지 공간을
+     게시물 제목이 사용하도록 설정
+  */
+  flex: 1;
+
+
+  /* 긴 제목으로 인해 목록 전체의
+     너비가 확장되는 것을 방지
+  */
+  min-width: 0;
+
+
+  /* 게시물 제목 글씨 색상 */
+  color: var(--post-list-title-color);
+
+
+  /* 게시물 제목 글씨 크기 */
+  font-size: var(--post-list-title-size);
+
+
+  /* 일반 게시물 제목 글씨 굵기 */
+  font-weight: var(--post-list-title-weight);
+
+
+  /* 게시물 제목 줄 높이 */
+  line-height: var(--post-list-line-height);
+
+
+  /* 링크의 기본 밑줄 제거 */
+  text-decoration: none;
+
+
+  /* 게시물 제목을 한 줄로 표시 */
+  white-space: nowrap;
+
+
+  /* 제목이 길면 영역 밖의 텍스트 숨김 */
+  overflow: hidden;
+
+
+  /* 숨겨진 제목의 끝에 말줄임표 표시 */
+  text-overflow: ellipsis;
+
+
+  /* 색상 변화를 부드럽게 전환 */
+  transition: color 0.15s ease;
+
+}
+
+
+
+/* 게시물 제목에 마우스를 올렸을 때 */
+
+.post-list-title:hover,
+.post-list-title:focus-visible {
+
+  /* 공통 설명 색상으로 변경 */
+  color: var(--post-list-hover-color);
+
+}
+
+
+
+/* 현재 읽고 있는 게시물 제목 */
+
+.post-list-item.is-current .post-list-title {
+
+  /* 일반 게시물보다 굵은 글씨 사용 */
+  font-weight: var(--post-list-current-weight);
+
+}
+
+
+
+/* =========================
+   POST LIST DATE
+   게시물 작성 날짜
+========================= */
+
+.post-list-date {
+
+  /* 날짜 영역의 너비가 줄어들지 않도록 설정 */
+  flex-shrink: 0;
+
+
+  /* 게시물 날짜 글씨 색상 */
+  color: var(--post-list-date-color);
+
+
+  /* 게시물 날짜 글씨 크기 */
+  font-size: var(--post-list-date-size);
+
+
+  /* 게시물 날짜 글씨 굵기 */
+  font-weight: 400;
+
+
+  /* 게시물 날짜 줄 높이 */
+  line-height: var(--post-list-line-height);
+
+
+  /* 날짜를 오른쪽 정렬 */
+  text-align: right;
+
+
+  /* 날짜가 여러 줄로 나뉘지 않도록 설정 */
+  white-space: nowrap;
+
+}
+
+
+
+/* =========================
+   POST LIST FOOTER
+   하단 목록 탐색 영역
+========================= */
+
+.post-list-footer {
+
+  /* 하단 탐색 영역을 격자 형태로 배치 */
+  display: grid;
+
+
+  /* 이전 및 다음 버튼은 가운데,
+     TOP 버튼은 오른쪽에 배치
+
+     좌우 영역을 동일한 비율로 설정하여
+     목록 이동 버튼의 가운데 정렬 유지
+  */
+  grid-template-columns: 1fr auto 1fr;
+
+
+  /* 각 버튼을 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 버튼 영역 사이의 최소 간격 */
+  gap: 8px;
+
+
+  /* 게시물 목록과 하단 버튼 사이의 간격 */
+  margin-top: var(--post-list-footer-gap);
+
+}
+
+
+
+/* =========================
+   POST LIST PAGINATION
+   이전 및 다음 목록 이동
+========================= */
+
+.post-list-pagination {
+
+  /* 가운데 격자 영역에 배치 */
+  grid-column: 2;
+
+
+  /* 이전 및 다음 버튼을 가로로 배치 */
+  display: flex;
+
+
+  /* 버튼을 가운데 정렬 */
+  justify-content: center;
+
+
+  /* 버튼을 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 이전 및 다음 버튼 사이의 간격 */
+  gap: var(--post-list-pagination-gap);
+
+}
+
+
+
+/* JavaScript가 실행되지 않았을 때
+   목록 이동 버튼을 숨김
+*/
+
+.post-list-pagination[hidden] {
+
+  display: none;
+
+}
+
+
+
+/* 이전 및 다음 목록 이동 버튼 */
+
+.post-list-pagination button {
+
+  /* 버튼의 기본 배경색 제거 */
+  background: none;
+
+
+  /* 버튼의 기본 테두리 제거 */
+  border: 0;
+
+
+  /* 버튼의 내부 여백
+
+     상하 : 6px
+     좌우 : 4px
+  */
+  padding: 6px 4px;
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 버튼 글씨 크기 */
+  font-size: var(--post-list-pagination-size);
+
+
+  /* 버튼 글씨 굵기 */
+  font-weight: 400;
+
+
+  /* 버튼 줄 높이 */
+  line-height: 1.5;
+
+
+  /* 활성화된 버튼 글씨 색상 */
+  color: var(--post-list-title-color);
+
+
+  /* 버튼 문구 줄바꿈 방지 */
+  white-space: nowrap;
+
+
+  /* 마우스 커서를 손가락 모양으로 변경 */
+  cursor: pointer;
+
+
+  /* 색상 변화를 부드럽게 전환 */
+  transition: color 0.15s ease;
+
+}
+
+
+
+/* 활성화된 버튼에 마우스를 올렸을 때 */
+
+.post-list-pagination button:not(:disabled):hover {
+
+  color: var(--post-list-hover-color);
+
+}
+
+
+
+/* 비활성화된 이전 및 다음 버튼 */
+
+.post-list-pagination button:disabled {
+
+  /* 비활성화 상태의 글씨 색상 */
+  color: var(--post-list-disabled-color);
+
+
+  /* 클릭할 수 없는 상태이므로
+     기본 마우스 커서 사용
+  */
+  cursor: default;
+
+}
+
+
+
+/* 이전 및 다음 버튼의 방향 기호 */
+
+.post-list-pagination button span {
+
+  /* 방향 기호를 버튼 글씨보다
+     조금 크게 표시
+  */
+  font-size: 1.2em;
+
+
+  /* 방향 기호의 줄 높이 */
+  line-height: 1;
+
+}
+
+
+
+/* =========================
+   BACK TO TOP
+   페이지 최상단 이동
+========================= */
+
+.post-list-top {
+
+  /* 오른쪽 격자 영역에 배치 */
+  grid-column: 3;
+
+
+  /* 목록 영역의 오른쪽 끝에 배치 */
+  justify-self: end;
+
+
+  /* TOP 버튼 글씨 색상 */
+  color: var(--post-list-link-color);
+
+
+  /* TOP 버튼 글씨 크기 */
+  font-size: var(--post-list-top-size);
+
+
+  /* TOP 버튼 글씨 굵기 */
+  font-weight: 500;
+
+
+  /* 링크의 기본 밑줄 제거 */
+  text-decoration: none;
+
+
+  /* 버튼 문구 줄바꿈 방지 */
+  white-space: nowrap;
+
+
+  /* 색상 변화를 부드럽게 전환 */
+  transition: color 0.15s ease;
+
+}
+
+
+
+.post-list-top span {
+
+  /* TOP 앞의 삼각형 기호 크기 */
+  font-size: 0.8em;
+
+}
+
+
+
+.post-list-top:hover,
+.post-list-top:focus-visible {
+
+  /* 마우스를 올리거나 키보드로 선택하면
+     공통 제목 색상으로 변경
+  */
+  color: var(--post-list-heading-color);
+
+}
+
+
+
+/* =========================
+   KEYBOARD FOCUS
+   키보드 탐색 시 선택 영역 표시
+========================= */
+
+.post-list a:focus-visible,
+.post-list button:focus-visible {
+
+  /* 키보드로 선택한 링크 및 버튼에
+     테두리를 표시하여 현재 위치를 안내
+  */
+  outline: 2px solid var(--post-list-link-color);
+
+
+  /* 선택 테두리와 요소 사이의 간격 */
+  outline-offset: 3px;
+
+}
+
+
+
+/* =========================
+   MOBILE
+   모바일 반응형 설정
+
+   화면 너비가 650px 이하일 때 적용
+
+   PC와 모바일의 공통 디자인은 유지하고
+   좁은 화면에 필요한 크기와 간격만 변경
+========================= */
+
+@media (max-width: 650px) {
+
+  :root {
+
+    /* 게시글 본문과 하단 목록 사이의 간격
+
+       PC : 70px
+       모바일 : 50px
+    */
+    --post-list-margin-top: 50px;
+
+
+    /* 카테고리 제목 글씨 크기
+
+       PC : 20px
+       모바일 : 18px
+    */
+    --post-list-heading-size: 18px;
+
+
+    /* 전체 글 보기 글씨 크기
+
+       PC : 15px
+       모바일 : 14px
+    */
+    --post-list-view-all-size: 14px;
+
+
+    /* 게시물 제목 글씨 크기
+
+       PC : 17px
+       모바일 : 15px
+    */
+    --post-list-title-size: 15px;
+
+
+    /* 게시물 날짜 글씨 크기
+
+       PC : 15px
+       모바일 : 13px
+    */
+    --post-list-date-size: 13px;
+
+
+    /* 게시물 행의 상하 내부 여백
+
+       PC : 14px
+       모바일 : 12px
+    */
+    --post-list-row-padding: 12px;
+
+
+    /* 게시물 제목과 날짜 사이의 최소 간격
+
+       PC : 24px
+       모바일 : 12px
+    */
+    --post-list-column-gap: 12px;
+
+
+    /* 이전 및 다음 목록 이동 버튼 사이의 간격
+
+       PC : 24px
+       모바일 : 16px
+    */
+    --post-list-pagination-gap: 16px;
+
+
+    /* 이전 및 다음 목록 이동 버튼 글씨 크기
+
+       PC : 15px
+       모바일 : 14px
+    */
+    --post-list-pagination-size: 14px;
+
+  }
+
+
+
+  .post-list-title {
+
+    /* 모바일에서는 게시물 제목이 길어도
+       전체 제목을 읽을 수 있도록 줄바꿈 허용
+    */
+    white-space: normal;
+
+
+    /* PC의 말줄임표 설정 해제 */
+    text-overflow: clip;
+
+
+    /* 긴 단어가 목록 영역을 벗어나는 것을 방지 */
+    overflow-wrap: anywhere;
+
+  }
+
+
+
+  .post-list-item {
+
+    /* 모바일에서 제목이 여러 줄이 되더라도
+       작성 날짜를 첫 번째 줄에 가깝게 배치
+    */
+    align-items: flex-start;
+
+  }
+
+}
