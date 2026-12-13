@@ -109,7 +109,9 @@ html {
   padding: 45px 45px 30px 45px;
 
 
-  /* 대표 이미지 위에 표시되는 기본 글씨 색상 */
+  /* 대표 이미지 위에 표시되는 기본 글씨 색상
+     어두운 사진 배경에서 가독성을 확보하기 위해
+     공통 제목 색상 대신 기존 흰색 유지 */
   color: white;
 }
 
@@ -193,6 +195,10 @@ html {
 /* Recent Stories 제목 */
 
 .section-title h2 {
+
+  /* 제목 글씨 색상
+     common.css의 공통 제목 색상 참조 (현재 #222) */
+  color: var(--text-title-color);
 
   /* common.css의 기본 폰트(Pretendard) 사용 */
   font-family: inherit;
@@ -541,8 +547,8 @@ html {
 .date {
 
   /* 날짜 글씨 색상
-     #888 : 중간 밝기의 회색 */
-  color: #888;
+     common.css의 공통 부가 정보 색상 참조 (현재 #888) */
+  color: var(--text-meta-color);
 
 
   /* 게시글 날짜 글씨 크기 */
@@ -588,8 +594,9 @@ html {
   font-size: 14px;
 
 
-  /* 카테고리 태그 글씨 색상 */
-  color: #555;
+  /* 카테고리 태그 글씨 색상
+     공통 부가 정보 색상 참조 (기존 #555 → #888) */
+  color: var(--text-meta-color);
 }
 
 
@@ -598,6 +605,10 @@ html {
    예: 기록한다는 것 */
 
 .card h3 {
+
+  /* 제목 글씨 색상
+     common.css의 공통 제목 색상 참조 (현재 #222) */
+  color: var(--text-title-color);
 
   /* 게시글 제목의 외부 여백
 
@@ -629,8 +640,9 @@ html {
   margin: 0;
 
 
-  /* 게시글 요약 설명 글씨 색상 */
-  color: #666;
+  /* 게시글 요약 설명 글씨 색상
+     common.css의 공통 소개 및 설명 색상 참조 (현재 #666) */
+  color: var(--text-description-color);
 
 
   /* 게시글 요약 설명 줄 높이
@@ -688,6 +700,10 @@ html {
 
 .archive-intro h2 {
 
+  /* 제목 글씨 색상
+     common.css의 공통 제목 색상 참조 (현재 #222) */
+  color: var(--text-title-color);
+
   /* 제목의 외부 여백
 
      상단 : 0
@@ -702,7 +718,7 @@ html {
 
 
   /* 홈페이지 소개 영역 제목 글씨 크기
-     Recent Stories 제목과 동일한 28px 적용 */
+     현재 24px 적용 (Recent Stories 제목은 28px) */
    
   font-size: 24px;
 }
@@ -721,8 +737,9 @@ html {
   margin: auto;
 
 
-  /* 홈페이지 소개 문구 글씨 색상 */
-  color: #666;
+  /* 홈페이지 소개 문구 글씨 색상
+     common.css의 공통 소개 및 설명 색상 참조 (현재 #666) */
+  color: var(--text-description-color);
 
 
   /* 홈페이지 소개 문구 글씨 크기 */
@@ -732,7 +749,7 @@ html {
   /* 홈페이지 소개 문구 줄 높이
      글씨 크기의 1.9배
 
-     현재 18px × 1.9 = 34.2px
+     현재 19px × 1.9 = 36.1px
   */
   line-height: 1.9;
 }
