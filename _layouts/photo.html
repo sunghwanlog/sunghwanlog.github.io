@@ -16,6 +16,7 @@
 
   <!-- =========================
        COMMON CSS
+       홈페이지 공통 디자인
   ========================= -->
 
   <link
@@ -26,6 +27,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -36,12 +38,55 @@
 
   <!-- =========================
        PHOTO POST CSS
+       사진 게시물 상세 페이지 디자인
   ========================= -->
 
   <link
     rel="stylesheet"
     href="{{ '/assets/css/photo-post.css' | relative_url }}"
   >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       하단 공통 게시물 목록 디자인
+
+       카테고리 제목, 게시물 제목,
+       작성 날짜, 구분선, 여백 및
+       목록 이동 버튼 디자인 관리
+
+       모든 카테고리의 상세 페이지에서
+       동일한 CSS 파일을 공통으로 사용
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       하단 공통 게시물 목록 이동 기능
+
+       게시물을 5개씩 표시하고
+       Previous / Next 버튼을 통해
+       이전 및 다음 목록으로 이동
+
+       현재 읽고 있는 게시물이 포함된
+       목록 페이지부터 자동으로 표시
+
+       페이지당 게시물 수는
+       post-list.html에서 관리
+
+       defer 속성을 사용하여
+       HTML 문서 분석 완료 후 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
 
 </head>
 
@@ -375,6 +420,14 @@
 
     <!-- =========================
          STORY
+         게시물 본문 및 인용문
+
+         Markdown 파일에 작성한
+         본문 내용을 표시
+
+         본문 너비, 글씨 크기, 줄 높이,
+         문단 간격 및 인용문 디자인은
+         photo-post.css에서 관리
     ========================= -->
 
     <section class="story">
@@ -386,196 +439,36 @@
 
 
     <!-- =========================
-         PHOTOGRAPHY POSTS
+         COMMON POST LIST
+         하단 공통 게시물 목록
+
+         현재 카테고리인 Photography의
+         게시물을 작성 날짜 기준 최신순으로 표시
+
+         현재 읽고 있는 게시물은
+         다른 게시물보다 굵게 표시
+
+         기본적으로 한 페이지에 5개씩 표시
+
+         Previous / Next :
+         이전 및 다음 게시물 목록으로 이동
+
+         View all :
+         Photography 전체 목록으로 이동
+
+         TOP :
+         현재 페이지의 최상단으로 이동
+
+         HTML 구조 : _includes/post-list.html
+         디자인 : assets/css/post-list.css
+         목록 이동 : assets/js/post-list.js
+
+         기존 이전 글, 다음 글 및
+         카테고리 사진 미리보기 영역을
+         공통 게시물 목록으로 대체
     ========================= -->
 
-    {% assign photography_posts = site.posts
-      | where: "category", "photography" %}
-
-    {% assign previous_photo = nil %}
-    {% assign next_photo = nil %}
-
-
-    {% for post in photography_posts %}
-
-
-      {% if post.url == page.url %}
-
-
-        {% assign current_index = forloop.index0 %}
-
-
-        <!-- OLDER PHOTOGRAPHY POST -->
-
-        {% unless forloop.last %}
-
-          {% assign previous_index =
-            current_index | plus: 1 %}
-
-          {% assign previous_photo =
-            photography_posts[previous_index] %}
-
-        {% endunless %}
-
-
-
-        <!-- NEWER PHOTOGRAPHY POST -->
-
-        {% unless forloop.first %}
-
-          {% assign next_index =
-            current_index | minus: 1 %}
-
-          {% assign next_photo =
-            photography_posts[next_index] %}
-
-        {% endunless %}
-
-
-      {% endif %}
-
-
-    {% endfor %}
-
-
-
-    <!-- =========================
-         PREVIOUS / NEXT / PHOTOGRAPHY
-    ========================= -->
-
-    <div class="post-navigation">
-
-
-
-      <!-- PREVIOUS : NEWER POST -->
-
-      <div class="nav-side nav-next">
-
-
-        {% if next_photo %}
-
-
-          <a href="{{ next_photo.url | relative_url }}">
-
-
-            <span class="nav-label">
-              PREVIOUS
-            </span>
-
-
-            <span class="nav-title">
-              {{ next_photo.title }}
-            </span>
-
-
-            {% if next_photo.image %}
-
-              <img
-                class="nav-thumbnail"
-                src="{{ next_photo.image | relative_url }}"
-                alt="{{ next_photo.title }}"
-              >
-
-            {% endif %}
-
-
-          </a>
-
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- NEXT : OLDER POST -->
-
-      <div class="nav-side nav-previous">
-
-
-        {% if previous_photo %}
-
-
-          <a href="{{ previous_photo.url | relative_url }}">
-
-
-            <span class="nav-label">
-              NEXT
-            </span>
-
-
-            <span class="nav-title">
-              {{ previous_photo.title }}
-            </span>
-
-
-            {% if previous_photo.image %}
-
-              <img
-                class="nav-thumbnail"
-                src="{{ previous_photo.image | relative_url }}"
-                alt="{{ previous_photo.title }}"
-              >
-
-            {% endif %}
-
-
-          </a>
-
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- PHOTOGRAPHY CATEGORY -->
-
-      <div class="nav-photography">
-
-
-        <a
-          class="photography-link"
-          href="{{ '/photography.html' | relative_url }}"
-        >
-
-
-          <span class="photography-label">
-            PHOTOGRAPHY
-          </span>
-
-
-          <div class="category-preview">
-
-
-            {% for photo_post in photography_posts limit:4 %}
-
-
-              {% if photo_post.image %}
-
-                <img
-                  src="{{ photo_post.image | relative_url }}"
-                  alt="{{ photo_post.title }}"
-                >
-
-              {% endif %}
-
-
-            {% endfor %}
-
-
-          </div>
-
-
-        </a>
-
-
-      </div>
-
-
-    </div>
+    {% include post-list.html %}
 
 
   </article>
