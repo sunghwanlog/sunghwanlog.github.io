@@ -360,7 +360,7 @@
    
    font-style: normal;
    
-   font-weight: 600; /* SemiBold 적용 */
+   font-weight: 500; /* Medium 적용 */
 }
 
 
@@ -545,7 +545,7 @@
      600    : SemiBold
      700    : Bold
   */
-  font-weight: normal;
+  font-weight: 600;
 }
 
 
