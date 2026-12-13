@@ -357,7 +357,10 @@
      Pretendard에는 별도의 이탤릭체가 없으므로
      브라우저에서 기울임꼴을 합성하여 표시
   */
-  font-style: italic;
+   
+   font-style: normal;
+   
+   font-weight: 600; /* SemiBold 적용 */
 }
 
 
