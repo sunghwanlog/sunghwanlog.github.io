@@ -8,7 +8,9 @@
 ========================= */
 
 .page-header {
-  padding: 70px 0 45px; /* 페이지 제목 영역 상하 여백 */
+   padding: 70px 0 45px; /* 페이지 제목 영역 상하 여백 */
+   text-align: center; /* 페이지 대제목 및 소개 문구 가운데 정렬 */
+   
 }
 
 
@@ -23,13 +25,13 @@
 
 
 .page-header p {
-  margin: 0;
+  margin: 0 auto; /* 소개 문구 영역 자체를 가운데 배치 */
 
   color: #666; /* 페이지 소개 문구 글씨 색상 */
 
   line-height: 1.8; /* 소개 문구 줄 높이 */
 
-  font-size: 15px; /* 페이지 소개 문구 글씨 크기 */
+  font-size: 20px; /* 페이지 소개 문구 글씨 크기 */
 }
 
 
