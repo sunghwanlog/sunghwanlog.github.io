@@ -1,4 +1,27 @@
 /* =========================
+   MOMENTS
+
+   여행, 경험 및 기억하고 싶은 순간을
+   기록하는 페이지 디자인
+
+   1. 페이지 제목 영역
+   2. 게시글 목록 배치
+   3. 게시글 날짜
+   4. 게시글 제목 및 장소
+   5. 게시글 대표 이미지
+   6. 게시글이 없는 경우
+   7. Footer
+   8. 태블릿 반응형 설정
+   9. 모바일 반응형 설정
+
+   페이지 제목, 소개 문구 및 게시글 목록 상단 여백은
+   common.css의 CSS 변수를 참조하여 적용
+
+   Moments 페이지의 고유한 디자인은 이 파일에서 관리
+========================= */
+
+
+/* =========================
    MOMENTS HEADER
    페이지 제목 영역
 ========================= */
@@ -11,15 +34,14 @@
 
 
   /* 페이지 제목 영역의 외부 여백
-
      상단 : 공통 변수 (PC 75px / 모바일 50px)
      좌우 : auto (가운데 배치)
      하단 : 0
-  */
+     상단 값을 키우면 헤더와 대제목 사이 간격이 넓어짐 */
   margin: var(--page-header-margin) auto 0;
 
 
-  /* 대제목 및 소개 문구 정렬 */
+  /* 대제목 및 소개 문구 정렬: common.css에서 공통 관리 */
   text-align: var(--page-header-align);
 }
 
@@ -30,7 +52,8 @@
 
 .moments-header h1 {
 
-  /* 대제목과 소개 문구 사이의 간격 */
+  /* 대제목 하단 여백: 소개 문구와의 간격을 조절
+     상단 및 좌우는 0 / 하단은 공통 변수 사용 */
   margin: 0 0 var(--page-title-bottom-margin);
 
 
@@ -38,16 +61,21 @@
   font-family: inherit;
 
 
-  /* 대제목 글씨 크기
-     PC 및 모바일 공통 변수 자동 적용 */
+  /* 대제목 글씨 크기: common.css에서 공통 관리
+     PC 48px / 모바일 38px 자동 적용 */
   font-size: var(--page-title-size);
 
 
-  /* 대제목 글씨 굵기 */
+  /* 대제목 글씨 굵기: common.css에서 공통 관리
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold */
   font-weight: var(--page-title-weight);
 
 
-  /* 대제목 줄 높이 */
+  /* 대제목 줄 높이: 글씨 크기에 대한 배율
+     값이 클수록 여러 줄 제목의 줄 간격이 넓어짐 */
   line-height: var(--page-title-line-height);
 }
 
@@ -57,23 +85,26 @@
 
 .moments-intro {
 
-  /* 소개 문구 최대 너비 */
+  /* 소개 문구 최대 너비: common.css에서 공통 관리
+     값이 작을수록 줄바꿈이 빨라짐 */
   max-width: var(--page-intro-width);
 
 
-  /* 소개 문구 영역 자체를 가운데 배치 */
+  /* 소개 문구 영역 자체를 가운데 배치
+     상하 : 0 / 좌우 : auto */
   margin: 0 auto;
 
 
-  /* 소개 문구 글씨 색상 */
+  /* 소개 문구 글씨 색상: common.css에서 공통 관리 */
   color: var(--page-intro-color);
 
 
-  /* 소개 문구 글씨 크기 */
+  /* 소개 문구 글씨 크기: common.css에서 공통 관리 */
   font-size: var(--page-intro-size);
 
 
-  /* 소개 문구 줄 높이 */
+  /* 소개 문구 줄 높이: common.css에서 공통 관리
+     값이 클수록 문장 사이의 줄 간격이 넓어짐 */
   line-height: var(--page-intro-line-height);
 }
 
@@ -87,18 +118,11 @@
 .moments-list {
 
   /* 게시글 목록 전체 영역의 최대 너비
-
-     제목 영역과 독립적으로 관리
-     기존 820px 설정 유지
-  */
+     값이 클수록 게시글 목록이 넓게 표시됨
+     제목 영역과 독립적으로 관리하며 기존 820px 유지 */
   max-width: 820px;
 
 
   /* 게시글 목록의 외부 여백
-
      상단 : 공통 변수 (PC 65px / 모바일 45px)
      좌우 : auto (가운데 배치)
-     하단 : 0
-  */
-  margin: var(--page-list-margin) auto 0;
-}
