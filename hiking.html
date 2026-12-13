@@ -1,3 +1,4 @@
+
 ---
 ---
 
@@ -87,6 +88,14 @@
 
   <!-- =========================
        HIKING LIST
+
+       Activity 카테고리에 속하는
+       게시물 중 Hiking 유형만 표시
+
+       Front Matter 설정 기준
+
+       category: activity
+       type: Hiking
   ========================= -->
 
   <section class="activity-list">
@@ -103,11 +112,35 @@
       {% for post in hiking_posts %}
 
 
-        <!-- 카드 전체가 개별 Hiking 글로 이동 -->
+        <!-- =========================
+             HIKING POST LINK
+
+             카드 전체가 개별 Hiking 글로 이동
+
+             ?from=hiking 값을 추가하여
+             Hiking 목록에서 접근했음을
+             게시물 상세 페이지에 전달
+
+             상세 페이지 하단 공통 목록에서
+             Hiking 게시물만 표시
+
+             Running 게시물은 표시하지 않음
+
+             하단 목록의 카테고리 이름
+             : Hiking
+
+             View all 이동 주소
+             : /hiking.html
+
+             하단 목록에서 다른 게시물로 이동해도
+             Hiking 탐색 범위를 유지
+
+             접근 경로 처리 : post-list.js
+        ========================= -->
 
         <a
           class="activity-link"
-          href="{{ post.url | relative_url }}"
+          href="{{ post.url | relative_url }}?from=hiking"
         >
 
 
