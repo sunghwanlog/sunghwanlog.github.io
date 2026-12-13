@@ -10,7 +10,9 @@
 .daily-header {
   max-width: 820px; /* 페이지 제목 영역 최대 너비 */
 
-  margin: 75px auto 0; /* 헤더와 페이지 제목 사이의 간격 */
+  margin: 75px auto 0; /* 헤더와 제목 영역 사이 간격 및 가운데 배치 */
+
+  text-align: center; /* 페이지 대제목 및 소개 문구 가운데 정렬 */
 }
 
 
