@@ -64,10 +64,10 @@
 
   /* 카테고리 제목 글씨 크기
 
-     PC : 20px
-     모바일 : 18px
+     PC : 18px
+     모바일 : 16px
   */
-  --post-list-heading-size: 20px;
+  --post-list-heading-size: 18px;
 
 
   /* 카테고리 제목 글씨 굵기
@@ -104,12 +104,19 @@
   --post-list-title-weight: 400;
 
 
-  /* 현재 읽고 있는 게시물 제목 글씨 굵기
+  /* 현재 읽고 있는 게시물 제목 및 날짜 글씨 굵기
 
      일반 게시물보다 굵게 표시하여
      현재 게시물의 위치를 쉽게 확인
   */
   --post-list-current-weight: 600;
+
+
+  /* 현재 읽고 있는 게시물 제목 및 날짜 색상
+
+     #000 : 검정색
+  */
+  --post-list-current-color: #000;
 
 
   /* 게시물 작성 날짜 글씨 크기
@@ -529,9 +536,13 @@
 
 
 
-/* 현재 읽고 있는 게시물 제목 */
+/* 현재 읽고 있는 게시물 제목 및 날짜 */
 
-.post-list-item.is-current .post-list-title {
+.post-list-item.is-current .post-list-title,
+.post-list-item.is-current .post-list-date {
+
+  /* 현재 게시물 제목과 날짜를 검정색으로 표시 */
+  color: var(--post-list-current-color);
 
   /* 일반 게시물보다 굵은 글씨 사용 */
   font-weight: var(--post-list-current-weight);
@@ -559,7 +570,9 @@
   font-size: var(--post-list-date-size);
 
 
-  /* 게시물 날짜 글씨 굵기 */
+  /* 일반 게시물 날짜 글씨 굵기
+     현재 게시물은 위의 강조 설정(600)을 적용
+  */
   font-weight: 400;
 
 
@@ -862,10 +875,10 @@
 
     /* 카테고리 제목 글씨 크기
 
-       PC : 20px
-       모바일 : 18px
+       PC : 18px
+       모바일 : 16px
     */
-    --post-list-heading-size: 18px;
+    --post-list-heading-size: 16px;
 
 
     /* 전체 글 보기 글씨 크기
