@@ -11,8 +11,9 @@
    6. Footer
    7. 모바일 반응형 설정
 
-   페이지 제목, 소개 문구 및 게시글 목록 상단 여백은
-   common.css의 CSS 변수를 참조하여 적용
+   페이지 제목, 소개 문구, 게시글 목록 상단 여백
+   및 글씨 색상은 common.css의
+   공통 디자인 변수를 참조하여 적용
 
    Thoughts 페이지의 고유한 디자인 설정은
    이 파일에서 개별적으로 관리
@@ -77,6 +78,23 @@
      --page-title-bottom-margin에서 관리
   */
   margin: 0 0 var(--page-title-bottom-margin);
+
+
+  /* 페이지 대제목 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     현재 #222 적용
+
+     About 및 다른 카테고리의 대제목과
+     동일한 색상으로 관리
+
+     공통 변수가 정의되지 않은 경우
+     대체 색상인 #222 적용
+  */
+  color: var(--text-title-color, #222);
 
 
   /* common.css의 기본 폰트(Pretendard) 사용 */
@@ -144,6 +162,15 @@
      common.css에서 공통 관리
 
      --page-intro-color
+
+     해당 변수는 common.css에서
+     --text-description-color와 연결
+
+     기존 : #777
+     변경 : #666
+
+     다른 카테고리의 소개 문구 및
+     게시글 요약 설명과 동일한 색상 적용
   */
   color: var(--page-intro-color);
 
@@ -216,7 +243,11 @@
 
 
   /* 링크의 기본 파란색 대신
-     상위 요소의 글씨 색상 사용 */
+     상위 요소의 글씨 색상 사용
+
+     날짜, 게시글 제목 및 요약 설명의 색상은
+     아래에서 각각 공통 색상 변수를 적용
+  */
   color: inherit;
 }
 
@@ -279,6 +310,8 @@
      1px     : 구분선 두께
      solid   : 실선
      #eeeeee : 밝은 회색
+
+     글씨 색상과는 별도로 관리
   */
   border-top: 1px solid #eeeeee;
 
@@ -326,7 +359,10 @@
    DATE
    게시글 날짜 표시 영역
 
-   Thoughts 페이지의 개별 디자인 설정
+   글씨 색상은 common.css에서 공통 관리
+
+   날짜 숫자의 폰트, 크기 및 여백은
+   Thoughts 페이지에서 개별적으로 관리
 ========================= */
 
 .thought-date {
@@ -368,6 +404,9 @@
 
      값이 클수록 게시글 목록에서
      날짜 숫자가 강조되어 표시됨
+
+     PC : 30px
+     모바일 : 25px
   */
   font-size: 30px;
 
@@ -383,9 +422,17 @@
 
   /* 날짜 숫자 글씨 색상
 
-     #333 : 어두운 회색
+     common.css의 공통 숫자 색상 참조
+
+     --text-number-color
+
+     기존과 동일한 #333 적용
+
+     Daily, Activity, Reflections, Moments의
+     날짜 숫자 및 운동 기록 수치와
+     동일한 색상으로 관리
   */
-  color: #333;
+  color: var(--text-number-color, #333);
 }
 
 
@@ -405,9 +452,18 @@
 
   /* 월 및 연도 글씨 색상
 
-     #999 : 비교적 밝은 회색
+     common.css의 공통 부가 정보 색상 참조
+
+     --text-meta-color
+
+     기존 : #999
+     변경 : #888
+
+     다른 카테고리의 월 및 연도,
+     촬영 날짜, 장소 및 작품 정보와
+     동일한 색상으로 관리
   */
-  color: #999;
+  color: var(--text-meta-color, #888);
 
 
   /* 월 및 연도 글씨 크기 */
@@ -437,7 +493,10 @@
    1. 게시글 제목
    2. 게시글 요약 설명
 
-   Thoughts 페이지의 개별 디자인 설정
+   글씨 색상은 common.css에서 공통 관리
+
+   글씨 크기, 굵기, 줄 높이 및 여백은
+   Thoughts 페이지에서 개별적으로 관리
 ========================= */
 
 .thought-content {
@@ -471,6 +530,21 @@
   margin: 0 0 11px;
 
 
+  /* 게시글 제목 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     현재 #222 적용
+
+     Home의 Recent Stories 및
+     다른 카테고리의 게시글 제목과
+     동일한 색상으로 관리
+  */
+  color: var(--text-title-color, #222);
+
+
   /* common.css의 기본 폰트(Pretendard) 사용 */
   font-family: inherit;
 
@@ -482,6 +556,9 @@
 
      Thoughts의 텍스트 중심 디자인을 고려하여
      기존 24px 설정 유지
+
+     PC : 24px
+     모바일 : 21px
   */
   font-size: 24px;
 
@@ -520,8 +597,22 @@
 
 .thought-link:hover .thought-content h2 {
 
-  /* 게시글 제목을 밝은 회색으로 변경 */
-  color: #777;
+  /* 마우스를 올렸을 때 게시글 제목 글씨 색상
+
+     common.css의 공통 소개 및 설명 색상 참조
+
+     --text-description-color
+
+     기본 상태 : #222
+     Hover 상태 : #666
+
+     기존 Hover 색상인 #777을
+     공통 색상인 #666으로 변경
+
+     마우스를 올리면 제목이 밝아지도록 하여
+     클릭 가능한 게시글임을 시각적으로 표현
+  */
+  color: var(--text-description-color, #666);
 }
 
 
@@ -537,15 +628,27 @@
 
   /* 게시글 요약 설명 글씨 색상
 
-     #777 : 중간 밝기의 회색
+     common.css의 공통 소개 및 설명 색상 참조
+
+     --text-description-color
+
+     기존 : #777
+     변경 : #666
+
+     Home의 Recent Stories 요약 설명 및
+     다른 카테고리의 게시글 설명과
+     동일한 색상으로 관리
   */
-  color: #777;
+  color: var(--text-description-color, #666);
 
 
   /* 게시글 요약 설명 글씨 크기
 
      페이지 소개 문구와 달리 개별 게시글의
      설명이므로 이 파일에서 별도로 관리
+
+     PC : 14px
+     모바일 : 13px
   */
   font-size: 14px;
 
@@ -592,8 +695,21 @@
   border-bottom: 1px solid #eeeeee;
 
 
-  /* 안내 문구 글씨 색상 */
-  color: #999;
+  /* 안내 문구 글씨 색상
+
+     common.css의 공통 보조 안내 색상 참조
+
+     --text-muted-color
+
+     기존과 동일한 #999 적용
+
+     주요 게시글 제목이나 설명보다
+     시각적 강조를 줄이기 위한 설정
+
+     다른 카테고리의 게시글 없음 안내 및
+     이미지 없음 안내와 동일한 색상 적용
+  */
+  color: var(--text-muted-color, #999);
 
 
   /* 안내 문구 글씨 크기 */
@@ -639,6 +755,12 @@ footer {
    - 페이지 제목 영역 상단 여백
    - 페이지 대제목 글씨 크기
    - 게시글 목록 상단 여백
+   - 페이지 제목 및 소개 문구 글씨 색상
+   - 날짜 숫자 및 월, 연도 글씨 색상
+   - 게시글 제목 및 설명 글씨 색상
+   - 게시글 없음 안내 문구 글씨 색상
+
+   글씨 색상은 PC와 모바일에서 동일하게 적용
 
    아래에서는 Thoughts 페이지에만 필요한
    모바일 개별 디자인 설정을 관리
@@ -691,7 +813,8 @@ footer {
        PC : 30px
        모바일 : 25px
 
-       Georgia 폰트는 그대로 유지
+       Georgia 폰트 및 공통 숫자 색상은
+       그대로 유지
     */
     font-size: 25px;
   }
