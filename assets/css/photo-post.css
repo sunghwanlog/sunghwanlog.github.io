@@ -104,6 +104,36 @@
 
 
 
+/* 촬영 날짜 */
+
+.date {
+
+  /* 제목 영역의 텍스트를 가로 방향 가운데 정렬 */
+  text-align: center;
+
+
+  /* 촬영 날짜 글씨 색상
+
+     common.css의 공통 부가 정보 색상 참조
+
+     --text-meta-color
+
+     기존 : #999
+     변경 : #888
+
+     Photography 목록 페이지의 촬영 날짜 및
+     다른 카테고리의 게시글 날짜와
+     동일한 색상으로 관리
+  */
+  color: var(--text-meta-color, #888);
+
+
+  /* 촬영 날짜 글씨 크기 */
+  font-size: 16px;
+}
+
+
+
 /* 게시글 제목 */
 
 .article h1 {
@@ -165,35 +195,6 @@
   line-height: 1.3;
 }
 
-
-
-/* 촬영 날짜 */
-
-.date {
-
-  /* 제목 영역의 텍스트를 가로 방향 가운데 정렬 */
-  text-align: center;
-
-
-  /* 촬영 날짜 글씨 색상
-
-     common.css의 공통 부가 정보 색상 참조
-
-     --text-meta-color
-
-     기존 : #999
-     변경 : #888
-
-     Photography 목록 페이지의 촬영 날짜 및
-     다른 카테고리의 게시글 날짜와
-     동일한 색상으로 관리
-  */
-  color: var(--text-meta-color, #888);
-
-
-  /* 촬영 날짜 글씨 크기 */
-  font-size: 16px;
-}
 
 
 
