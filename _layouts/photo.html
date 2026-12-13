@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 
@@ -162,37 +163,213 @@
 
     <!-- =========================
          PHOTO INFO
+         사진 촬영 정보
+
+         첫 번째 줄 : 촬영 장소 및 촬영 시기
+         두 번째 줄 : 카메라, 필름 및 렌즈
+
+         게시물의 Front Matter에 입력된
+         정보만 선택적으로 표시
+
+         정보가 입력되지 않은 항목은 생략하며
+         불필요한 구분 기호도 표시하지 않음
+
+         해당 줄에 표시할 정보가 없으면
+         줄 전체를 생성하지 않음
+
+         글씨 크기, 색상, 정렬 및 여백은
+         photo-post.css에서 관리
     ========================= -->
 
-    <div class="photo-info">
+
+    {% assign location =
+      page.location | default: "" | strip %}
+
+    {% assign shooting_date =
+      page.shooting_date | default: "" | strip %}
+
+    {% assign camera =
+      page.camera | default: "" | strip %}
+
+    {% assign film =
+      page.film | default: "" | strip %}
+
+    {% assign lens =
+      page.lens | default: "" | strip %}
 
 
-      {% if page.location
-        and page.location != "" %}
-
-        <span>
-          {{ page.location }}
-        </span>
-
-      {% endif %}
+    {% if location != ""
+      or shooting_date != ""
+      or camera != ""
+      or film != ""
+      or lens != "" %}
 
 
-      <span>
-        Photography
-      </span>
+      <div class="photo-info">
 
 
-      {% if page.shooting_date
-        and page.shooting_date != "" %}
+        <!-- =========================
+             PHOTO DETAILS
+             촬영 장소 및 촬영 시기
 
-        <span>
-          {{ page.shooting_date }}
-        </span>
+             예:
+             Qingdao, China · Spring 2008
+        ========================= -->
 
-      {% endif %}
+        {% if location != ""
+          or shooting_date != "" %}
 
 
-    </div>
+          <div class="photo-info-row">
+
+
+            <!-- LOCATION
+                 촬영 장소 -->
+
+            {% if location != "" %}
+
+              <span>
+                {{ location | escape }}
+              </span>
+
+            {% endif %}
+
+
+            <!-- SEPARATOR
+                 두 정보가 모두 있을 때만 표시 -->
+
+            {% if location != ""
+              and shooting_date != "" %}
+
+              <span
+                class="photo-info-dot"
+                aria-hidden="true"
+              >
+                ·
+              </span>
+
+            {% endif %}
+
+
+            <!-- SHOOTING DATE
+                 촬영 시기 -->
+
+            {% if shooting_date != "" %}
+
+              <span>
+                {{ shooting_date | escape }}
+              </span>
+
+            {% endif %}
+
+
+          </div>
+
+
+        {% endif %}
+
+
+
+        <!-- =========================
+             PHOTO EQUIPMENT
+             카메라, 필름 및 렌즈
+
+             예:
+             Nikon FM2 · Kodak Gold 200
+             · Nikkor 50mm f/1.4
+        ========================= -->
+
+        {% if camera != ""
+          or film != ""
+          or lens != "" %}
+
+
+          <div class="photo-info-row">
+
+
+            <!-- CAMERA
+                 카메라 기종 -->
+
+            {% if camera != "" %}
+
+              <span>
+                {{ camera | escape }}
+              </span>
+
+            {% endif %}
+
+
+            <!-- SEPARATOR
+                 카메라와 필름이 모두 있을 때 표시 -->
+
+            {% if camera != ""
+              and film != "" %}
+
+              <span
+                class="photo-info-dot"
+                aria-hidden="true"
+              >
+                ·
+              </span>
+
+            {% endif %}
+
+
+            <!-- FILM
+                 필름 종류 -->
+
+            {% if film != "" %}
+
+              <span>
+                {{ film | escape }}
+              </span>
+
+            {% endif %}
+
+
+            <!-- SEPARATOR
+                 렌즈 앞에 다른 장비 정보가
+                 있을 때만 구분 기호 표시 -->
+
+            {% if lens != "" %}
+
+              {% if camera != ""
+                or film != "" %}
+
+                <span
+                  class="photo-info-dot"
+                  aria-hidden="true"
+                >
+                  ·
+                </span>
+
+              {% endif %}
+
+            {% endif %}
+
+
+            <!-- LENS
+                 렌즈 기종 -->
+
+            {% if lens != "" %}
+
+              <span>
+                {{ lens | escape }}
+              </span>
+
+            {% endif %}
+
+
+          </div>
+
+
+        {% endif %}
+
+
+      </div>
+
+
+    {% endif %}
 
 
 
