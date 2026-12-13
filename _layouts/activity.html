@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 
@@ -15,6 +16,7 @@
 
   <!-- =========================
        COMMON CSS
+       홈페이지 공통 디자인
   ========================= -->
 
   <link
@@ -25,6 +27,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -35,12 +38,58 @@
 
   <!-- =========================
        ACTIVITY POST CSS
+       운동 게시물 상세 페이지 디자인
+
+       게시물 제목, 대표 이미지,
+       운동 기록, 본문 및 여백 관리
   ========================= -->
 
   <link
     rel="stylesheet"
     href="{{ '/assets/css/activity-post.css' | relative_url }}"
   >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       하단 공통 게시물 목록 디자인
+
+       카테고리 제목, 게시물 제목,
+       작성 날짜, 구분선, 여백 및
+       목록 이동 버튼 디자인 관리
+
+       모든 카테고리의 상세 페이지에서
+       동일한 CSS 파일을 공통으로 사용
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       하단 공통 게시물 목록 이동 기능
+
+       게시물을 5개씩 표시하고
+       Previous / Next 버튼을 통해
+       이전 및 다음 목록으로 이동
+
+       현재 읽고 있는 게시물이 포함된
+       목록 페이지부터 자동으로 표시
+
+       페이지당 게시물 수는
+       post-list.html에서 관리
+
+       defer 속성을 사용하여
+       HTML 문서 분석 완료 후 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
 
 </head>
 
@@ -59,14 +108,22 @@
 
 <!-- =========================
      ACTIVITY TYPE
+     운동 게시물 유형 구분
+
+     Front Matter의 type 값에 따라
+     게시물 상단의 카테고리 이름을 결정
+
+     Running : 러닝
+     Hiking  : 등산
+
+     별도의 유형이 지정되지 않은 경우
+     기본값인 Activity를 표시
+
+     하단 게시물 목록은 유형과 관계없이
+     공통 모듈에서 Activity 전체를 표시
 ========================= -->
 
 {% assign activity_category = "Activity" %}
-
-{% assign activity_url = "/activity.html" %}
-
-{% assign activity_posts = site.posts
-  | where: "category", "activity" %}
 
 
 
@@ -76,11 +133,6 @@
 
   {% assign activity_category = "Running" %}
 
-  {% assign activity_url = "/running.html" %}
-
-  {% assign activity_posts = activity_posts
-    | where: "type", "Running" %}
-
 
 
 <!-- HIKING -->
@@ -89,17 +141,27 @@
 
   {% assign activity_category = "Hiking" %}
 
-  {% assign activity_url = "/hiking.html" %}
-
-  {% assign activity_posts = activity_posts
-    | where: "type", "Hiking" %}
-
 {% endif %}
 
 
 
 <!-- =========================
      ACTIVITY HERO IMAGE
+     대표 이미지 선택
+
+     Running 이미지 표시 우선순위
+     1. GPS 경로 이미지
+     2. 일반 대표 이미지
+
+     Hiking 및 기타 유형의 우선순위
+     1. 일반 대표 이미지
+     2. GPS 경로 이미지
+
+     hero_is_gps 변수는 GPS 이미지에
+     별도의 디자인을 적용하기 위해 사용
+
+     두 이미지가 모두 없으면
+     대표 이미지 영역 전체를 생략
 ========================= -->
 
 {% assign hero_image = nil %}
@@ -154,12 +216,18 @@
 
     <!-- =========================
          ARTICLE HEADER
+         게시물 제목 및 기본 정보
+
+         제목 영역의 최대 너비, 정렬,
+         글씨 크기, 굵기 및 여백은
+         activity-post.css에서 관리
     ========================= -->
 
     <div class="article-header">
 
 
-      <!-- CATEGORY -->
+      <!-- CATEGORY
+           운동 유형에 따라 카테고리 표시 -->
 
       <div class="article-category">
         {{ activity_category }}
@@ -167,7 +235,8 @@
 
 
 
-      <!-- TITLE -->
+      <!-- TITLE
+           Front Matter의 title 값 표시 -->
 
       <h1 class="article-title">
         {{ page.title }}
@@ -175,7 +244,13 @@
 
 
 
-      <!-- META -->
+      <!-- META
+           운동 장소 및 게시물 작성 날짜
+
+           장소 정보가 입력된 경우에만
+           장소와 구분 기호를 표시
+
+           장소 정보가 없으면 날짜만 표시 -->
 
       <div class="article-meta">
 
@@ -207,6 +282,16 @@
 
     <!-- =========================
          HERO IMAGE
+         대표 이미지 표시
+
+         앞에서 선택한 hero_image를 표시
+
+         GPS 이미지인 경우 is-gps 클래스를
+         추가하여 일반 사진과 구분
+
+         이미지의 최대 너비, 높이,
+         모서리 둥글기 및 여백은
+         activity-post.css에서 관리
     ========================= -->
 
     {% if hero_image %}
@@ -228,6 +313,19 @@
 
     <!-- =========================
          CHECK ACTIVITY STATS
+         운동 기록 입력 여부 확인
+
+         distance  : 운동 거리
+         duration  : 운동 시간
+         pace      : 운동 페이스
+         elevation : 고도 정보
+
+         네 가지 항목 중 하나라도
+         입력되어 있으면 has_stats를
+         true로 설정
+
+         모든 항목이 없거나 빈 값이면
+         운동 기록 영역 전체를 생략
     ========================= -->
 
     {% assign has_stats = false %}
@@ -264,6 +362,20 @@
 
     <!-- =========================
          ACTIVITY STATS
+         운동 기록 표시
+
+         Front Matter에 입력된
+         운동 기록 항목만 개별적으로 표시
+
+         stat-label : 운동 기록 항목 이름
+         stat-value : 실제 운동 기록 수치
+
+         항목 이름은 Pretendard,
+         운동 기록 수치는 기존 Georgia 유지
+
+         폰트, 글씨 크기, 굵기, 색상,
+         항목 사이의 간격 및 반응형 배치는
+         activity-post.css에서 관리
     ========================= -->
 
     {% if has_stats %}
@@ -272,7 +384,8 @@
       <div class="activity-stats">
 
 
-        <!-- DISTANCE -->
+        <!-- DISTANCE
+             운동 거리 -->
 
         {% if page.distance and page.distance != "" %}
 
@@ -294,7 +407,8 @@
 
 
 
-        <!-- TIME -->
+        <!-- TIME
+             운동 시간 -->
 
         {% if page.duration and page.duration != "" %}
 
@@ -316,7 +430,8 @@
 
 
 
-        <!-- PACE -->
+        <!-- PACE
+             운동 페이스 -->
 
         {% if page.pace and page.pace != "" %}
 
@@ -338,7 +453,8 @@
 
 
 
-        <!-- ELEVATION -->
+        <!-- ELEVATION
+             고도 정보 -->
 
         {% if page.elevation and page.elevation != "" %}
 
@@ -368,6 +484,14 @@
 
     <!-- =========================
          STORY
+         게시물 본문 및 인용문
+
+         Markdown 파일에 작성한
+         본문 내용을 표시
+
+         본문 너비, 글씨 크기, 줄 높이,
+         문단 간격 및 인용문 디자인은
+         activity-post.css에서 관리
     ========================= -->
 
     <section class="story">
@@ -379,284 +503,39 @@
 
 
     <!-- =========================
-         FIND PREVIOUS / NEXT
+         COMMON POST LIST
+         하단 공통 게시물 목록
+
+         Activity 카테고리의 게시물을
+         작성 날짜 기준 최신순으로 표시
+
+         Running 및 Hiking 게시물을
+         하나의 공통 목록으로 표시
+
+         현재 읽고 있는 게시물은
+         다른 게시물보다 굵게 표시
+
+         기본적으로 한 페이지에 5개씩 표시
+
+         Previous / Next :
+         이전 및 다음 게시물 목록으로 이동
+
+         View all :
+         Activity 전체 목록으로 이동
+
+         TOP :
+         현재 페이지의 최상단으로 이동
+
+         HTML 구조 : _includes/post-list.html
+         디자인 : assets/css/post-list.css
+         목록 이동 : assets/js/post-list.js
+
+         기존 이전 글, 다음 글 및
+         카테고리 미리보기 영역을
+         공통 게시물 목록으로 대체
     ========================= -->
 
-    {% assign older_activity = nil %}
-
-    {% assign newer_activity = nil %}
-
-
-
-    {% for post in activity_posts %}
-
-
-      {% if post.url == page.url %}
-
-
-        {% assign current_index =
-          forloop.index0 %}
-
-
-
-        <!-- OLDER POST -->
-
-        {% unless forloop.last %}
-
-          {% assign older_index =
-            current_index | plus: 1 %}
-
-          {% assign older_activity =
-            activity_posts[older_index] %}
-
-        {% endunless %}
-
-
-
-        <!-- NEWER POST -->
-
-        {% unless forloop.first %}
-
-          {% assign newer_index =
-            current_index | minus: 1 %}
-
-          {% assign newer_activity =
-            activity_posts[newer_index] %}
-
-        {% endunless %}
-
-
-
-        {% break %}
-
-
-      {% endif %}
-
-
-    {% endfor %}
-
-
-
-    <!-- =========================
-         BOTTOM NAVIGATION
-    ========================= -->
-
-    <section class="post-navigation">
-
-
-      <!-- PREVIOUS : NEWER POST -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Previous
-        </span>
-
-
-        {% if newer_activity %}
-
-
-          <a
-            href="{{ newer_activity.url | relative_url }}"
-          >
-
-            <div class="nav-title">
-              {{ newer_activity.title }}
-            </div>
-
-          </a>
-
-
-        {% else %}
-
-
-          <div class="nav-title">
-            —
-          </div>
-
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- NEXT : OLDER POST -->
-
-      <div class="nav-item">
-
-
-        <span class="nav-label">
-          Next
-        </span>
-
-
-        {% if older_activity %}
-
-
-          <a
-            href="{{ older_activity.url | relative_url }}"
-          >
-
-            <div class="nav-title">
-              {{ older_activity.title }}
-            </div>
-
-          </a>
-
-
-        {% else %}
-
-
-          <div class="nav-title">
-            —
-          </div>
-
-
-        {% endif %}
-
-
-      </div>
-
-
-
-      <!-- =========================
-           ACTIVITY CATEGORY
-      ========================= -->
-
-      <div class="category-block">
-
-
-        <span class="category-title">
-          {{ activity_category }}
-        </span>
-
-
-        <a
-          href="{{ activity_url | relative_url }}"
-        >
-
-          <div class="category-name">
-            View all
-          </div>
-
-        </a>
-
-
-
-        <!-- CATEGORY PREVIEW -->
-
-        <div class="category-preview">
-
-
-          {% assign preview_count = 0 %}
-
-
-
-          {% for post in activity_posts %}
-
-
-            {% if post.url != page.url
-              and preview_count < 3 %}
-
-
-
-              <!-- SELECT PREVIEW IMAGE -->
-
-              {% assign preview_image = nil %}
-
-              {% assign preview_is_gps = false %}
-
-
-
-              {% if post.type == "Running" %}
-
-
-                {% if post.gps_image and post.gps_image != "" %}
-
-                  {% assign preview_image = post.gps_image %}
-
-                  {% assign preview_is_gps = true %}
-
-                {% elsif post.image and post.image != "" %}
-
-                  {% assign preview_image = post.image %}
-
-                {% endif %}
-
-
-
-              {% else %}
-
-
-                {% if post.image and post.image != "" %}
-
-                  {% assign preview_image = post.image %}
-
-                {% elsif post.gps_image and post.gps_image != "" %}
-
-                  {% assign preview_image = post.gps_image %}
-
-                  {% assign preview_is_gps = true %}
-
-                {% endif %}
-
-
-              {% endif %}
-
-
-
-              <!-- PREVIEW ITEM -->
-
-              <a
-                class="category-preview-item{% if preview_is_gps %} is-gps{% endif %}"
-                href="{{ post.url | relative_url }}"
-                aria-label="{{ post.title | escape }}"
-              >
-
-
-                {% if preview_image %}
-
-
-                  <img
-                    src="{{ preview_image | relative_url }}"
-                    alt="{{ post.title | escape }}"
-                  >
-
-
-                {% else %}
-
-
-                  <div class="category-preview-empty">
-                  </div>
-
-
-                {% endif %}
-
-
-              </a>
-
-
-
-              {% assign preview_count =
-                preview_count | plus: 1 %}
-
-
-            {% endif %}
-
-
-          {% endfor %}
-
-
-        </div>
-
-
-      </div>
-
-
-    </section>
+    {% include post-list.html %}
 
 
   </article>
