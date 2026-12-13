@@ -18,8 +18,8 @@
    10. 태블릿 반응형 설정
    11. 모바일 반응형 설정
 
-   페이지 제목, 소개 문구 및 게시글 목록 상단 여백은
-   common.css의 CSS 변수를 참조하여 적용
+   페이지 제목, 소개 문구, 게시글 목록 상단 여백
+   및 글씨 색상은 common.css의 공통 변수를 참조하여 적용
 
    Activity 페이지의 고유한 디자인 설정은
    이 파일에서 개별적으로 관리
@@ -73,6 +73,13 @@
    Activity / Running / Hiking */
 
 .activity-header h1 {
+
+  /* 제목 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+     현재 #222 적용
+  */
+  color: var(--text-title-color, #222);
 
   /* 대제목의 외부 여백
 
@@ -151,6 +158,9 @@
      common.css에서 공통 관리
 
      --page-intro-color
+
+     공통 설명 색상(--text-description-color)과 연결
+     기존 #777에서 #666으로 변경
   */
   color: var(--page-intro-color);
 
@@ -386,9 +396,14 @@
 
   /* 날짜 숫자 글씨 색상
 
-     #333 : 어두운 회색
+     common.css의 공통 색상 변수 참조
+
+     --text-number-color
+
+     기존 : #333
+     적용 : #333
   */
-  color: #333;
+  color: var(--text-number-color, #333);
 }
 
 
@@ -406,8 +421,16 @@
   margin-top: 7px;
 
 
-  /* 월 및 연도 글씨 색상 */
-  color: #999;
+  /* 월 및 연도 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-meta-color
+
+     기존 : #999
+     적용 : #888
+  */
+  color: var(--text-meta-color, #888);
 
 
   /* 월 및 연도 글씨 크기 */
@@ -468,9 +491,14 @@
 
   /* 운동 장소 글씨 색상
 
-     #999 : 비교적 밝은 회색
+     common.css의 공통 색상 변수 참조
+
+     --text-meta-color
+
+     기존 : #999
+     적용 : #888
   */
-  color: #999;
+  color: var(--text-meta-color, #888);
 
 
   /* 운동 장소 글씨 크기 */
@@ -493,6 +521,13 @@
 /* 게시글 제목 */
 
 .activity-title {
+
+  /* 제목 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+     현재 #222 적용
+  */
+  color: var(--text-title-color, #222);
 
   /* 게시글 제목의 외부 여백
 
@@ -547,8 +582,12 @@
 
 .activity-link:hover .activity-title {
 
-  /* 게시글 제목을 밝은 회색으로 변경 */
-  color: #777;
+  /* 마우스를 올렸을 때 공통 설명 색상 적용
+
+     기본 : #222
+     Hover : #666
+  */
+  color: var(--text-description-color, #666);
 }
 
 
@@ -644,9 +683,14 @@
 
   /* 운동 기록 수치 글씨 색상
 
-     #333 : 어두운 회색
+     common.css의 공통 색상 변수 참조
+
+     --text-number-color
+
+     기존 : #333
+     적용 : #333
   */
-  color: #333;
+  color: var(--text-number-color, #333);
 }
 
 
@@ -658,12 +702,14 @@
 
   /* 운동 기록 항목 이름 글씨 색상
 
-     #aaa : 비교적 밝은 회색
+     common.css의 공통 색상 변수 참조
 
-     운동 기록 수치보다 밝게 표시하여
-     수치와 항목 이름을 시각적으로 구분
+     --text-meta-color
+
+     기존 : #aaa
+     적용 : #888
   */
-  color: #aaa;
+  color: var(--text-meta-color, #888);
 
 
   /* 운동 기록 항목 이름 글씨 크기 */
@@ -693,8 +739,16 @@
   margin: 0;
 
 
-  /* 게시글 요약 설명 글씨 색상 */
-  color: #777;
+  /* 게시글 요약 설명 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-description-color
+
+     기존 : #777
+     적용 : #666
+  */
+  color: var(--text-description-color, #666);
 
 
   /* 게시글 요약 설명 글씨 크기
@@ -893,8 +947,16 @@
   background: #fafafa;
 
 
-  /* 이미지가 없을 때 표시되는 안내 문구 색상 */
-  color: #bbb;
+  /* 이미지 없음 안내 문구 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-muted-color
+
+     기존 : #bbb
+     적용 : #999
+  */
+  color: var(--text-muted-color, #999);
 
 
   /* 안내 문구 글씨 크기 */
@@ -932,8 +994,16 @@
   border-bottom: 1px solid #eeeeee;
 
 
-  /* 안내 문구 글씨 색상 */
-  color: #999;
+  /* 게시글 없음 안내 문구 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+
+     --text-muted-color
+
+     기존 : #999
+     적용 : #999
+  */
+  color: var(--text-muted-color, #999);
 
 
   /* 안내 문구 글씨 크기 */
@@ -1025,6 +1095,7 @@ footer {
    - 페이지 제목 영역 상단 여백
    - 페이지 대제목 글씨 크기
    - 게시글 목록 상단 여백
+   - 제목, 설명, 날짜 및 운동 기록 글씨 색상
 
    아래에서는 Activity 페이지에만 필요한
    모바일 개별 디자인 설정을 관리
