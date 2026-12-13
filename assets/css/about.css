@@ -13,7 +13,14 @@
    8. 카테고리 하위 메뉴
    9. Footer
    10. 모바일 반응형 설정
+
+   페이지 제목 및 부제목의 공통 디자인은
+   common.css의 CSS 변수를 참조하여 적용
+
+   About 페이지의 고유한 디자인 설정은
+   이 파일에서 개별적으로 관리
 ========================= */
+
 
 
 /* =========================
@@ -25,22 +32,23 @@
 
   /* About 페이지 전체 콘텐츠의 최대 너비
 
-     다른 카테고리의 제목 영역과
-     동일한 820px 적용
+     common.css에서 공통 관리
+
+     --page-header-width
   */
-  max-width: 820px;
+  max-width: var(--page-header-width);
 
 
   /* 페이지 전체 콘텐츠 영역의 외부 여백
 
-     상단 : 75px
+     상단 : common.css의 공통 설정값
      좌우 : auto (가운데 배치)
      하단 : 0
 
-     상단 값을 변경하면 헤더와 대제목 사이의
-     세로 간격이 달라짐
+     PC와 모바일의 상단 여백은
+     common.css에서 자동으로 구분하여 적용
   */
-  margin: 75px auto 0;
+  margin: var(--page-header-margin) auto 0;
 }
 
 
@@ -48,12 +56,20 @@
 /* =========================
    ABOUT HEADER
    페이지 제목 영역
+
+   제목 및 부제목의 디자인 설정은
+   common.css에서 공통 관리
 ========================= */
 
 .about-header {
 
-  /* 페이지 대제목 및 부제목 가운데 정렬 */
-  text-align: center;
+  /* 페이지 대제목 및 부제목 정렬
+
+     common.css에서 공통 관리
+
+     --page-header-align
+  */
+  text-align: var(--page-header-align);
 }
 
 
@@ -67,12 +83,12 @@
 
      상단 : 0
      좌우 : 0
-     하단 : 14px
+     하단 : common.css의 공통 설정값
 
-     다른 카테고리와 동일하게 대제목의
-     하단 여백으로 부제목과의 간격을 조절
+     대제목과 부제목 사이의 간격은
+     --page-title-bottom-margin에서 관리
   */
-  margin: 0 0 14px;
+  margin: 0 0 var(--page-title-bottom-margin);
 
 
   /* common.css의 기본 폰트(Pretendard) 사용 */
@@ -80,23 +96,33 @@
 
 
   /* 페이지 대제목 글씨 크기
-     다른 카테고리와 동일한 48px 적용 */
-  font-size: 48px;
+
+     common.css에서 공통 관리
+
+     --page-title-size
+
+     PC와 모바일 화면 크기에 따라
+     해당 변수의 설정값이 자동으로 적용됨
+  */
+  font-size: var(--page-title-size);
 
 
   /* 페이지 대제목 글씨 굵기
 
-     400 : Regular
-     500 : Medium
-     600 : SemiBold
-     700 : Bold
+     common.css에서 공통 관리
+
+     --page-title-weight
   */
-  font-weight: 700;
+  font-weight: var(--page-title-weight);
 
 
   /* 페이지 대제목 줄 높이
-     글씨 크기의 1.2배 */
-  line-height: 1.2;
+
+     common.css에서 공통 관리
+
+     --page-title-line-height
+  */
+  line-height: var(--page-title-line-height);
 }
 
 
@@ -108,12 +134,11 @@
 
   /* 부제목 영역의 최대 너비
 
-     다른 카테고리의 소개 문구와
-     동일한 620px 적용
+     common.css에서 공통 관리
 
-     값이 작을수록 문구가 좁은 영역에 표시됨
+     --page-intro-width
   */
-  max-width: 620px;
+  max-width: var(--page-intro-width);
 
 
   /* 부제목 영역의 외부 여백
@@ -129,27 +154,36 @@
 
 
   /* 부제목 글씨 색상
-     다른 카테고리와 동일한 #777 적용 */
-  color: #777;
+
+     common.css에서 공통 관리
+
+     --page-intro-color
+  */
+  color: var(--page-intro-color);
 
 
   /* 부제목 글씨 크기
-     PC 및 모바일 모두 20px 적용 */
-  font-size: 20px;
+
+     common.css에서 공통 관리
+
+     --page-intro-size
+  */
+  font-size: var(--page-intro-size);
 
 
   /* 부제목 줄 높이
-     글씨 크기의 1.8배
 
-     현재 20px × 1.8 = 36px
+     common.css에서 공통 관리
+
+     --page-intro-line-height
   */
-  line-height: 1.8;
+  line-height: var(--page-intro-line-height);
 
 
   /* 기본 글자 간격 사용
 
-     기존 1.3px의 추가 자간을 제거하여
-     다른 카테고리의 소개 문구와 통일
+     다른 카테고리의 소개 문구와
+     동일한 글자 간격 유지
   */
   letter-spacing: normal;
 
@@ -168,6 +202,8 @@
 /* =========================
    PROFILE IMAGE
    프로필 이미지 영역
+
+   About 페이지의 개별 디자인 설정
 ========================= */
 
 .profile-image {
@@ -234,6 +270,8 @@
 /* =========================
    INTRO
    개인 소개글 영역
+
+   About 페이지의 개별 디자인 설정
 ========================= */
 
 .about-intro {
@@ -641,8 +679,7 @@
 
   /* 카테고리 설명 글씨 크기
 
-     기존 코드의 19x는 유효하지 않은 CSS 단위이므로
-     의도한 크기인 19px로 수정
+     기존 19px 설정 유지
   */
   font-size: 19px;
 
@@ -838,37 +875,17 @@ footer {
 
    화면 너비가 650px 이하일 때 적용
 
-   아래에서 별도로 지정하지 않은 속성은
+   페이지 제목 영역 상단 여백 및
+   대제목 글씨 크기는 common.css에서 관리
+
+   아래에서는 About 페이지에만 필요한
+   모바일 개별 디자인 설정을 관리
+
+   별도로 지정하지 않은 속성은
    위의 기본 디자인 설정을 그대로 사용
 ========================= */
 
 @media (max-width: 650px) {
-
-  .about {
-
-    /* 모바일 헤더와 페이지 콘텐츠 사이의 간격
-
-       PC : 75px
-       모바일 : 50px
-
-       다른 카테고리와 동일한 설정 적용
-    */
-    margin-top: 50px;
-  }
-
-
-  .about-header h1 {
-
-    /* 모바일 페이지 대제목 글씨 크기
-
-       PC : 48px
-       모바일 : 38px
-
-       다른 카테고리와 동일한 설정 적용
-    */
-    font-size: 38px;
-  }
-
 
   .profile-image {
 
