@@ -67,10 +67,41 @@
   <article class="article">
 
 
-    <!-- CATEGORY -->
+    <!-- =========================
+         ARTICLE META
+         카테고리명 및 게시물 작성 날짜
 
-    <div class="category">
-      Photography
+         카테고리명과 날짜를 하나의 영역으로 묶어
+         게시물 제목 위에 가로로 배치
+
+         글씨 크기, 색상, 정렬 및 항목 사이의 간격은
+         photo-post.css에서 관리
+    ========================= -->
+
+    <div class="article-meta">
+
+
+      <!-- CATEGORY -->
+
+      <span class="category">
+        Photography
+      </span>
+
+
+      <!-- META SEPARATOR -->
+
+      <span class="meta-dot" aria-hidden="true">
+        ·
+      </span>
+
+
+      <!-- POST DATE -->
+
+      <span class="date">
+        {{ page.date | date: "%B %-d, %Y" }}
+      </span>
+
+
     </div>
 
 
@@ -80,14 +111,6 @@
     <h1>
       {{ page.title }}
     </h1>
-
-
-
-    <!-- POST DATE -->
-
-    <div class="date">
-      {{ page.date | date: "%B %-d, %Y" }}
-    </div>
 
 
 
