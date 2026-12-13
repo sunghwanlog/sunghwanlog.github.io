@@ -38,6 +38,14 @@
 
   <!-- =========================
        REFLECTIONS CSS
+
+       Reflections, Films, Books, Papers의
+       공통 목록 페이지 디자인
+
+       제목 및 소개 문구
+       게시글 날짜 및 작품 정보
+       게시글 제목 및 설명
+       대표 이미지 및 반응형 디자인
   ========================= -->
 
   <link
@@ -69,6 +77,11 @@
 
   <!-- =========================
        PAPERS HEADER
+       Papers 페이지 제목 및 소개 문구
+
+       제목과 소개 문구의 글씨 크기,
+       굵기, 색상 및 여백은
+       common.css와 reflections.css에서 관리
   ========================= -->
 
   <section class="reflections-header">
@@ -87,6 +100,17 @@
 
   <!-- =========================
        PAPERS LIST
+
+       Reflections 카테고리에 속하는
+       논문 관련 게시물만 표시
+
+       Front Matter 설정 기준
+
+       category: reflections
+       type: Paper
+
+       Film 및 Book 유형의 게시물은
+       Papers 목록에 포함하지 않음
   ========================= -->
 
   <section class="reflections-list">
@@ -105,9 +129,33 @@
       {% for post in reflection_posts %}
 
 
+        <!-- =========================
+             PAPER POST LINK
+
+             카드 전체가 개별 게시글로 이동
+
+             ?from=papers 값을 추가하여
+             Papers 목록에서 접근했음을
+             게시물 상세 페이지에 전달
+
+             상세 페이지 하단 공통 목록에서
+             Paper 유형의 게시물만 표시
+
+             하단 목록의 카테고리 이름
+             : Papers
+
+             View all 이동 주소
+             : /papers.html
+
+             하단 목록에서 다른 게시물로 이동해도
+             Papers 탐색 범위를 유지
+
+             접근 경로 처리 : post-list.js
+        ========================= -->
+
         <a
           class="reflection-link"
-          href="{{ post.url | relative_url }}"
+          href="{{ post.url | relative_url }}?from=papers"
         >
 
 
@@ -115,7 +163,20 @@
 
 
 
-            <!-- DATE -->
+            <!-- =========================
+                 DATE
+                 게시글 작성 날짜
+
+                 일자 : 01 ~ 31
+                 월 및 연도 : Dec 2026
+
+                 논문의 출판일이 아닌
+                 Front Matter의 date 값 사용
+
+                 날짜의 글씨 크기, 굵기,
+                 폰트 및 여백은
+                 reflections.css에서 관리
+            ========================= -->
 
             <div class="reflection-date">
 
@@ -131,10 +192,29 @@
 
 
 
-            <!-- CONTENT -->
+            <!-- =========================
+                 CONTENT
+                 게시글 정보 및 소개
+            ========================= -->
 
             <div class="reflection-content">
 
+
+              <!-- =========================
+                   META
+                   게시글 유형 및 논문 저자 정보
+
+                   Front Matter 설정 기준
+
+                   type: Paper
+                   creator: 논문 저자 이름
+
+                   유형과 저자 정보가 모두 존재하면
+                   두 항목 사이에 구분점 표시
+
+                   글씨 크기, 색상 및 항목 간격은
+                   reflections.css에서 관리
+              ========================= -->
 
               <div class="reflection-meta">
 
@@ -176,11 +256,34 @@
 
 
 
+              <!-- =========================
+                   TITLE
+                   게시글 제목
+
+                   Front Matter의 title 값 사용
+
+                   글씨 크기, 굵기, 색상 및 여백은
+                   reflections.css에서 관리
+              ========================= -->
+
               <h2>
                 {{ post.title }}
               </h2>
 
 
+
+              <!-- =========================
+                   DESCRIPTION
+                   게시글 소개 문구
+
+                   Front Matter의 description 값 사용
+
+                   소개 문구가 없는 경우
+                   해당 영역을 표시하지 않음
+
+                   글씨 크기, 줄 높이 및 여백은
+                   reflections.css에서 관리
+              ========================= -->
 
               {% if post.description
                 and post.description != "" %}
@@ -196,7 +299,22 @@
 
 
 
-            <!-- IMAGE -->
+            <!-- =========================
+                 IMAGE
+                 게시글 대표 이미지
+
+                 논문의 그림, 연구 결과 그래프,
+                 논문 관련 이미지 등을 표시
+
+                 Front Matter의 image 값 사용
+
+                 이미지 크기, 모서리 둥글기,
+                 배치 및 반응형 설정은
+                 reflections.css에서 관리
+
+                 대표 이미지가 없는 경우
+                 PAPER 문구 표시
+            ========================= -->
 
             {% if post.image
               and post.image != "" %}
