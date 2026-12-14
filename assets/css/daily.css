@@ -12,7 +12,7 @@
    7. 모바일 반응형 설정
 
    페이지 제목, 소개 문구, 게시글 목록 상단 여백
-   및 글씨 색상은 common.css의
+   및 목록 글씨 스타일은 common.css의
    공통 디자인 변수를 참조하여 적용
 
    Daily 페이지의 고유한 디자인 설정은
@@ -299,8 +299,8 @@
 
    글씨 색상은 common.css에서 공통 관리
 
-   날짜 숫자의 폰트, 크기 및 여백은
-   Daily 페이지에서 개별적으로 관리
+   날짜 숫자의 크기 및 줄 높이는 common.css에서 관리
+   폰트 및 여백은 Daily 페이지에서 개별적으로 관리
 ========================= */
 
 .daily-date {
@@ -334,24 +334,14 @@
     serif;
 
 
-  /* 날짜 숫자 글씨 크기
-
-     값이 클수록 게시글 목록에서
-     날짜 숫자가 강조되어 표시됨
-
-     PC : 30px
-     모바일 : 25px
-  */
-  font-size: 30px;
+  /* 날짜 숫자 크기: PC 30px / 모바일 25px
+     common.css의 공통 변수에서 관리 */
+  font-size: var(--list-day-size);
 
 
-  /* 날짜 숫자 줄 높이
-
-     글씨 크기의 1배
-
-     현재 30px × 1 = 30px
-  */
-  line-height: 1;
+  /* 날짜 숫자 줄 높이: 1배
+     common.css의 공통 변수에서 관리 */
+  line-height: var(--list-day-line-height);
 
 
   /* 날짜 숫자 글씨 색상
@@ -399,15 +389,14 @@
   color: var(--text-meta-color);
 
 
-  /* 월 및 연도 글씨 크기 */
-  font-size: 11px;
+  /* 월 및 연도 크기: 11px
+     common.css의 공통 변수에서 관리 */
+  font-size: var(--list-month-size);
 
 
-  /* 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 0.8px;
+  /* 월 및 연도 자간: 0.8px
+     common.css의 공통 변수에서 관리 */
+  letter-spacing: var(--list-month-letter-spacing);
 
 
   /* 영문 월 표시를 대문자로 변환
@@ -429,8 +418,8 @@
 
    글씨 색상은 common.css에서 공통 관리
 
-   글씨 크기, 굵기, 줄 높이 및 여백은
-   Daily 페이지에서 개별적으로 관리
+   글씨 크기, 굵기, 줄 높이 및 자간은 common.css에서 관리
+   여백은 Daily 페이지에서 개별적으로 관리
 ========================= */
 
 /* 게시글 제목 링크 */
@@ -484,37 +473,19 @@
   font-family: inherit;
 
 
-  /* 게시글 목록에 표시되는 제목 글씨 크기
-
-     페이지 대제목과 달리 개별 게시글의
-     제목이므로 이 파일에서 별도로 관리
-
-     PC : 23px
-     모바일 : 20px
-  */
-  font-size: 23px;
+  /* 게시글 제목 크기: PC 23px / 모바일 20px
+     common.css의 공통 변수에서 관리 */
+  font-size: var(--list-title-size);
 
 
-  /* 게시글 제목 줄 높이
-
-     글씨 크기의 1.4배
-
-     현재 23px × 1.4 = 32.2px
-
-     제목이 여러 줄일 때
-     줄 사이의 간격에 영향을 줌
-  */
-  line-height: 1.4;
+  /* 게시글 제목 줄 높이: 1.4배
+     common.css의 공통 변수에서 관리 */
+  line-height: var(--list-title-line-height);
 
 
-  /* 게시글 제목 글씨 굵기
-
-     normal : 400 (Regular)
-     500    : Medium
-     600    : SemiBold
-     700    : Bold
-  */
-  font-weight: normal;
+  /* 게시글 제목 굵기: 400 (Regular)
+     common.css의 공통 변수에서 관리 */
+  font-weight: var(--list-title-weight);
 }
 
 
@@ -568,27 +539,14 @@
   color: var(--text-description-color);
 
 
-  /* 게시글 요약 설명 글씨 크기
-
-     페이지 소개 문구와 달리 개별 게시글의
-     설명이므로 이 파일에서 별도로 관리
-
-     PC : 14px
-     모바일 : 13px
-  */
-  font-size: 14px;
+  /* 요약 설명 크기: PC 14px / 모바일 13px
+     common.css의 공통 변수에서 관리 */
+  font-size: var(--list-description-size);
 
 
-  /* 게시글 요약 설명 줄 높이
-
-     글씨 크기의 1.8배
-
-     현재 14px × 1.8 = 25.2px
-
-     값이 클수록 설명 문구의
-     줄 사이 간격이 넓어짐
-  */
-  line-height: 1.8;
+  /* 요약 설명 줄 높이: 1.8배
+     common.css의 공통 변수에서 관리 */
+  line-height: var(--list-description-line-height);
 }
 
 
@@ -621,15 +579,14 @@
   color: var(--text-meta-color);
 
 
-  /* 카테고리 글씨 크기 */
-  font-size: 10px;
+  /* 카테고리 크기: 10px
+     common.css의 공통 변수에서 관리 */
+  font-size: var(--list-meta-size);
 
 
-  /* 카테고리 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 1px;
+  /* 카테고리 자간: 1px
+     common.css의 공통 변수에서 관리 */
+  letter-spacing: var(--list-meta-letter-spacing);
 
 
   /* 영문 카테고리 이름을 대문자로 변환
@@ -727,6 +684,7 @@ footer {
    - 날짜 숫자 및 월, 연도 글씨 색상
    - 게시글 제목 및 설명 글씨 색상
    - 카테고리 및 안내 문구 글씨 색상
+   - 게시글 제목, 설명 및 날짜 숫자의 모바일 크기
 
    글씨 색상은 PC와 모바일에서 동일하게 적용
 
@@ -774,39 +732,6 @@ footer {
   }
 
 
-  .daily-day {
 
-    /* 모바일 날짜 숫자 글씨 크기
-
-       PC : 30px
-       모바일 : 25px
-
-       Georgia 폰트 및 공통 숫자 색상은
-       그대로 유지
-    */
-    font-size: 25px;
-  }
-
-
-  .daily-content h2 {
-
-    /* 모바일 게시글 제목 글씨 크기
-
-       PC : 23px
-       모바일 : 20px
-    */
-    font-size: 20px;
-  }
-
-
-  .daily-description {
-
-    /* 모바일 게시글 요약 설명 글씨 크기
-
-       PC : 14px
-       모바일 : 13px
-    */
-    font-size: 13px;
-  }
 
 }
