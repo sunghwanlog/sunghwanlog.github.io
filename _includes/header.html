@@ -5,18 +5,18 @@
      [메인 메뉴 배치 순서]
 
      1. Home
-     2. Photography
-     3. Activity
+     2. About
+     3. Photography
+     4. Activity
         - Running
         - Hiking
-     4. Moments
-     5. Reflections
+     5. Moments
+     6. Reflections
         - Films
         - Books
         - Papers
-     6. Daily
-     7. Thoughts
-     8. About
+     7. Daily
+     8. Thoughts
 
      메뉴 디자인 및 간격 : header.css
 ========================= -->
@@ -55,6 +55,23 @@
             {% endif %}
           >
             Home
+          </a>
+
+        </div>
+
+
+
+        <!-- ABOUT -->
+
+        <div class="menu-item">
+
+          <a
+            href="{{ '/about.html' | relative_url }}"
+            {% if page.url == "/about.html" %}
+              class="active"
+            {% endif %}
+          >
+            About
           </a>
 
         </div>
@@ -283,23 +300,6 @@
             {% endif %}
           >
             Thoughts
-          </a>
-
-        </div>
-
-
-
-        <!-- ABOUT -->
-
-        <div class="menu-item">
-
-          <a
-            href="{{ '/about.html' | relative_url }}"
-            {% if page.url == "/about.html" %}
-              class="active"
-            {% endif %}
-          >
-            About
           </a>
 
         </div>
