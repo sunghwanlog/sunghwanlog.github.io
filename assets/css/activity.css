@@ -630,6 +630,14 @@
   flex-direction: column;
 
 
+  /* 운동 기록 수치와 항목 이름을 가로 중앙 정렬 */
+  align-items: center;
+
+
+  /* 운동 기록 내부의 텍스트 중앙 정렬 */
+  text-align: center;
+
+
   /* 운동 기록 수치와 항목 이름 사이의 간격 */
   gap: 3px;
 }
