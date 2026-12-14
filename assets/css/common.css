@@ -10,6 +10,7 @@
       - 페이지 대제목
       - 페이지 소개 문구
       - 게시글 목록 영역
+      - 게시글 목록 공통 글씨 설정
       - 게시글 상세 페이지 상단
       - 게시글 상세 페이지 기본 정보
       - 게시글 상세 페이지 제목
@@ -464,6 +465,52 @@
      about.css에서 별도로 관리
   */
   --page-list-margin: 65px;
+
+  /* =========================
+     POST LIST TYPOGRAPHY
+     게시글 목록 공통 글씨 설정
+
+     적용 대상 : Activity, Moments, Reflections, Daily, Thoughts
+     Running, Hiking, Films, Books, Papers 포함
+     각 목록 CSS에서 아래 변수를 참조해야 적용됨
+     Home, About, Photography 및 상세 페이지는 제외
+     일반 텍스트는 Pretendard, 날짜 숫자는 Georgia 유지
+     색상은 기존 --text-* 공통 변수 사용
+  ========================= */
+
+  /* 게시글 제목 크기 : PC 23px / 모바일 20px */
+  --list-title-size: 23px;
+
+  /* 게시글 제목 굵기 : 400 Regular (500 Medium, 700 Bold) */
+  --list-title-weight: 400;
+
+  /* 제목 줄 높이 : 글씨 크기의 1.4배 */
+  --list-title-line-height: 1.4;
+
+  /* 요약 설명 크기 : PC 14px / 모바일 13px */
+  --list-description-size: 14px;
+
+  /* 요약 설명 줄 높이 : 글씨 크기의 1.8배 */
+  --list-description-line-height: 1.8;
+
+  /* 날짜 숫자 크기 : PC 30px / 모바일 25px */
+  --list-day-size: 30px;
+
+  /* 날짜 숫자 줄 높이 : 글씨 크기의 1배 */
+  --list-day-line-height: 1;
+
+  /* 월 및 연도 크기 : PC와 모바일 모두 11px */
+  --list-month-size: 11px;
+
+  /* 월 및 연도 글자 사이 간격 : 0.8px */
+  --list-month-letter-spacing: 0.8px;
+
+  /* 장소, 작품 정보, 카테고리 크기 : PC와 모바일 모두 10px */
+  --list-meta-size: 10px;
+
+  /* 부가 정보 글자 사이 간격 : 1px */
+  --list-meta-letter-spacing: 1px;
+
 
 
 
@@ -1234,6 +1281,22 @@ footer {
        세로 여백을 줄이기 위해 45px 적용
     */
     --page-list-margin: 45px;
+
+    /* =========================
+       MOBILE POST LIST TYPOGRAPHY
+       화면 너비 650px 이하의 게시글 목록 글씨 설정
+       나머지 글씨 설정은 PC와 동일하게 유지
+    ========================= */
+
+    /* 게시글 제목 : PC 23px → 모바일 20px */
+    --list-title-size: 20px;
+
+    /* 요약 설명 : PC 14px → 모바일 13px */
+    --list-description-size: 13px;
+
+    /* 날짜 숫자 : PC 30px → 모바일 25px */
+    --list-day-size: 25px;
+
 
 
 
