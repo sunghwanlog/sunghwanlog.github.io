@@ -43,13 +43,33 @@
        운동 게시물 목록 페이지 디자인
 
        날짜, 제목, 장소, 운동 기록,
-       대표 이미지 및 반응형 배치 관리
+       대표 이미지 및 GPS 동영상 관리
   ========================= -->
 
   <link
     rel="stylesheet"
     href="{{ '/assets/css/activity.css' | relative_url }}"
   >
+
+
+  <!-- =========================
+       ACTIVITY VIDEO JAVASCRIPT
+       GPS 동영상 마우스 오버 재생
+
+       기본 상태 : 정지 화면
+       마우스 진입 : 동영상 재생
+       마우스 이탈 : 정지 및 처음으로 복귀
+
+       모바일에서는 정지 화면 유지
+
+       defer 속성을 사용하여
+       HTML 문서 분석 완료 후 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/activity-video.js' | relative_url }}"
+    defer
+  ></script>
 
 </head>
 
@@ -225,17 +245,9 @@
                    pace
                    heart_rate
 
-                   기존 Elevation 항목을
-                   Heart Rate 항목으로 변경
+                   입력된 운동 기록만 개별 표시
 
-                   운동 기록은 목록 페이지에서 표시
-
-                   Running 상세 페이지에서는
-                   운동 기록 영역을 별도로 표시하지 않음
-
-                   입력된 운동 기록만 개별적으로 표시
-
-                   네 가지 항목이 모두 비어 있으면
+                   모든 항목이 비어 있으면
                    운동 기록 영역 전체를 생략
 
                    [폰트 설정]
@@ -243,8 +255,16 @@
                    운동 기록 수치 : Georgia
                    운동 기록 이름 : Pretendard
 
-                   글씨 크기, 굵기, 색상,
-                   항목 간격 및 모바일 배치는
+                   [디자인 설정]
+
+                   수치 글씨 크기 : 18px
+                   항목 이름 크기 : 9px
+
+                   항목 사이 간격
+                   PC : 24px
+                   모바일 : 18px
+
+                   실제 디자인은
                    activity.css에서 관리
               ========================= -->
 
@@ -262,7 +282,6 @@
                        운동 거리
 
                        Front Matter : distance
-
                        입력 예시 : "5.20 km"
                   ========================= -->
 
@@ -289,7 +308,6 @@
                        운동 시간
 
                        Front Matter : duration
-
                        입력 예시 : "44:00"
                   ========================= -->
 
@@ -316,7 +334,6 @@
                        평균 운동 페이스
 
                        Front Matter : pace
-
                        입력 예시 : "8'28\""
                   ========================= -->
 
@@ -343,19 +360,10 @@
                        평균 심박수
 
                        Front Matter : heart_rate
-
                        입력 예시 : "145 bpm"
 
                        bpm : beats per minute
                        분당 심장 박동 횟수
-
-                       심박수 정보가 없는 경우
-                       해당 항목만 생략
-
-                       기존 Elevation 대신 표시
-
-                       기존 운동 기록과 동일한
-                       CSS 클래스 및 디자인 사용
                   ========================= -->
 
                   {% if post.heart_rate != blank %}
@@ -401,20 +409,23 @@
 
 
             <!-- =========================
-                 SELECT RUNNING IMAGE
+                 SELECT RUNNING MEDIA
+                 러닝 대표 미디어 선택
 
-                 목록 페이지 대표 이미지 선택
+                 [표시 우선순위]
 
-                 표시 우선순위
+                 1. GPS 동영상 (gps_video)
+                 2. GPS 이미지 (gps_image)
+                 3. 일반 대표 이미지 (image)
+                 4. GPS RECORD 대체 문구
 
-                 1. GPS 이미지
-                 2. 일반 대표 이미지
-
-                 GPS 동영상은 상세 페이지에서 재생
-
-                 목록 페이지에서는 기존 이미지
-                 표시 방식을 그대로 유지
+                 기존 Markdown의 gps_video 값을
+                 그대로 사용하므로 별도의 변수나
+                 동영상 파일을 추가할 필요 없음
             ========================= -->
+
+            {% assign activity_video =
+              post.gps_video | default: "" | strip %}
 
             {% assign activity_image = nil %}
 
@@ -445,13 +456,87 @@
 
 
             <!-- =========================
-                 RUNNING IMAGE
+                 RUNNING MEDIA
+                 러닝 대표 미디어 표시
 
-                 대표 이미지가 없는 경우
-                 GPS RECORD 문구 표시
+                 기존 이미지 영역을 그대로 사용
+
+                 PC 영역 높이 : 140px
+                 태블릿 영역 높이 : 120px
+                 모바일 영역 높이 : 120px
+
+                 모서리 둥글기 : 10px
+
+                 실제 크기 및 배치 설정은
+                 activity.css에서 관리
             ========================= -->
 
-            {% if activity_image %}
+            {% if activity_video != "" %}
+
+
+              <!-- =========================
+                   GPS VIDEO
+                   GPS 동영상 미리보기
+
+                   autoplay 미사용
+                   : 기본 자동 재생 방지
+
+                   muted
+                   : 동영상 음소거
+
+                   loop
+                   : 재생 중 반복 재생
+
+                   playsinline
+                   : 모바일 전체 화면 전환 방지
+
+                   preload="metadata"
+                   : 초기 동영상 로딩 최소화
+
+                   poster
+                   : 대표 이미지가 있으면
+                     재생 전 정지 화면으로 사용
+
+                   controls 미사용
+                   : 재생 컨트롤 표시하지 않음
+
+                   마우스 오버 재생 및 초기화는
+                   activity-video.js에서 관리
+              ========================= -->
+
+              <div class="activity-image is-video">
+
+                <video
+                  class="activity-preview-video"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="{{ post.title | escape }} GPS 동영상 미리보기"
+                  {% if activity_image %}
+                    poster="{{ activity_image | relative_url }}"
+                  {% endif %}
+                >
+
+                  <source
+                    src="{{ activity_video | relative_url }}"
+                    type="video/mp4"
+                  >
+
+                </video>
+
+              </div>
+
+
+
+            <!-- =========================
+                 RUNNING IMAGE
+                 기존 GPS 및 일반 대표 이미지
+
+                 동영상이 없는 경우에 표시
+            ========================= -->
+
+            {% elsif activity_image %}
 
 
               <div class="activity-image">
@@ -463,6 +548,14 @@
 
               </div>
 
+
+
+            <!-- =========================
+                 EMPTY MEDIA
+
+                 동영상과 이미지가 모두 없는 경우
+                 기존 GPS RECORD 문구 표시
+            ========================= -->
 
             {% else %}
 
