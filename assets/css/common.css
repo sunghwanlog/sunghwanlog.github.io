@@ -482,7 +482,7 @@
   --list-title-size: 23px;
 
   /* 게시글 제목 굵기 : 400 Regular (500 Medium, 700 Bold) */
-  --list-title-weight: 400;
+  --list-title-weight: 500;
 
   /* 제목 줄 높이 : 글씨 크기의 1.4배 */
   --list-title-line-height: 1.4;
@@ -500,13 +500,13 @@
   --list-day-line-height: 1;
 
   /* 월 및 연도 크기 : PC와 모바일 모두 12px */
-  --list-month-size: 12px;
+  --list-month-size: 13px;
 
   /* 월 및 연도 글자 사이 간격 : 0.8px */
   --list-month-letter-spacing: 0.8px;
 
   /* 장소, 작품 정보, 카테고리 크기 : PC와 모바일 모두 10px */
-  --list-meta-size: 10px;
+  --list-meta-size: 11px;
 
   /* 부가 정보 글자 사이 간격 : 1px */
   --list-meta-letter-spacing: 1px;
