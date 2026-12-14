@@ -18,6 +18,7 @@
 
   <!-- =========================
        COMMON CSS
+       홈페이지 공통 디자인
   ========================= -->
 
   <link
@@ -28,6 +29,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -38,6 +40,10 @@
 
   <!-- =========================
        ACTIVITY CSS
+       운동 게시물 목록 페이지 디자인
+
+       날짜, 제목, 장소, 운동 기록,
+       대표 이미지 및 반응형 배치 관리
   ========================= -->
 
   <link
@@ -149,6 +155,13 @@
 
             <!-- =========================
                  DATE
+                 게시글 작성 날짜
+
+                 activity-day
+                 : 일자 표시
+
+                 activity-month
+                 : 영문 월 및 연도 표시
             ========================= -->
 
             <div class="activity-date">
@@ -172,7 +185,8 @@
             <div class="activity-content">
 
 
-              <!-- LOCATION -->
+              <!-- LOCATION
+                   운동 장소 -->
 
               {% if post.location != blank %}
 
@@ -184,7 +198,8 @@
 
 
 
-              <!-- TITLE -->
+              <!-- TITLE
+                   게시글 제목 -->
 
               <h2 class="activity-title">
                 {{ post.title }}
@@ -194,18 +209,62 @@
 
               <!-- =========================
                    ACTIVITY STATS
+                   러닝 운동 기록
+
+                   [표시 순서]
+
+                   1. Distance   : 운동 거리
+                   2. Time       : 운동 시간
+                   3. Pace       : 평균 페이스
+                   4. Heart Rate : 평균 심박수
+
+                   [Front Matter 변수]
+
+                   distance
+                   duration
+                   pace
+                   heart_rate
+
+                   기존 Elevation 항목을
+                   Heart Rate 항목으로 변경
+
+                   운동 기록은 목록 페이지에서 표시
+
+                   Running 상세 페이지에서는
+                   운동 기록 영역을 별도로 표시하지 않음
+
+                   입력된 운동 기록만 개별적으로 표시
+
+                   네 가지 항목이 모두 비어 있으면
+                   운동 기록 영역 전체를 생략
+
+                   [폰트 설정]
+
+                   운동 기록 수치 : Georgia
+                   운동 기록 이름 : Pretendard
+
+                   글씨 크기, 굵기, 색상,
+                   항목 간격 및 모바일 배치는
+                   activity.css에서 관리
               ========================= -->
 
               {% if post.distance != blank
                 or post.duration != blank
                 or post.pace != blank
-                or post.elevation != blank %}
+                or post.heart_rate != blank %}
 
 
                 <div class="activity-stats">
 
 
-                  <!-- DISTANCE -->
+                  <!-- =========================
+                       DISTANCE
+                       운동 거리
+
+                       Front Matter : distance
+
+                       입력 예시 : "5.20 km"
+                  ========================= -->
 
                   {% if post.distance != blank %}
 
@@ -225,7 +284,14 @@
 
 
 
-                  <!-- TIME -->
+                  <!-- =========================
+                       TIME
+                       운동 시간
+
+                       Front Matter : duration
+
+                       입력 예시 : "44:00"
+                  ========================= -->
 
                   {% if post.duration != blank %}
 
@@ -245,7 +311,14 @@
 
 
 
-                  <!-- PACE -->
+                  <!-- =========================
+                       PACE
+                       평균 운동 페이스
+
+                       Front Matter : pace
+
+                       입력 예시 : "8'28\""
+                  ========================= -->
 
                   {% if post.pace != blank %}
 
@@ -265,18 +338,36 @@
 
 
 
-                  <!-- ELEVATION -->
+                  <!-- =========================
+                       HEART RATE
+                       평균 심박수
 
-                  {% if post.elevation != blank %}
+                       Front Matter : heart_rate
+
+                       입력 예시 : "145 bpm"
+
+                       bpm : beats per minute
+                       분당 심장 박동 횟수
+
+                       심박수 정보가 없는 경우
+                       해당 항목만 생략
+
+                       기존 Elevation 대신 표시
+
+                       기존 운동 기록과 동일한
+                       CSS 클래스 및 디자인 사용
+                  ========================= -->
+
+                  {% if post.heart_rate != blank %}
 
                     <div class="activity-stat">
 
                       <span class="activity-stat-value">
-                        {{ post.elevation }}
+                        {{ post.heart_rate }}
                       </span>
 
                       <span class="activity-stat-label">
-                        Elevation
+                        Heart Rate
                       </span>
 
                     </div>
@@ -293,6 +384,7 @@
 
               <!-- =========================
                    DESCRIPTION
+                   게시글 소개 문구
               ========================= -->
 
               {% if post.description != blank %}
@@ -310,6 +402,18 @@
 
             <!-- =========================
                  SELECT RUNNING IMAGE
+
+                 목록 페이지 대표 이미지 선택
+
+                 표시 우선순위
+
+                 1. GPS 이미지
+                 2. 일반 대표 이미지
+
+                 GPS 동영상은 상세 페이지에서 재생
+
+                 목록 페이지에서는 기존 이미지
+                 표시 방식을 그대로 유지
             ========================= -->
 
             {% assign activity_image = nil %}
@@ -342,6 +446,9 @@
 
             <!-- =========================
                  RUNNING IMAGE
+
+                 대표 이미지가 없는 경우
+                 GPS RECORD 문구 표시
             ========================= -->
 
             {% if activity_image %}
