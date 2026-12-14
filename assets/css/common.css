@@ -487,8 +487,8 @@
   /* 제목 줄 높이 : 글씨 크기의 1.4배 */
   --list-title-line-height: 1.4;
 
-  /* 요약 설명 크기 : PC 14px / 모바일 13px */
-  --list-description-size: 14px;
+  /* 요약 설명 크기 : PC 17px / 모바일 13px */
+  --list-description-size: 17px;
 
   /* 요약 설명 줄 높이 : 글씨 크기의 1.8배 */
   --list-description-line-height: 1.8;
@@ -499,8 +499,8 @@
   /* 날짜 숫자 줄 높이 : 글씨 크기의 1배 */
   --list-day-line-height: 1;
 
-  /* 월 및 연도 크기 : PC와 모바일 모두 11px */
-  --list-month-size: 11px;
+  /* 월 및 연도 크기 : PC와 모바일 모두 12px */
+  --list-month-size: 12px;
 
   /* 월 및 연도 글자 사이 간격 : 0.8px */
   --list-month-letter-spacing: 0.8px;
