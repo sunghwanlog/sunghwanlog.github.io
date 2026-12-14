@@ -14,7 +14,7 @@
    8. 태블릿 반응형 설정
    9. 모바일 반응형 설정
 
-   페이지 제목, 소개 문구, 글씨 색상 및 게시글 목록 상단 여백은
+   페이지 제목, 소개 문구, 글씨 색상, 게시글 목록 글씨 설정 및 상단 여백은
    common.css의 CSS 변수를 참조하여 적용
 
    Moments 페이지의 고유한 디자인은 이 파일에서 관리
@@ -302,13 +302,14 @@
     serif;
 
 
-  /* 날짜 숫자 글씨 크기 */
-  font-size: 30px;
+  /* 날짜 숫자 크기: PC 30px / 모바일 25px
+     common.css에서 공통 관리 (--list-day-size) */
+  font-size: var(--list-day-size);
 
 
-  /* 날짜 숫자 줄 높이
-     글씨 크기와 동일한 높이 적용 */
-  line-height: 1;
+  /* 날짜 숫자 줄 높이: 1배
+     common.css에서 공통 관리 (--list-day-line-height) */
+  line-height: var(--list-day-line-height);
 
 
   /* 날짜 숫자 글씨 색상
@@ -350,15 +351,14 @@
   color: var(--text-meta-color, #888);
 
 
-  /* 월 및 연도 글씨 크기 */
-  font-size: 11px;
+  /* 월 및 연도 크기: 11px
+     common.css에서 공통 관리 (--list-month-size) */
+  font-size: var(--list-month-size);
 
 
-  /* 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 0.8px;
+  /* 월 및 연도 자간: 0.8px
+     common.css에서 공통 관리 (--list-month-letter-spacing) */
+  letter-spacing: var(--list-month-letter-spacing);
 
 
   /* 영문 월 표시를 대문자로 변환
@@ -412,15 +412,14 @@
   color: var(--text-meta-color, #888);
 
 
-  /* 여행지 및 방문 장소 글씨 크기 */
-  font-size: 10px;
+  /* 장소 정보 크기: 10px
+     common.css에서 공통 관리 (--list-meta-size) */
+  font-size: var(--list-meta-size);
 
 
-  /* 장소 이름의 글자 사이 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 1px;
+  /* 장소 정보 자간: 1px
+     common.css에서 공통 관리 (--list-meta-letter-spacing) */
+  letter-spacing: var(--list-meta-letter-spacing);
 
 
   /* 영문 장소 이름을 대문자로 변환
@@ -461,30 +460,19 @@
   font-family: inherit;
 
 
-  /* 게시글 목록에 표시되는 제목 글씨 크기
-
-     Moments의 기존 디자인을 유지하기 위해
-     24px 설정을 그대로 사용
-  */
-  font-size: 24px;
+  /* 게시글 제목 크기: PC 23px / 모바일 20px
+     common.css에서 공통 관리 (--list-title-size) */
+  font-size: var(--list-title-size);
 
 
-  /* 게시글 제목 줄 높이
-
-     글씨 크기의 1.45배
-     제목이 여러 줄일 때 줄 사이의 간격에 영향을 줌
-  */
-  line-height: 1.45;
+  /* 게시글 제목 줄 높이: 1.4배
+     common.css에서 공통 관리 (--list-title-line-height) */
+  line-height: var(--list-title-line-height);
 
 
-  /* 게시글 제목 글씨 굵기
-
-     normal : 400 (Regular)
-     500    : Medium
-     600    : SemiBold
-     700    : Bold
-  */
-  font-weight: normal;
+  /* 게시글 제목 굵기: 400 (Regular)
+     common.css에서 공통 관리 (--list-title-weight) */
+  font-weight: var(--list-title-weight);
 
 
   /* 마우스를 올렸을 때 글씨 색상을
@@ -545,18 +533,14 @@
   color: var(--text-description-color, #666);
 
 
-  /* 게시글 요약 설명 글씨 크기 */
-  font-size: 14px;
+  /* 요약 설명 크기: PC 14px / 모바일 13px
+     common.css에서 공통 관리 (--list-description-size) */
+  font-size: var(--list-description-size);
 
 
-  /* 게시글 요약 설명 줄 높이
-     글씨 크기의 1.9배
-
-     현재 14px × 1.9 = 26.6px
-
-     기존의 여유로운 문장 간격을 유지
-  */
-  line-height: 1.9;
+  /* 요약 설명 줄 높이: 1.8배
+     common.css에서 공통 관리 (--list-description-line-height) */
+  line-height: var(--list-description-line-height);
 }
 
 
@@ -867,7 +851,7 @@ footer {
 
    화면 너비가 650px 이하일 때 적용
 
-   제목 영역 상단 여백, 대제목 크기, 목록 상단 여백은
+   제목 영역 상단 여백, 대제목 크기, 목록 상단 여백 및 목록 글씨 크기는
    common.css의 모바일 공통 변수에서 자동 적용
 
    아래에서는 Moments의 개별 모바일 설정만 관리
@@ -911,39 +895,10 @@ footer {
   }
 
 
-  .moment-day {
-
-    /* 모바일 날짜 숫자 글씨 크기
-
-       PC : 30px
-       모바일 : 25px
-
-       Georgia 폰트는 그대로 유지
-    */
-    font-size: 25px;
-  }
 
 
-  .moment-content h2 {
-
-    /* 모바일 게시글 제목 글씨 크기
-
-       PC : 24px
-       모바일 : 21px
-    */
-    font-size: 21px;
-  }
 
 
-  .moment-description {
-
-    /* 모바일 게시글 요약 설명 글씨 크기
-
-       PC : 14px
-       모바일 : 13px
-    */
-    font-size: 13px;
-  }
 
 
 
