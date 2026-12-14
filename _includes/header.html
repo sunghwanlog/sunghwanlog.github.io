@@ -1,5 +1,24 @@
 <!-- =========================
      COMMON HEADER
+     홈페이지 공통 헤더
+
+     [메인 메뉴 배치 순서]
+
+     1. Home
+     2. Photography
+     3. Activity
+        - Running
+        - Hiking
+     4. Moments
+     5. Reflections
+        - Films
+        - Books
+        - Papers
+     6. Daily
+     7. Thoughts
+     8. About
+
+     메뉴 디자인 및 간격 : header.css
 ========================= -->
 
 <header>
@@ -42,23 +61,6 @@
 
 
 
-        <!-- ABOUT -->
-
-        <div class="menu-item">
-
-          <a
-            href="{{ '/about.html' | relative_url }}"
-            {% if page.url == "/about.html" %}
-              class="active"
-            {% endif %}
-          >
-            About
-          </a>
-
-        </div>
-
-
-
         <!-- PHOTOGRAPHY -->
 
         <div class="menu-item">
@@ -72,25 +74,6 @@
             {% endif %}
           >
             Photography
-          </a>
-
-        </div>
-
-
-
-        <!-- DAILY -->
-
-        <div class="menu-item">
-
-          <a
-            href="{{ '/daily.html' | relative_url }}"
-            {% if page.url == "/daily.html"
-              or page.category == "daily"
-            %}
-              class="active"
-            {% endif %}
-          >
-            Daily
           </a>
 
         </div>
@@ -159,6 +142,25 @@
 
           </div>
 
+
+        </div>
+
+
+
+        <!-- MOMENTS -->
+
+        <div class="menu-item">
+
+          <a
+            href="{{ '/moments.html' | relative_url }}"
+            {% if page.url == "/moments.html"
+              or page.category == "moments"
+            %}
+              class="active"
+            {% endif %}
+          >
+            Moments
+          </a>
 
         </div>
 
@@ -249,6 +251,25 @@
 
 
 
+        <!-- DAILY -->
+
+        <div class="menu-item">
+
+          <a
+            href="{{ '/daily.html' | relative_url }}"
+            {% if page.url == "/daily.html"
+              or page.category == "daily"
+            %}
+              class="active"
+            {% endif %}
+          >
+            Daily
+          </a>
+
+        </div>
+
+
+
         <!-- THOUGHTS -->
 
         <div class="menu-item">
@@ -268,19 +289,17 @@
 
 
 
-        <!-- MOMENTS -->
+        <!-- ABOUT -->
 
         <div class="menu-item">
 
           <a
-            href="{{ '/moments.html' | relative_url }}"
-            {% if page.url == "/moments.html"
-              or page.category == "moments"
-            %}
+            href="{{ '/about.html' | relative_url }}"
+            {% if page.url == "/about.html" %}
               class="active"
             {% endif %}
           >
-            Moments
+            About
           </a>
 
         </div>
