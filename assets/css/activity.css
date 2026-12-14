@@ -1202,3 +1202,39 @@ footer {
   }
 
 }
+
+
+/* =========================
+   GPS VIDEO PREVIEW
+   러닝 목록 GPS 동영상 미리보기
+
+   Running 및 Activity 목록에서 공통 사용
+   기존 이미지 영역의 크기 및 반응형 배치 상속
+
+   PC : 140px
+   태블릿 및 모바일 : 120px
+
+   마우스 오버 재생 및 정지는 activity-video.js에서 관리
+   Hiking 이미지에는 적용하지 않음
+========================= */
+
+.activity-image.is-video .activity-preview-video {
+
+  /* 부모 영역의 전체 너비 및 높이를 사용 */
+  width: 100%;
+  height: 100%;
+
+  /* 원본 영상 전체가 잘리지 않도록 비율 유지
+     남는 공간은 기존 이미지 영역의 흰색 배경으로 표시 */
+  object-fit: contain;
+
+  /* 영상 자체의 가로 및 세로 중앙 정렬 */
+  object-position: center;
+
+  /* 블록 요소로 표시하여 하단 기본 여백 제거 */
+  display: block;
+
+  /* 기존 이미지 영역과 동일한 모서리 둥글기 */
+  border-radius: 10px;
+
+}
