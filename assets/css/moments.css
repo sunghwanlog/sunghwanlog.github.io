@@ -1,303 +1,69 @@
 /* =========================
-   MOMENT POST
+   MOMENTS
 
-   여행, 방문 장소 및 기억하고 싶은
-   순간들을 기록하는 게시글 상세 페이지
+   여행, 경험 및 기억하고 싶은 순간을
+   기록하는 페이지 디자인
 
-   1. 게시글 전체 영역
-   2. 게시글 제목 및 부가 정보
-   3. 대표 이미지
-   4. 게시글 본문
-   5. 본문 중간 제목 및 소제목
-   6. 본문 인용문 및 링크
-   7. 본문 내부 이미지
-   8. 이미지 설명 문구
-   9. Footer
-   10. 모바일 반응형 설정
+   1. 페이지 제목 영역
+   2. 게시글 목록 배치
+   3. 게시글 날짜
+   4. 게시글 제목 및 장소
+   5. 게시글 대표 이미지
+   6. 게시글이 없는 경우
+   7. Footer
+   8. 태블릿 반응형 설정
+   9. 모바일 반응형 설정
 
-   하단 공통 게시물 목록의 디자인 및 반응형 설정은
-   post-list.css에서 관리
+   페이지 제목, 소개 문구, 글씨 색상 및 게시글 목록 상단 여백은
+   common.css의 CSS 변수를 참조하여 적용
 
-   기본 폰트 및 글씨 색상은
-   common.css에서 공통으로 관리
-
-   게시글 상단, 본문 글씨 및 인용문은 common.css의 공통 변수 참조
-   게시글, 본문 및 이미지 최대 너비는 common.css에서 공통 관리
-   개별 여백은 이 파일에서 관리
-
-   Moments의 고유한 디자인 특징
-
-   - 게시글 제목 가운데 정렬
-   - 본문 텍스트 가운데 정렬
-   - 본문 최대 너비 680px
-   - 이미지 최대 너비 820px
-   - 본문과 이미지의 중심축 일치
+   Moments 페이지의 고유한 디자인은 이 파일에서 관리
 ========================= */
-
 
 
 /* =========================
-   ARTICLE
-   게시글 전체 영역
+   MOMENTS HEADER
+   페이지 제목 영역
 ========================= */
 
-.article {
+.moments-header {
 
-  /* 게시글 전체 영역의 최대 너비
-
-     값이 클수록 게시글 전체 영역이 넓어짐
-
-     common.css의 --article-max-width 참조.
-     제목 영역은 별도 관리하고 본문 및 이미지는 공통 변수 참조
-  */
-  max-width: var(--article-max-width);
+  /* 제목 영역 최대 너비: common.css에서 공통 관리
+     값이 클수록 제목 영역이 넓어짐 */
+  max-width: var(--page-header-width);
 
 
-  /* 게시글 전체 영역의 외부 여백
-
-     상단 : 공통 변수 참조
+  /* 페이지 제목 영역의 외부 여백
+     상단 : 공통 변수 (PC 75px / 모바일 50px)
      좌우 : auto (가운데 배치)
      하단 : 0
+     상단 값을 키우면 헤더와 대제목 사이 간격이 넓어짐 */
+  margin: var(--page-header-margin) auto 0;
 
-     상단 값을 키우면 헤더와 게시글 사이의
-     세로 간격이 넓어짐
 
-     PC : 70px
-     모바일 : 45px
-  */
-  margin: var(--article-top-margin) auto 0;
+  /* 대제목 및 소개 문구 정렬: common.css에서 공통 관리 */
+  text-align: var(--page-header-align);
 }
 
 
 
-/* =========================
-   ARTICLE HEADER
-   게시글 상단 공통 디자인
-========================= */
+/* 페이지 대제목
+   Moments */
 
-.article-header {
-  /* 제목 영역 최대 너비: 680px (기존 유지) */
-  max-width: 680px;
-  /* 제목 영역 자체를 가운데 배치 */
-  margin: 0 auto;
-  /* PC 및 모바일 가운데 정렬: common.css 참조 */
-  text-align: var(--article-header-align);
-}
+.moments-header h1 {
 
-.article-meta {
+  /* 대제목 하단 여백: 소개 문구와의 간격을 조절
+     상단 및 좌우는 0 / 하단은 공통 변수 사용 */
+  margin: 0 0 var(--page-title-bottom-margin);
 
-  /* 카테고리와 작성 날짜를
-     Flexbox 형태로 가로 방향 배치
-  */
-  display: flex;
 
+  /* 페이지 대제목 글씨 색상
 
-  /* 항목을 가로 방향 가운데 정렬 */
-  justify-content: center;
-
-
-  /* 항목을 세로 방향 가운데 정렬 */
-  align-items: center;
-
-
-  /* 모바일 등 좁은 화면에서
-     필요한 경우 자동 줄바꿈 허용
-  */
-  flex-wrap: wrap;
-
-
-  /* 카테고리, 구분 기호 및 날짜 사이 간격
-
-     PC 및 모바일 : 6px
-
-     값이 클수록 각 항목 사이의
-     공간이 넓어짐
-  */
-  gap: 6px;
-
-
-  /* 카테고리 및 작성 날짜 글씨 색상
-
-     common.css의 공통 부가 정보 색상 참조
-
-     --text-meta-color
-
-     현재 #888 적용
-
-     PC와 모바일에 동일한 색상 사용
-  */
-  color: var(--text-meta-color, #888);
-
-
-  /* 카테고리 및 작성 날짜 글씨 크기
-
-     common.css의 공통 변수 참조
-
-     --article-meta-size
-
-     PC : 16px
-     모바일 : 13px
-
-     카테고리와 작성 날짜에
-     동일한 글씨 크기 적용
-  */
-  font-size: var(--article-meta-size);
-
-
-  /* 카테고리 및 작성 날짜 글씨 굵기
-
-     common.css의 공통 변수 참조
-
-     --article-meta-weight
-
-     300 : Light
-     400 : Regular
-     500 : Medium
-     600 : SemiBold
-     700 : Bold
-
-     현재 400(Regular) 적용
-
-     PC 및 모바일 동일
-  */
-  font-weight: var(--article-meta-weight);
-}
-
-.article-category {
-
-  /* 카테고리 이름의 영문 대소문자 표시
-
-     common.css의 공통 변수 참조
-
-     --article-category-transform
-
-     uppercase  : 대문자
-     lowercase  : 소문자
-     capitalize : 각 단어의 첫 글자만 대문자
-     none       : 원래 입력된 형태 유지
-
-     현재 uppercase 적용
-
-     Moments → MOMENTS
-  */
-  text-transform: var(--article-category-transform);
-
-
-  /* 카테고리 글자 사이의 간격
-
-     common.css의 공통 변수 참조
-
-     --article-category-letter-spacing
-
-     PC 및 모바일 : 1px
-
-     값이 클수록 글자 사이의
-     공간이 넓어짐
-
-     작성 날짜에는 적용하지 않음
-  */
-  letter-spacing: var(--article-category-letter-spacing);
-}
-
-.article-date {
-
-  /* 작성 날짜 글씨 색상
-
-     상위 .article-meta의 색상 상속
-
-     현재 #888 적용
-  */
-  color: inherit;
-
-
-  /* 작성 날짜 글씨 크기
-
-     상위 .article-meta의 글씨 크기 상속
-
-     PC : 16px
-     모바일 : 13px
-  */
-  font-size: inherit;
-
-
-  /* 작성 날짜 글씨 굵기
-
-     상위 .article-meta의 글씨 굵기 상속
-
-     PC 및 모바일 : 400(Regular)
-  */
-  font-weight: inherit;
-}
-
-.article-meta .meta-dot {
-
-  /* 구분 기호 글씨 색상
-
-     카테고리 및 작성 날짜와
-     동일한 색상 사용
-
-     현재 #888 적용
-  */
-  color: inherit;
-
-
-  /* 구분 기호 글씨 크기
-
-     카테고리 및 작성 날짜와
-     동일한 글씨 크기 사용
-  */
-  font-size: inherit;
-
-
-  /* 좁은 화면에서 구분 기호가
-     불필요하게 축소되지 않도록 설정
-  */
-  flex-shrink: 0;
-}
-
-.article-title {
-
-  /* 게시글 제목의 정렬 방식
-
-     common.css의 공통 변수 참조
-
-     --article-header-align
-
-     현재 PC 및 모바일 모두 가운데 정렬
-  */
-  text-align: var(--article-header-align);
-
-
-  /* 게시글 제목의 외부 여백
-
-     common.css의 공통 변수 참조
-
-     --article-title-margin
-
-     PC
-     상하 : 14px
-     좌우 : 0
-
-     모바일
-     상하 : 12px
-     좌우 : 0
-
-     카테고리 및 작성 날짜와
-     게시글 제목 사이의 간격을 조절
-  */
-  margin: var(--article-title-margin) 0;
-
-
-  /* 게시글 제목 글씨 색상
-
-     common.css의 공통 제목 색상 참조
-
+     common.css의 공통 색상 변수 참조
      --text-title-color
+     현재 적용 색상 : #222
 
-     현재 #222 적용
-
-     모든 카테고리의 게시글 제목과
-     동일한 색상으로 관리
+     공통 변수가 정의되지 않으면 대체 색상 적용
   */
   color: var(--text-title-color, #222);
 
@@ -306,299 +72,387 @@
   font-family: inherit;
 
 
-  /* 게시글 제목 글씨 크기
-
-     common.css의 공통 변수 참조
-
-     --article-title-size
-
-     PC : 34px
-     모바일 : 28px
-
-     카테고리 목록 페이지의 대제목과는
-     별도의 공통 변수를 사용
-
-     모바일 글씨 크기는 common.css에서
-     자동으로 변경
-  */
-  font-size: var(--article-title-size);
+  /* 대제목 글씨 크기: common.css에서 공통 관리
+     PC 48px / 모바일 38px 자동 적용 */
+  font-size: var(--page-title-size);
 
 
-  /* 게시글 제목 글씨 굵기
-
-     common.css의 공통 변수 참조
-
-     --article-title-weight
-
-     300 : Light
+  /* 대제목 글씨 굵기: common.css에서 공통 관리
      400 : Regular
      500 : Medium
      600 : SemiBold
-     700 : Bold
-     800 : ExtraBold
-
-     현재 700(Bold) 적용
-
-     PC 및 모바일 동일
-  */
-  font-weight: var(--article-title-weight);
+     700 : Bold */
+  font-weight: var(--page-title-weight);
 
 
-  /* 게시글 제목 줄 높이
-
-     common.css의 공통 변수 참조
-
-     --article-title-line-height
-
-     글씨 크기의 1.3배
-
-     PC : 34px × 1.3 = 44.2px
-     모바일 : 28px × 1.3 = 36.4px
-
-     제목이 여러 줄로 표시될 때
-     줄 사이의 간격에 영향을 줌
-  */
-  line-height: var(--article-title-line-height);
+  /* 대제목 줄 높이: 글씨 크기에 대한 배율
+     값이 클수록 여러 줄 제목의 줄 간격이 넓어짐 */
+  line-height: var(--page-title-line-height);
 }
 
-/* 제목 아래 장소 정보: 장소가 있는 경우에만 HTML에서 생성 */
-.article-extra-meta {
-  /* 공통 부가 정보 색상: #888 */
+
+
+/* 페이지 소개 문구 */
+
+.moments-intro {
+
+  /* 소개 문구 최대 너비: common.css에서 공통 관리
+     값이 작을수록 줄바꿈이 빨라짐 */
+  max-width: var(--page-intro-width);
+
+
+  /* 소개 문구 영역 자체를 가운데 배치
+     상하 : 0 / 좌우 : auto */
+  margin: 0 auto;
+
+
+  /* 소개 문구 글씨 색상: common.css에서 공통 관리
+     --page-intro-color는 --text-description-color와 연결
+     현재 #666 적용 */
+  color: var(--page-intro-color);
+
+
+  /* 소개 문구 글씨 크기: common.css에서 공통 관리 */
+  font-size: var(--page-intro-size);
+
+
+  /* 소개 문구 줄 높이: common.css에서 공통 관리
+     값이 클수록 문장 사이의 줄 간격이 넓어짐 */
+  line-height: var(--page-intro-line-height);
+}
+
+
+
+/* =========================
+   MOMENTS LIST
+   여행 및 순간 기록 게시글 목록
+========================= */
+
+.moments-list {
+
+  /* 게시글 목록 전체 영역의 최대 너비
+     값이 클수록 게시글 목록이 넓게 표시됨
+     제목 영역과 독립적으로 관리하며 기존 820px 유지 */
+  max-width: 820px;
+
+
+  /* 게시글 목록의 외부 여백
+     상단 : 공통 변수 (PC 65px / 모바일 45px)
+     좌우 : auto (가운데 배치)
+     하단 : 0
+     소개 문구와 첫 번째 게시글 사이의 간격을 조절 */
+  margin: var(--page-list-margin) auto 0;
+}
+
+
+
+/* 게시글 전체를 클릭 가능한 링크로 설정 */
+
+.moment-link {
+
+  /* 링크가 게시글 전체 영역을 차지하도록 설정 */
+  display: block;
+
+
+  /* 링크의 기본 밑줄 제거 */
+  text-decoration: none;
+
+
+  /* 링크의 기본 파란색 대신
+     상위 요소의 글씨 색상 사용 */
+  color: inherit;
+}
+
+
+
+/* 개별 Moments 게시글 */
+
+.moment-post {
+
+  /* 날짜, 게시글 내용, 이미지를 격자 형태로 배치 */
+  display: grid;
+
+
+  /* 게시글 내부의 세 영역 너비
+
+     첫 번째 영역 : 90px (날짜)
+     두 번째 영역 : 나머지 공간 (게시글 내용)
+     세 번째 영역 : 240px (대표 이미지)
+
+     minmax(0, 1fr)은 게시글 내용 영역이
+     사용 가능한 나머지 공간을 차지하도록 설정
+
+     Moments는 여행 및 경험을 기록하는
+     카테고리이므로 비교적 넓은 이미지 영역 사용
+  */
+  grid-template-columns:
+    90px
+    minmax(0, 1fr)
+    240px;
+
+
+  /* 날짜, 게시글 내용, 이미지 사이의 가로 간격 */
+  gap: 30px;
+
+
+  /* 게시글 내부 요소의 세로 위치를 가운데 정렬
+
+     날짜 영역은 아래의 .moment-date에서
+     별도로 상단 정렬
+  */
+  align-items: center;
+
+
+  /* 개별 게시글의 내부 여백
+
+     상하 : 34px
+     좌우 : 0
+
+     상하 값을 키우면 게시글 사이의
+     세로 간격이 더욱 여유롭게 표시됨
+  */
+  padding: 34px 0;
+
+
+  /* 게시글 상단 구분선
+
+     1px     : 구분선 두께
+     solid   : 실선
+     #eeeeee : 밝은 회색
+  */
+  border-top: 1px solid #eeeeee;
+
+
+  /* 게시글 위치 및 투명도 변화의 전환 시간
+
+     transform : 위치 변화
+     opacity   : 투명도 변화
+
+     0.2s : 0.2초 동안 부드럽게 전환
+  */
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+
+
+/* 마지막 게시글 아래에 구분선 추가 */
+
+.moment-link:last-child .moment-post {
+
+  /* 게시글 목록의 마지막 부분을 구분하는 하단 실선 */
+  border-bottom: 1px solid #eeeeee;
+}
+
+
+
+/* 게시글에 마우스 커서를 올렸을 때 */
+
+.moment-link:hover .moment-post {
+
+  /* 게시글 전체를 위쪽으로 2px 이동
+
+     음수 : 위쪽으로 이동
+     양수 : 아래쪽으로 이동
+     0    : 이동하지 않음
+  */
+  transform: translateY(-2px);
+}
+
+
+
+/* =========================
+   DATE
+   게시글 날짜 표시 영역
+========================= */
+
+.moment-date {
+
+  /* 날짜 영역을 게시글의 상단에 배치 */
+  align-self: start;
+
+
+  /* 날짜 영역의 상단 내부 여백
+
+     게시글 내용과 날짜 숫자의
+     세로 위치를 미세하게 조정
+  */
+  padding-top: 2px;
+}
+
+
+
+/* 날짜 숫자 (일)
+   예: 08, 11, 25 */
+
+.moment-day {
+
+  /* 날짜 숫자를 독립적인 줄에 표시 */
+  display: block;
+
+
+  /* 숫자 표시 영역은 기존 Georgia 폰트 유지
+
+     일반 텍스트 : Pretendard
+     날짜 숫자   : Georgia
+  */
+  font-family:
+    Georgia,
+    serif;
+
+
+  /* 날짜 숫자 글씨 크기 */
+  font-size: 30px;
+
+
+  /* 날짜 숫자 줄 높이
+     글씨 크기와 동일한 높이 적용 */
+  line-height: 1;
+
+
+  /* 날짜 숫자 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-number-color
+     현재 적용 색상 : #333
+     기존 색상 : #333
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
+  */
+  color: var(--text-number-color, #333);
+}
+
+
+
+/* 월 및 연도 표시
+   예: SEP 2026, DEC 2026 */
+
+.moment-month {
+
+  /* 날짜 숫자 아래의 독립적인 줄에 표시 */
+  display: block;
+
+
+  /* 날짜 숫자와 월 및 연도 표시 사이의 간격 */
+  margin-top: 7px;
+
+
+  /* 월 및 연도 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-meta-color
+     현재 적용 색상 : #888
+     기존 색상 : #999
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
+  */
   color: var(--text-meta-color, #888);
-  /* 글씨 크기: PC 16px / 모바일 13px */
-  font-size: var(--article-extra-meta-size);
-  /* 글씨 굵기: 400 (Regular) */
-  font-weight: var(--article-extra-meta-weight);
-  /* 가운데 정렬. 제목 하단 여백을 사용하며 별도 상단 여백 없음 */
-  text-align: var(--article-header-align);
-}
 
-.article-location {
 
-  /* 영문 장소 이름을 대문자로 변환
+  /* 월 및 연도 글씨 크기 */
+  font-size: 11px;
 
-     Busan → BUSAN
+
+  /* 글자 사이의 간격
+
+     값이 클수록 글자 사이의 공간이 넓어짐
+  */
+  letter-spacing: 0.8px;
+
+
+  /* 영문 월 표시를 대문자로 변환
+
+     Dec 2026 → DEC 2026
   */
   text-transform: uppercase;
+}
+
+
+
+/* =========================
+   CONTENT
+   게시글 내부 텍스트
+
+   여행지 및 방문 장소
+   게시글 제목
+   게시글 요약 설명
+========================= */
+
+.moment-content {
+
+  /* 게시글 내용 영역의 최소 너비 제한 해제
+
+     긴 제목이나 장소 정보가 있을 때
+     전체 레이아웃이 불필요하게 넓어지는 것을 방지
+  */
+  min-width: 0;
+}
+
+
+
+/* 여행지 및 방문 장소
+   예: BUSAN, SEOUL, KYOTO */
+
+.moment-location {
+
+  /* 여행지 및 방문 장소와 게시글 제목 사이의 간격 */
+  margin-bottom: 9px;
+
+
+  /* 여행지 및 방문 장소 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-meta-color
+     현재 적용 색상 : #888
+     기존 색상 : #999
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
+  */
+  color: var(--text-meta-color, #888);
+
+
+  /* 여행지 및 방문 장소 글씨 크기 */
+  font-size: 10px;
 
 
   /* 장소 이름의 글자 사이 간격
 
      값이 클수록 글자 사이의 공간이 넓어짐
   */
-  letter-spacing: 0.7px;
-}
+  letter-spacing: 1px;
 
 
-/* =========================
-   HERO IMAGE
-   게시글 대표 이미지
-========================= */
+  /* 영문 장소 이름을 대문자로 변환
 
-.moment-hero {
-
-  /* 대표 이미지 영역이 사용 가능한
-     전체 너비를 사용
+     Busan → BUSAN
+     Kyoto → KYOTO
   */
-  width: 100%;
-
-
-  /* 대표 이미지의 최대 너비
-
-     common.css의 --article-image-max-width 참조
-
-     게시글 전체 영역 : 820px
-     대표 이미지 영역 : 820px
-     본문 텍스트 영역 : 680px
-
-     사진을 본문보다 넓게 표시하여
-     Moments의 사진 중심 디자인 유지
-  */
-  max-width: var(--article-image-max-width);
-
-
-  /* 대표 이미지 영역의 외부 여백
-
-     상단 : 45px
-     좌우 : auto (가운데 배치)
-     하단 : 0
-
-     PC : 45px
-     모바일 : 35px
-  */
-  margin: 45px auto 0;
+  text-transform: uppercase;
 }
 
 
 
-.moment-hero img {
+/* 게시글 제목 */
 
-  /* 대표 이미지 영역의 전체 너비 사용 */
-  width: 100%;
+.moment-content h2 {
 
+  /* 게시글 제목의 외부 여백
 
-  /* 원본 이미지의 가로세로 비율 유지 */
-  height: auto;
-
-
-  /* 이미지를 블록 요소로 표시하여
-     이미지 하단의 기본 여백 제거
-  */
-  display: block;
-
-
-  /* 대표 이미지 모서리 둥글기
-
-     0px  : 직각 모서리
-     10px : 현재의 둥근 모서리
-
-     값이 클수록 이미지 모서리가 둥글어짐
-  */
-  border-radius: 10px;
-}
-
-
-
-/* =========================
-   STORY
-   게시글 본문
-
-   Moments의 본문은 가운데 정렬을 사용
-
-   글 블록 자체와 내부 텍스트를
-   모두 가운데 배치
-
-   글씨 색상은 common.css에서 공통 관리
-========================= */
-
-.story {
-
-  /* 본문이 사용 가능한 전체 너비를 사용 */
-  width: 100%;
-
-
-  /* 본문 텍스트 영역의 최대 너비
-
-     게시글 전체 영역 : 820px
-     대표 이미지 영역 : 820px
-     본문 텍스트 영역 : 680px
-
-     값이 작을수록 줄바꿈이 빨라지고
-     값이 클수록 한 줄에 많은 글자가 표시됨
-
-     common.css의 --story-max-width 참조
-  */
-  max-width: var(--story-max-width);
-
-
-  /* 본문 영역의 외부 여백
-
-     상단 : 55px
-     좌우 : auto (가운데 배치)
-     하단 : 0
-
-     대표 이미지와 본문 사이의 간격을 조절
-
-     PC : 55px
-     모바일 : 45px
-  */
-  margin: 55px auto 0;
-
-
-  /* 게시글 본문 글씨 색상
-
-     common.css의 공통 본문 색상 참조
-
-     --text-body-color
-
-     기존과 동일한 #444 적용
-  */
-  color: var(--text-body-color, #444);
-
-
-  /* 공통 본문 글씨 크기: PC 18px / 모바일 15px */
-  font-size: var(--story-font-size);
-
-  /* 공통 본문 글씨 굵기: 400 (Regular) */
-  font-weight: var(--story-font-weight);
-
-
-  /* 공통 줄 높이: 1.45 (PC 26.1px / 모바일 21.75px) */
-  line-height: var(--story-line-height);
-
-
-  /* 본문 텍스트 가운데 정렬
-
-     left   : 왼쪽 정렬
-     center : 가운데 정렬
-     right  : 오른쪽 정렬
-
-     Moments의 고유한 디자인이므로
-     기존 가운데 정렬 설정 유지
-  */
-  text-align: center;
-}
-
-
-
-/* 대표 이미지 바로 뒤에 이어지는 본문
-
-   대표 이미지와 첫 문단 사이의 여백 : 10px
-   PC 및 모바일 동일
-   본문 내부 이미지 하단 여백과 통일
-   대표 이미지가 없는 게시글은 기존 55px / 45px 유지
-   인접 형제 선택자로 대표 이미지가 있는 경우에만 적용
-*/
-
-.moment-hero + .story {
-  margin-top: 10px;
-}
-
-
-
-/* 본문 문단 */
-
-.story p {
-
-  /* 문단이 본문 영역의 전체 너비를 사용 */
-  width: 100%;
-
-
-  /* 문단 외부 여백: 상단 0, 좌우 auto, 하단 공통 19px */
-  margin: 0 auto var(--story-paragraph-gap);
-
-
-  /* 개별 문단 내부의 텍스트 가운데 정렬 */
-  text-align: center;
-}
-
-
-
-/* 본문 중간 제목
-   Markdown에서 ##으로 작성한 제목 */
-
-.story h2 {
-
-  /* 본문 중간 제목의 외부 여백
-
-     상단 : 55px
+     상단 : 0
      좌우 : 0
-     하단 : 22px
-
-     상단 값은 이전 문단과 제목 사이의 간격
-     하단 값은 제목과 다음 내용 사이의 간격
+     하단 : 10px (제목과 요약 설명 사이의 간격)
   */
-  margin: 55px 0 22px;
+  margin: 0 0 10px;
 
 
-  /* 본문 중간 제목 글씨 색상
+  /* 게시글 제목 글씨 색상
 
-     common.css의 공통 제목 색상 참조
-
+     common.css의 공통 색상 변수 참조
      --text-title-color
+     현재 적용 색상 : #222
 
-     기존 : #444 (본문 색상 상속)
-     변경 : #222
+     공통 변수가 정의되지 않으면 대체 색상 적용
   */
   color: var(--text-title-color, #222);
 
@@ -607,405 +461,332 @@
   font-family: inherit;
 
 
-  /* 본문 중간 제목 글씨 크기
+  /* 게시글 목록에 표시되는 제목 글씨 크기
 
-     게시글 대제목 : 34px (PC)
-     본문 중간 제목 : 25px
-     본문 소제목 : 20px
-     일반 본문 : 18px (PC)
+     Moments의 기존 디자인을 유지하기 위해
+     24px 설정을 그대로 사용
   */
-  font-size: 25px;
+  font-size: 24px;
 
 
-  /* 본문 중간 제목 줄 높이
+  /* 게시글 제목 줄 높이
 
-     글씨 크기의 1.5배
-
-     현재 25px × 1.5 = 37.5px
+     글씨 크기의 1.45배
+     제목이 여러 줄일 때 줄 사이의 간격에 영향을 줌
   */
-  line-height: 1.5;
+  line-height: 1.45;
 
 
-  /* 본문 중간 제목 글씨 굵기
+  /* 게시글 제목 글씨 굵기
 
      normal : 400 (Regular)
      500    : Medium
      600    : SemiBold
      700    : Bold
-
-     기존 normal 설정 유지
   */
   font-weight: normal;
+
+
+  /* 마우스를 올렸을 때 글씨 색상을
+     0.2초 동안 부드럽게 변경 */
+  transition:
+    color 0.2s;
 }
 
 
 
-/* 본문 소제목
-   Markdown에서 ###으로 작성한 제목 */
+/* 게시글에 마우스 커서를 올렸을 때 */
 
-.story h3 {
+.moment-link:hover .moment-content h2 {
 
-  /* 본문 소제목의 외부 여백
+  /* Hover 상태의 게시글 제목 글씨 색상
 
-     상단 : 45px
-     좌우 : 0
-     하단 : 20px
-
-     상위 제목(h2)보다 작은 여백을 사용하여
-     제목의 계층을 시각적으로 구분
-  */
-  margin: 45px 0 20px;
-
-
-  /* 본문 소제목 글씨 색상
-
-     common.css의 공통 제목 색상 참조
-
-     --text-title-color
-
-     기존 : #444 (본문 색상 상속)
-     변경 : #222
-  */
-  color: var(--text-title-color, #222);
-
-
-  /* common.css의 기본 폰트(Pretendard) 사용 */
-  font-family: inherit;
-
-
-  /* 본문 소제목 글씨 크기
-
-     상위 제목(h2) : 25px
-     하위 제목(h3) : 20px
-  */
-  font-size: 20px;
-
-
-  /* 본문 소제목 줄 높이
-
-     글씨 크기의 1.5배
-
-     현재 20px × 1.5 = 30px
-  */
-  line-height: 1.5;
-
-
-  /* 본문 소제목 글씨 굵기
-
-     normal : 400 (Regular)
-
-     기존 설정 유지
-  */
-  font-weight: normal;
-}
-
-
-
-/* 본문 인용문
-   Markdown에서 >로 작성한 문장 */
-
-.story blockquote {
-
-  /* 공통 인용문 외부 여백: 상하 34px, 좌우 0 */
-  margin: var(--story-quote-margin) 0;
-
-
-  /* 왼쪽 구분선과 텍스트 사이 내부 여백: 22px */
-  padding-left: var(--story-quote-padding-left);
-
-
-  /* 공통 왼쪽 구분선: 2px solid #ddd */
-  border-left: var(--story-quote-border);
-
-
-  /* 인용문 글씨 색상
-
-     common.css의 공통 소개 및 설명 색상 참조
-
+     common.css의 공통 색상 변수 참조
      --text-description-color
+     현재 적용 색상 : #666
+     기존 색상 : #777
 
-     기존 : #777
-     변경 : #666
+     공통 변수가 정의되지 않으면 대체 색상 적용
+  */
+  color: var(--text-description-color, #666);
+}
 
-     일반 본문보다 밝은 색상을 사용하여
-     본문과 인용문을 시각적으로 구분
+
+
+/* 게시글 요약 설명
+   게시글의 description에 작성한 내용 */
+
+.moment-description {
+
+  /* 게시글 요약 설명 영역의 최대 너비
+
+     값이 작을수록 한 줄에 표시되는
+     글자의 수가 줄어들고 줄바꿈이 빨라짐
+
+     대표 이미지와 함께 배치되는 기존 디자인을
+     유지하기 위해 450px 설정을 그대로 사용
+  */
+  max-width: 450px;
+
+
+  /* 문단의 기본 외부 여백 제거 */
+  margin: 0;
+
+
+  /* 게시글 요약 설명 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-description-color
+     현재 적용 색상 : #666
+     기존 색상 : #777
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
   */
   color: var(--text-description-color, #666);
 
 
-  /* common.css의 기본 폰트(Pretendard) 사용 */
-  font-family: inherit;
+  /* 게시글 요약 설명 글씨 크기 */
+  font-size: 14px;
 
 
-  /* 공통 인용문 글씨 크기: 20px */
-  font-size: var(--story-quote-font-size);
+  /* 게시글 요약 설명 줄 높이
+     글씨 크기의 1.9배
 
+     현재 14px × 1.9 = 26.6px
 
-  /* 공통 인용문 줄 높이: 1.8 (36px) */
-  line-height: var(--story-quote-line-height);
-}
-
-
-
-/* 본문 내부 링크 */
-
-.story a {
-
-  /* 본문 내부 링크 글씨 색상
-
-     common.css의 공통 본문 색상 참조
-
-     --text-body-color
-
-     기존과 동일한 #444 적용
-
-     일반 본문과 동일한 색상을 사용하고
-     밑줄을 통해 링크임을 구분
+     기존의 여유로운 문장 간격을 유지
   */
-  color: var(--text-body-color, #444);
-
-
-  /* 링크에 밑줄 표시
-
-     underline : 밑줄 표시
-     none      : 밑줄 제거
-  */
-  text-decoration: underline;
-
-
-  /* 링크 글자와 밑줄 사이의 간격
-
-     값이 클수록 밑줄이 글자에서
-     아래쪽으로 멀어짐
-  */
-  text-underline-offset: 3px;
+  line-height: 1.9;
 }
 
 
 
 /* =========================
-   STORY IMAGES
-   본문 내부 이미지
+   IMAGE
+   게시글 대표 이미지
 
-   본문 텍스트 : 최대 680px
-   본문 이미지 : 최대 820px
-
-   본문보다 넓은 이미지를 사용하되
-   글과 이미지의 중심축을 동일하게 유지
-
-   Markdown 처리 방식에 따라
-   두 가지 이미지 구조에 대응
-
-   1. p 요소 내부에 포함된 이미지
-   2. 본문에 직접 삽입된 이미지
+   여행 사진
+   방문 장소 사진
+   기억하고 싶은 순간의 사진
 ========================= */
 
-/* 이미지가 포함된 본문 문단 */
+.moment-image {
 
-.story p:has(img) {
-
-  /* 본문 이미지가 포함된 문단의 너비
-
-     일반 본문 : 680px
-     이미지 문단 : 820px
-
-     사진을 일반 본문보다 넓게 표시
-  */
-  width: var(--article-image-max-width);
-
-
-  /* 본문 이미지 영역의 최대 너비
-
-     화면 너비의 90% 및 공통 게시글 최대 너비 중 작은 값 사용
-
-     공통 container 너비에 맞춰
-     좁은 화면에서 이미지가 넘치는 것을 방지
-  */
-  max-width: min(90vw, var(--article-max-width));
-
-
-  /* 이미지 문단의 외부 여백
-
-     상단 : 48px
-     오른쪽 : 0
-     하단 : 48px
-     왼쪽 : 본문 너비의 50%
-
-     이미지 문단의 시작 위치를
-     본문 영역의 중앙으로 이동
-  */
-  margin:
-    48px
-    0
-    48px
-    50%;
-
-
-  /* 이미지 문단을 자신의 너비의 절반만큼
-     왼쪽으로 이동
-
-     margin-left: 50%와 함께 사용하여
-     본문과 이미지의 중심축을 일치시킴
-  */
-  transform: translateX(-50%);
-}
-
-
-
-/* 이미지 문단 내부의 실제 이미지 */
-
-.story p:has(img) img {
-
-  /* 이미지 문단의 전체 너비 사용 */
+  /* 이미지 영역이 할당된 열의 전체 너비를 사용 */
   width: 100%;
 
 
-  /* 원본 이미지의 가로세로 비율 유지 */
-  height: auto;
+  /* 이미지 영역을 벗어나는 부분을 숨김
 
-
-  /* 이미지를 블록 요소로 표시 */
-  display: block;
-
-
-  /* 이미지 자체의 외부 여백
-
-     상단 : 0
-     좌우 : auto (가운데 배치)
-     하단 : 10px (PC 및 모바일 동일)
-
-     이미지 바로 아래 글씨와의 간격을 조절
-     이미지 문단 전체의 외부 여백은 기존 유지
+     이미지 확대 시에도 둥근 모서리와
+     기존 이미지 영역을 유지
   */
-  margin: 0 auto 10px;
+  overflow: hidden;
 
 
-  /* 본문 이미지 모서리 둥글기
+  /* 이미지 영역 모서리 둥글기
 
-     값이 클수록 이미지 모서리가 둥글어짐
+     값이 클수록 모서리가 둥글어짐
+     0px으로 설정하면 직각 모서리로 표시
   */
   border-radius: 9px;
+
+
+  /* 이미지 영역의 기본 배경 색상 */
+  background: #f5f5f5;
 }
 
 
 
-/* 본문에 직접 삽입된 이미지
+/* 실제 게시글 대표 이미지 */
 
-   Markdown 처리 방식에 따라
-   img가 p 밖에 생성되는 경우에 적용
-*/
+.moment-image img {
 
-.story > img {
+  /* 이미지가 부모 영역의 전체 너비를 차지하도록 설정 */
+  width: 100%;
 
-  /* 본문에 직접 삽입된 이미지의 너비
 
-     이미지 문단에 포함된 사진과 동일한
-     820px 설정 적용
+  /* 게시글 대표 이미지의 고정 높이
+
+     값이 클수록 게시글에서 이미지가
+     차지하는 세로 공간이 넓어짐
+
+     PC에서는 240px 너비의 이미지 영역에
+     155px 높이로 대표 사진 표시
   */
-  width: var(--article-image-max-width);
+  height: 155px;
 
 
-  /* 좁은 화면에서 이미지가 넘치지 않도록
-     화면 너비의 90% 및 공통 게시글 최대 너비 중 작은 값 사용
-  */
-  max-width: min(90vw, var(--article-max-width));
-
-
-  /* 원본 이미지의 가로세로 비율 유지 */
-  height: auto;
-
-
-  /* 이미지를 블록 요소로 표시 */
+  /* 이미지를 블록 요소로 표시
+     이미지 하단에 발생할 수 있는 기본 여백 제거 */
   display: block;
 
 
-  /* 이미지의 상대적인 위치를 조정할 수 있도록 설정 */
-  position: relative;
+  /* 이미지 표시 방식
 
+     cover   : 원본 비율을 유지하면서 영역 전체를 채움
+               이미지 일부가 잘릴 수 있음
 
-  /* 이미지의 시작 위치를 본문 중앙으로 이동 */
-  left: 50%;
+     contain : 원본 이미지 전체가 잘리지 않도록 표시
+               이미지 주변에 빈 공간이 생길 수 있음
 
+     fill    : 이미지 영역에 강제로 맞춤
+               원본 이미지 비율이 달라질 수 있음
 
-  /* 이미지 자체 너비의 절반만큼 왼쪽으로 이동
-
-     left: 50%와 함께 사용하여
-     본문과 이미지의 중심축을 일치시킴
+     현재는 게시글 목록의 이미지 크기를
+     일정하게 유지하기 위해 cover 사용
   */
-  transform: translateX(-50%);
+  object-fit: cover;
 
 
-  /* 이미지 상단 여백
+  /* 이미지 효과의 전환 시간
 
-     PC : 48px
-     모바일 : 38px
+     opacity   : 투명도 변화 (0.2초)
+     transform : 크기 및 위치 변화 (0.3초)
   */
-  margin-top: 48px;
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
 
 
-  /* 이미지 하단 여백
 
-     PC : 48px
-     모바일 : 38px
+/* 게시글에 마우스 커서를 올렸을 때 */
+
+.moment-link:hover .moment-image img {
+
+  /* 이미지 불투명도를 92%로 변경
+
+     1.00 : 완전히 불투명
+     0.92 : 92% 불투명
+     0.50 : 50% 불투명
+     0.00 : 완전히 투명
   */
-  margin-bottom: 48px;
+  opacity: 0.92;
 
 
-  /* 본문 이미지 모서리 둥글기 */
+  /* 이미지 크기를 기존의 1.02배로 확대
+
+     1.00 : 확대하지 않음
+     1.02 : 2% 확대
+     1.05 : 5% 확대
+     1.10 : 10% 확대
+  */
+  transform: scale(1.02);
+}
+
+
+
+/* 대표 이미지가 없는 게시글의 대체 이미지 영역 */
+
+.moment-image-empty {
+
+  /* 대체 이미지 영역의 전체 너비 */
+  width: 100%;
+
+
+  /* 대체 이미지 영역의 고정 높이
+
+     실제 대표 이미지와 동일한 155px 적용
+  */
+  height: 155px;
+
+
+  /* 안내 문구를 배치하기 위한 Flex 설정 */
+  display: flex;
+
+
+  /* 안내 문구 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 안내 문구 가로 방향 가운데 정렬 */
+  justify-content: center;
+
+
+  /* 대체 이미지 영역 테두리
+
+     1px     : 테두리 두께
+     solid   : 실선
+     #eeeeee : 밝은 회색
+  */
+  border: 1px solid #eeeeee;
+
+
+  /* 대체 이미지 영역 모서리 둥글기
+
+     실제 대표 이미지와 동일한 9px 적용
+  */
   border-radius: 9px;
+
+
+  /* 대체 이미지 영역 배경 색상 */
+  background: #fafafa;
+
+
+  /* 이미지 없음 안내 문구 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-muted-color
+     현재 적용 색상 : #999
+     기존 색상 : #bbb
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
+  */
+  color: var(--text-muted-color, #999);
+
+
+  /* 안내 문구 글씨 크기 */
+  font-size: 10px;
+
+
+  /* 안내 문구 글자 사이의 간격 */
+  letter-spacing: 1px;
 }
 
 
 
 /* =========================
-   IMAGE CAPTION
-   이미지 설명 문구
+   EMPTY STATE
+   게시글이 없는 경우
 ========================= */
 
-/* 이미지 설명 문구 및 본문 기울임꼴
+/* 등록된 게시글이 없을 때 표시되는 안내 문구 */
 
-   Markdown에서 *텍스트* 또는 _텍스트_로
-   작성하여 생성되는 em 요소에 적용
+.empty-moments {
 
-   현재 구조에서는 이미지 설명뿐 아니라
-   일반 본문 내부의 em 요소에도 적용됨
-*/
+  /* 안내 문구 영역의 내부 여백
 
-.story em {
-
-  /* 이미지 설명 문구 글씨 색상
-
-     common.css의 공통 부가 정보 색상 참조
-
-     --text-meta-color
-
-     기존 : #999
-     변경 : #888
-
-     장소, 날짜 및 촬영 정보와 같은
-     부가 정보 색상으로 통일
+     상하 : 50px
+     좌우 : 0
   */
-  color: var(--text-meta-color, #888);
+  padding: 50px 0;
 
 
-  /* 이미지 설명 문구 글씨 크기
+  /* 안내 문구 영역 상단 및 하단 구분선 */
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
 
-     일반 본문 : 18px (PC)
-     이미지 설명 : 12px
 
-     일반 본문보다 작게 표시하여
-     부가적인 설명임을 시각적으로 표현
+  /* 게시글 없음 안내 문구 글씨 색상
+
+     common.css의 공통 색상 변수 참조
+     --text-muted-color
+     현재 적용 색상 : #999
+     기존 색상 : #999
+
+     공통 변수가 정의되지 않으면 대체 색상 적용
   */
-  font-size: 12px;
+  color: var(--text-muted-color, #999);
 
 
-  /* 이미지 설명 문구 줄 높이
+  /* 안내 문구 글씨 크기 */
+  font-size: 14px;
 
-     글씨 크기의 1.7배
 
-     현재 12px × 1.7 = 20.4px
-  */
-  line-height: 1.7;
+  /* 안내 문구 줄 높이
+     글씨 크기의 1.8배 */
+  line-height: 1.8;
 }
 
 
@@ -1017,14 +798,65 @@
 
 footer {
 
-  /* 공통 게시물 목록과 Footer 사이의 외부 여백
+  /* 게시글 목록과 Footer 사이의 외부 여백
 
-     기존 90px 설정 유지
-
-     Footer 자체의 글씨 크기, 색상 및 내부 여백은
+     Footer 자체의 글씨 크기, 색상, 내부 여백 등은
      common.css에서 공통으로 관리
   */
   margin-top: 90px;
+}
+
+
+
+/* =========================
+   TABLET
+   태블릿 및 중간 크기 화면 설정
+
+   화면 너비가 900px 이하일 때 적용
+
+   아래에서 별도로 지정하지 않은 속성은
+   위의 기본 디자인 설정을 그대로 사용
+========================= */
+
+@media (max-width: 900px) {
+
+  .moment-post {
+
+    /* 태블릿 게시글 내부의 세 영역 너비
+
+       첫 번째 영역 : 75px (날짜)
+       두 번째 영역 : 나머지 공간 (게시글 내용)
+       세 번째 영역 : 190px (대표 이미지)
+
+       PC보다 날짜 및 이미지 영역을 좁게 설정하여
+       게시글 내용이 사용할 수 있는 공간을 확보
+    */
+    grid-template-columns:
+      75px
+      minmax(0, 1fr)
+      190px;
+
+
+    /* 태블릿의 각 영역 사이 가로 간격
+
+       PC : 30px
+       태블릿 : 22px
+    */
+    gap: 22px;
+  }
+
+
+  .moment-image img,
+  .moment-image-empty {
+
+    /* 태블릿 이미지 영역 높이
+
+       PC : 155px
+       태블릿 : 130px
+    */
+    height: 130px;
+  }
+
 }
 
 
@@ -1035,144 +867,132 @@ footer {
 
    화면 너비가 650px 이하일 때 적용
 
-   글씨 색상 및 기본 폰트는
-   PC와 모바일에서 동일하게 적용
+   제목 영역 상단 여백, 대제목 크기, 목록 상단 여백은
+   common.css의 모바일 공통 변수에서 자동 적용
 
-   모바일에서는 본문과 이미지의 너비를
-   사용 가능한 화면 너비에 맞게 조정
+   아래에서는 Moments의 개별 모바일 설정만 관리
 
-   게시글 제목 및 본문의 가운데 정렬은
-   기존 설정을 그대로 유지
-
-   별도로 지정하지 않은 속성은
-   위의 기본 디자인 설정을 사용
+   태블릿 설정과 함께 적용되며
+   동일한 속성은 모바일 설정이 우선 적용됨
 ========================= */
 
 @media (max-width: 650px) {
 
+  .moment-post {
 
+    /* 모바일 게시글 내부의 두 영역 너비
 
+       첫 번째 영역 : 58px (날짜)
+       두 번째 영역 : 나머지 공간 (게시글 내용)
 
-
-
-
-
-
-
-  .moment-hero {
-
-    /* 모바일 대표 이미지 상단 여백
-
-       PC : 45px
-       모바일 : 35px
+       이미지 영역은 별도의 줄에 배치하여
+       게시글 내용이 사용할 수 있는 공간을 확보
     */
-    margin-top: 35px;
+    grid-template-columns:
+      58px
+      minmax(0, 1fr);
+
+
+    /* 모바일 각 영역 사이의 간격
+
+       PC : 30px
+       태블릿 : 22px
+       모바일 : 18px
+    */
+    gap: 18px;
+
+
+    /* 모바일 개별 게시글의 내부 여백
+
+       PC : 상하 34px
+       모바일 : 상하 28px
+    */
+    padding: 28px 0;
   }
 
 
-  .story {
+  .moment-day {
 
-    /* 본문 최대 너비는 common.css의 --story-max-width 참조.
-       width: 100%에 의해 좁은 화면에서 자동 축소 */
+    /* 모바일 날짜 숫자 글씨 크기
 
+       PC : 30px
+       모바일 : 25px
 
-    /* 모바일 본문 상단 여백
-
-       PC : 55px
-       모바일 : 45px
+       Georgia 폰트는 그대로 유지
     */
-    margin-top: 45px;
+    font-size: 25px;
+  }
 
 
-    
+  .moment-content h2 {
+
+    /* 모바일 게시글 제목 글씨 크기
+
+       PC : 24px
+       모바일 : 21px
+    */
+    font-size: 21px;
+  }
 
 
-    
+  .moment-description {
+
+    /* 모바일 게시글 요약 설명 글씨 크기
+
+       PC : 14px
+       모바일 : 13px
+    */
+    font-size: 13px;
   }
 
 
 
-  /* 모바일에서는 본문 이미지와 텍스트의
-     너비를 동일하게 설정 */
+  /* 모바일에서는 이미지를 게시글 아래에 배치 */
 
-  .story p:has(img) {
+  .moment-image,
+  .moment-image-empty {
 
-    /* 이미지 문단의 너비
+    /* 이미지 영역이 날짜 영역부터
+       게시글 내용 영역까지 전체 열을 차지하도록 설정
 
-       PC : 820px
-       모바일 : 본문 영역의 전체 너비
+       1  : 첫 번째 열의 시작
+       -1 : 마지막 열의 끝
     */
+    grid-column: 1 / -1;
+
+
+    /* 게시글 내용과 이미지 영역 사이의 추가 상단 여백 */
+    margin-top: 8px;
+  }
+
+
+  .moment-image img {
+
+    /* 모바일 이미지가 할당된 영역의 전체 너비를 사용 */
     width: 100%;
 
 
-    /* 이미지 문단이 본문 영역을
-       벗어나지 않도록 설정
+    /* 고정 높이를 해제하고 원본 이미지 비율 유지
+
+       PC 및 태블릿에서는 고정 높이를 사용하지만
+       모바일에서는 이미지 비율에 따라 높이를 결정
+
+       여행 및 순간 기록 사진을 모바일에서
+       잘리지 않고 감상할 수 있도록 설정
     */
-    max-width: 100%;
-
-
-    /* 모바일 이미지 문단의 외부 여백
-
-       상하 : 38px
-       좌우 : 0
-
-       PC에서 사용하던 왼쪽 50% 여백 제거
-    */
-    margin:
-      38px
-      0;
-
-
-    /* PC에서 사용하던 이미지 위치 이동 제거
-
-       모바일에서는 이미지와 본문의 너비가
-       동일하므로 별도의 위치 조정이 필요하지 않음
-    */
-    transform: none;
+    height: auto;
   }
 
 
+  .moment-image-empty {
 
-  /* 본문에 직접 삽입된 이미지의 모바일 설정 */
+    /* 모바일 대체 이미지 영역 높이
 
-  .story > img {
-
-    /* 본문 영역의 전체 너비 사용 */
-    width: 100%;
-
-
-    /* 이미지가 본문 영역을 벗어나지 않도록 설정 */
-    max-width: 100%;
-
-
-    /* PC에서 사용하던 상대 위치 설정 제거
-
-       static 상태에서는 기존 left 값이
-       이미지 위치에 영향을 주지 않음
+       PC : 155px
+       태블릿 : 130px
+       모바일 : 150px
     */
-    position: static;
-
-
-    /* PC에서 사용하던 이미지 위치 이동 제거 */
-    transform: none;
-
-
-    /* 모바일 이미지 상단 여백
-
-       PC : 48px
-       모바일 : 38px
-    */
-    margin-top: 38px;
-
-
-    /* 모바일 이미지 하단 여백
-
-       PC : 48px
-       모바일 : 38px
-    */
-    margin-bottom: 38px;
+    height: 150px;
   }
-
-
 
 }
