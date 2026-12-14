@@ -485,6 +485,9 @@
 /* 사진 게시글 제목
    예: 2008년 봄, 칭다오 */
 
+/* 사진 게시글 제목
+   예: 2008년 봄, 칭다오 */
+
 .photo-content h2 {
 
   /* 사진 게시글 제목의 외부 여백
@@ -500,25 +503,28 @@
 
      common.css의 공통 제목 색상 참조
 
-     --text-title-color
-
      현재 #222 적용
-
-     페이지 대제목 및 다른 카테고리의
-     게시글 제목과 동일한 색상으로 관리
   */
   color: var(--text-title-color);
 
 
   /* 사진 게시글 제목 글씨 크기
 
-     페이지 대제목과 달리 사진 카드 내부의
-     게시글 제목이므로 개별적으로 관리
-
-     별도의 font-weight 설정이 없으므로
-     브라우저의 기본 h2 굵기 적용
+     Photography의 기존 21px 설정 유지
   */
   font-size: 21px;
+
+
+  /* 사진 게시글 제목 글씨 굵기
+
+     common.css의 공통 목록 제목 굵기 참조
+
+     현재 400 (Regular) 적용
+
+     Activity, Moments, Reflections,
+     Daily, Thoughts와 동일한 굵기로 통일
+  */
+  font-weight: var(--list-title-weight);
 }
 
 
