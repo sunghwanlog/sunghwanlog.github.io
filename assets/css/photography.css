@@ -519,12 +519,10 @@
 
      common.css의 공통 목록 제목 굵기 참조
 
-     현재 400 (Regular) 적용
+     현재 500 (Medium) 적용
 
-     Activity, Moments, Reflections,
-     Daily, Thoughts와 동일한 굵기로 통일
   */
-  font-weight: var(--list-title-weight);
+  font-weight: 500;
 }
 
 
