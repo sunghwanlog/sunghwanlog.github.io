@@ -22,14 +22,15 @@
    common.css에서 공통으로 관리
 
    게시글 상단, 본문 글씨 및 인용문은 common.css의 공통 변수 참조
-   본문 너비, 이미지 너비 및 개별 여백은 이 파일에서 관리
+   게시글, 본문 및 이미지 최대 너비는 common.css에서 공통 관리
+   개별 여백은 이 파일에서 관리
 
    Moments의 고유한 디자인 특징
 
    - 게시글 제목 가운데 정렬
    - 본문 텍스트 가운데 정렬
-   - 본문 최대 너비 500px
-   - 이미지 최대 너비 700px
+   - 본문 최대 너비 680px
+   - 이미지 최대 너비 820px
    - 본문과 이미지의 중심축 일치
 ========================= */
 
@@ -46,10 +47,10 @@
 
      값이 클수록 게시글 전체 영역이 넓어짐
 
-     제목, 본문 및 이미지의 최대 너비는
-     아래에서 별도로 관리
+     common.css의 --article-max-width 참조.
+     제목 영역은 별도 관리하고 본문 및 이미지는 공통 변수 참조
   */
-  max-width: 820px;
+  max-width: var(--article-max-width);
 
 
   /* 게시글 전체 영역의 외부 여백
@@ -177,7 +178,7 @@
 
      현재 uppercase 적용
 
-     Photography → PHOTOGRAPHY
+     Moments → MOMENTS
   */
   text-transform: var(--article-category-transform);
 
@@ -404,14 +405,16 @@
 
   /* 대표 이미지의 최대 너비
 
+     common.css의 --article-image-max-width 참조
+
      게시글 전체 영역 : 820px
-     대표 이미지 영역 : 700px
-     본문 텍스트 영역 : 500px
+     대표 이미지 영역 : 820px
+     본문 텍스트 영역 : 680px
 
      사진을 본문보다 넓게 표시하여
      Moments의 사진 중심 디자인 유지
   */
-  max-width: 700px;
+  max-width: var(--article-image-max-width);
 
 
   /* 대표 이미지 영역의 외부 여백
@@ -477,15 +480,15 @@
   /* 본문 텍스트 영역의 최대 너비
 
      게시글 전체 영역 : 820px
-     대표 이미지 영역 : 700px
-     본문 텍스트 영역 : 500px
+     대표 이미지 영역 : 820px
+     본문 텍스트 영역 : 680px
 
      값이 작을수록 줄바꿈이 빨라지고
      값이 클수록 한 줄에 많은 글자가 표시됨
 
-     기존 500px 설정 유지
+     common.css의 --story-max-width 참조
   */
-  max-width: 500px;
+  max-width: var(--story-max-width);
 
 
   /* 본문 영역의 외부 여백
@@ -769,8 +772,8 @@
    STORY IMAGES
    본문 내부 이미지
 
-   본문 텍스트 : 최대 500px
-   본문 이미지 : 최대 700px
+   본문 텍스트 : 최대 680px
+   본문 이미지 : 최대 820px
 
    본문보다 넓은 이미지를 사용하되
    글과 이미지의 중심축을 동일하게 유지
@@ -788,22 +791,22 @@
 
   /* 본문 이미지가 포함된 문단의 너비
 
-     일반 본문 : 500px
-     이미지 문단 : 700px
+     일반 본문 : 680px
+     이미지 문단 : 820px
 
      사진을 일반 본문보다 넓게 표시
   */
-  width: 700px;
+  width: var(--article-image-max-width);
 
 
   /* 본문 이미지 영역의 최대 너비
 
-     화면 전체 너비에서 40px을 제외
+     화면 너비의 90% 및 공통 게시글 최대 너비 중 작은 값 사용
 
-     좌우에 각각 약 20px의 공간을 확보하여
+     공통 container 너비에 맞춰
      좁은 화면에서 이미지가 넘치는 것을 방지
   */
-  max-width: calc(100vw - 40px);
+  max-width: min(90vw, var(--article-max-width));
 
 
   /* 이미지 문단의 외부 여백
@@ -874,15 +877,15 @@
   /* 본문에 직접 삽입된 이미지의 너비
 
      이미지 문단에 포함된 사진과 동일한
-     700px 설정 적용
+     820px 설정 적용
   */
-  width: 700px;
+  width: var(--article-image-max-width);
 
 
   /* 좁은 화면에서 이미지가 넘치지 않도록
-     화면 너비에서 40px을 제외
+     화면 너비의 90% 및 공통 게시글 최대 너비 중 작은 값 사용
   */
-  max-width: calc(100vw - 40px);
+  max-width: min(90vw, var(--article-max-width));
 
 
   /* 원본 이미지의 가로세로 비율 유지 */
@@ -1046,15 +1049,8 @@ footer {
 
   .story {
 
-    /* 모바일 본문 영역의 최대 너비
-
-       PC : 500px
-       모바일 : 사용 가능한 전체 너비
-
-       좁은 화면에서 본문 영역을
-       효율적으로 사용하도록 설정
-    */
-    max-width: 100%;
+    /* 본문 최대 너비는 common.css의 --story-max-width 참조.
+       width: 100%에 의해 좁은 화면에서 자동 축소 */
 
 
     /* 모바일 본문 상단 여백
@@ -1080,7 +1076,7 @@ footer {
 
     /* 이미지 문단의 너비
 
-       PC : 700px
+       PC : 820px
        모바일 : 본문 영역의 전체 너비
     */
     width: 100%;
