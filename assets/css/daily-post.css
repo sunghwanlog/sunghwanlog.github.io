@@ -15,9 +15,9 @@
    게시글 상단 및 본문의 공통 디자인은
    common.css의 공통 디자인 변수를 참조
 
-   게시글 전체 너비, 본문 너비,
-   이미지 크기 및 배치 등은
-   이 파일에서 개별적으로 관리
+   게시글 전체 너비, 대표 이미지 최대 너비 및 본문 너비는
+   common.css의 공통 디자인 변수를 참조
+   이미지 높이, 배치 및 모서리는 개별 관리
 
    하단 공통 게시물 목록의 디자인은
    post-list.css에서 별도로 관리
@@ -34,14 +34,15 @@
 
   /* 게시글 전체 콘텐츠 영역의 최대 너비
 
-     Daily : 760px
+     공통 변수 : --article-max-width
+     현재 : 820px (PC 및 모바일 최대값)
 
      게시글 본문 자체의 최대 너비는
      아래의 .story에서 별도로 관리
 
-     Daily의 기존 설정 유지
+     좁은 화면에서는 가용 너비 이내로 표시
   */
-  max-width: 760px;
+  max-width: var(--article-max-width, 820px);
 
 
   /* 게시글 전체 영역의 외부 여백
@@ -56,7 +57,7 @@
      값이 클수록 홈페이지 상단 헤더와
      게시글 사이의 간격이 넓어짐
   */
-  margin: var(--article-margin-top, 70px) auto 0;
+  margin: var(--article-top-margin, 70px) auto 0;
 }
 
 
@@ -72,7 +73,7 @@
 .article-header {
 
   /* 게시글 상단 전체 영역 가운데 정렬 */
-  text-align: center;
+  text-align: var(--article-header-align, center);
 }
 
 
@@ -103,14 +104,14 @@
 
      PC 및 모바일 : 6px
   */
-  gap: var(--article-meta-gap, 6px);
+  gap: 6px;
 
 
   /* 카테고리 및 날짜 글씨 색상
 
      공통 부가 정보 색상 : #888
   */
-  color: var(--article-meta-color, var(--text-meta-color, #888));
+  color: var(--text-meta-color, #888);
 
 
   /* 카테고리 및 날짜 글씨 크기
@@ -143,7 +144,7 @@
 
      Daily → DAILY
   */
-  text-transform: uppercase;
+  text-transform: var(--article-category-transform, uppercase);
 
 
   /* 카테고리 글자 사이의 간격
@@ -201,7 +202,7 @@
 .article-title {
 
   /* 게시글 제목 가운데 정렬 */
-  text-align: center;
+  text-align: var(--article-header-align, center);
 
 
   /* 게시글 제목의 외부 여백
@@ -271,6 +272,11 @@
 
 .daily-image {
 
+  /* 대표 이미지 최대 너비 : 공통 변수 참조 (820px)
+     모바일에서는 가용 너비 이내로 표시 */
+  width: 100%;
+  max-width: var(--article-image-max-width, 820px);
+
   /* 게시글 상단 정보와 대표 이미지 사이의 간격
 
      PC 및 모바일 : 40px
@@ -278,7 +284,7 @@
      값이 클수록 게시글 제목과 대표 이미지
      사이의 공간이 넓어짐
   */
-  margin-top: 40px;
+  margin: 40px auto 0;
 }
 
 
@@ -352,7 +358,8 @@
    문단 간격 및 인용문 디자인은
    common.css의 공통 디자인 변수를 참조
 
-   본문 너비, 시작 위치, 소제목 및
+   본문 너비는 공통 변수 참조
+   시작 위치, 소제목 및
    내부 이미지 디자인은 개별적으로 관리
 ========================= */
 
@@ -360,15 +367,16 @@
 
   /* 본문 영역의 최대 너비
 
-     게시글 전체 영역 : 최대 760px
+     게시글 전체 영역 : 최대 820px
      본문 영역 : 최대 680px
 
      본문 영역을 게시글 전체 영역보다 좁게
      설정하여 한 줄에 표시되는 글자의 수를 제한
 
-     Daily의 기존 설정 유지
+     공통 변수 : --story-max-width
+     기존 680px 유지
   */
-  max-width: 680px;
+  max-width: var(--story-max-width, 680px);
 
 
   /* 본문 영역의 외부 여백
@@ -451,7 +459,7 @@
      하단 값을 키우면 문단 사이의
      세로 간격이 넓어짐
   */
-  margin: 0 0 var(--story-paragraph-margin, 19px);
+  margin: 0 0 var(--story-paragraph-gap, 19px);
 }
 
 
@@ -606,10 +614,7 @@
      solid : 실선
      #ddd : 밝은 회색
   */
-  border-left:
-    var(--story-quote-border-width, 2px)
-    solid
-    var(--story-quote-border-color, #ddd);
+  border-left: var(--story-quote-border, 2px solid #ddd);
 
 
   /* 인용문 글씨 색상
@@ -633,7 +638,7 @@
      일반 본문보다 큰 크기로 표시하여
      인용문을 시각적으로 강조
   */
-  font-size: var(--story-quote-size, 20px);
+  font-size: var(--story-quote-font-size, 20px);
 
 
   /* 인용문 줄 높이
@@ -748,7 +753,7 @@ footer {
        PC : 70px
        모바일 : 45px
     */
-    margin-top: var(--article-margin-top, 45px);
+    margin-top: var(--article-top-margin, 45px);
   }
 
 
