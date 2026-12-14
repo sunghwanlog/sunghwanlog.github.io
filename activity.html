@@ -18,6 +18,7 @@
 
   <!-- =========================
        COMMON CSS
+       홈페이지 공통 디자인
   ========================= -->
 
   <link
@@ -28,6 +29,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -38,6 +40,10 @@
 
   <!-- =========================
        ACTIVITY CSS
+       운동 게시물 목록 페이지 디자인
+
+       날짜, 제목, 장소, 운동 기록,
+       대표 이미지 및 반응형 배치 관리
   ========================= -->
 
   <link
@@ -137,6 +143,13 @@
 
             <!-- =========================
                  DATE
+                 게시글 작성 날짜
+
+                 activity-day
+                 : 일자 표시
+
+                 activity-month
+                 : 영문 월 및 연도 표시
             ========================= -->
 
             <div class="activity-date">
@@ -160,7 +173,18 @@
             <div class="activity-content">
 
 
-              <!-- TYPE / LOCATION -->
+              <!-- =========================
+                   TYPE / LOCATION
+                   운동 유형 및 운동 장소
+
+                   표시 예시
+
+                   Running · Busan, Korea
+                   Hiking · Geumjeongsan
+
+                   운동 유형과 장소가 모두 있는
+                   경우에만 구분 기호 표시
+              ========================= -->
 
               {% if post.type != blank
                 or post.location != blank %}
@@ -197,7 +221,8 @@
 
 
 
-              <!-- TITLE -->
+              <!-- TITLE
+                   게시글 제목 -->
 
               <h2 class="activity-title">
                 {{ post.title }}
@@ -206,19 +231,111 @@
 
 
               <!-- =========================
+                   SELECT FOURTH STAT
+                   네 번째 운동 기록 항목 선택
+
+                   운동 유형에 따라 서로 다른
+                   운동 기록 항목을 표시
+
+                   [Running]
+
+                   Distance   : 운동 거리
+                   Time       : 운동 시간
+                   Pace       : 평균 페이스
+                   Heart Rate : 평균 심박수
+
+                   [Hiking 및 기타 유형]
+
+                   Distance  : 운동 거리
+                   Time      : 운동 시간
+                   Pace      : 평균 페이스
+                   Elevation : 상승고도
+
+                   fourth_stat_value
+                   : 네 번째 운동 기록 수치
+
+                   fourth_stat_label
+                   : 네 번째 운동 기록 이름
+
+                   Running에서는 heart_rate 참조
+
+                   Hiking 및 기타 운동에서는
+                   기존 elevation 참조
+
+                   각 게시물마다 값을 새로 지정하여
+                   이전 게시물의 정보가 남지 않도록 설정
+              ========================= -->
+
+              {% if post.type == "Running" %}
+
+                {% assign fourth_stat_value =
+                  post.heart_rate %}
+
+                {% assign fourth_stat_label =
+                  "Heart Rate" %}
+
+              {% else %}
+
+                {% assign fourth_stat_value =
+                  post.elevation %}
+
+                {% assign fourth_stat_label =
+                  "Elevation" %}
+
+              {% endif %}
+
+
+
+              <!-- =========================
                    ACTIVITY STATS
+                   운동 기록 표시
+
+                   [공통 운동 기록]
+
+                   distance : 운동 거리
+                   duration : 운동 시간
+                   pace     : 평균 페이스
+
+                   [운동 유형별 기록]
+
+                   Running : heart_rate
+                   Hiking  : elevation
+
+                   네 가지 항목 중 하나라도
+                   입력된 경우 운동 기록 영역 표시
+
+                   입력되지 않은 항목은 개별 생략
+
+                   모든 항목이 비어 있으면
+                   운동 기록 영역 전체를 생략
+
+                   [폰트 설정]
+
+                   운동 기록 수치 : Georgia
+                   운동 기록 이름 : Pretendard
+
+                   기존 글씨 크기, 굵기, 색상,
+                   항목 간격 및 반응형 배치는
+                   activity.css에서 관리
               ========================= -->
 
               {% if post.distance != blank
                 or post.duration != blank
                 or post.pace != blank
-                or post.elevation != blank %}
+                or fourth_stat_value != blank %}
 
 
                 <div class="activity-stats">
 
 
-                  <!-- DISTANCE -->
+                  <!-- =========================
+                       DISTANCE
+                       운동 거리
+
+                       Front Matter : distance
+
+                       입력 예시 : "5.20 km"
+                  ========================= -->
 
                   {% if post.distance != blank %}
 
@@ -238,7 +355,14 @@
 
 
 
-                  <!-- TIME -->
+                  <!-- =========================
+                       TIME
+                       운동 시간
+
+                       Front Matter : duration
+
+                       입력 예시 : "44:00"
+                  ========================= -->
 
                   {% if post.duration != blank %}
 
@@ -258,7 +382,14 @@
 
 
 
-                  <!-- PACE -->
+                  <!-- =========================
+                       PACE
+                       평균 운동 페이스
+
+                       Front Matter : pace
+
+                       입력 예시 : "8'28\""
+                  ========================= -->
 
                   {% if post.pace != blank %}
 
@@ -278,18 +409,44 @@
 
 
 
-                  <!-- ELEVATION -->
+                  <!-- =========================
+                       HEART RATE / ELEVATION
+                       운동 유형별 네 번째 기록
 
-                  {% if post.elevation != blank %}
+                       [Running]
+
+                       항목 이름 : Heart Rate
+                       Front Matter : heart_rate
+                       입력 예시 : "145 bpm"
+
+                       bpm : beats per minute
+                       분당 심장 박동 횟수
+
+                       [Hiking 및 기타 유형]
+
+                       항목 이름 : Elevation
+                       Front Matter : elevation
+                       입력 예시 : "650 m"
+
+                       앞에서 선택한 변수의
+                       이름과 수치를 표시
+
+                       기록이 없는 경우 해당 항목 생략
+
+                       기존 운동 기록과 동일한
+                       CSS 클래스 및 디자인 사용
+                  ========================= -->
+
+                  {% if fourth_stat_value != blank %}
 
                     <div class="activity-stat">
 
                       <span class="activity-stat-value">
-                        {{ post.elevation }}
+                        {{ fourth_stat_value }}
                       </span>
 
                       <span class="activity-stat-label">
-                        Elevation
+                        {{ fourth_stat_label }}
                       </span>
 
                     </div>
@@ -306,6 +463,7 @@
 
               <!-- =========================
                    DESCRIPTION
+                   게시글 소개 문구
               ========================= -->
 
               {% if post.description != blank %}
@@ -323,6 +481,22 @@
 
             <!-- =========================
                  SELECT ACTIVITY IMAGE
+                 목록 페이지 대표 이미지 선택
+
+                 [Running 표시 우선순위]
+
+                 1. GPS 이미지
+                 2. 일반 대표 이미지
+
+                 [Hiking 및 기타 유형]
+
+                 1. 일반 대표 이미지
+                 2. GPS 이미지
+
+                 GPS 동영상은 상세 페이지에서 재생
+
+                 목록 페이지의 기존 대표 이미지
+                 선택 방식은 그대로 유지
             ========================= -->
 
             {% assign activity_image = nil %}
@@ -380,6 +554,14 @@
 
             <!-- =========================
                  ACTIVITY IMAGE
+                 목록 페이지 대표 이미지 표시
+
+                 대표 이미지가 없는 경우
+                 운동 유형에 따라 대체 문구 표시
+
+                 Running : GPS RECORD
+                 Hiking  : HIKING
+                 기타    : ACTIVITY
             ========================= -->
 
             {% if activity_image %}
