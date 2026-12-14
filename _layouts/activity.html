@@ -52,7 +52,7 @@
        common.css의 공통 변수를 참조
 
        게시글 전체 너비, 본문 너비,
-       대표 이미지, GPS 이미지,
+       대표 이미지, GPS 이미지 및 동영상,
        운동 기록 및 개별 여백 등은
        activity-post.css에서 관리
   ========================= -->
@@ -160,13 +160,14 @@
 
 
 <!-- =========================
-     ACTIVITY HERO IMAGE
-     대표 이미지 선택
+     ACTIVITY HERO MEDIA
+     대표 이미지 및 GPS 동영상 선택
 
-     Running 이미지 표시 우선순위
+     Running 표시 우선순위
 
-     1. GPS 경로 이미지
-     2. 일반 대표 이미지
+     1. GPS 동영상 (gps_video)
+     2. GPS 경로 이미지
+     3. 일반 대표 이미지
 
      Hiking 및 기타 유형의 우선순위
 
@@ -176,12 +177,13 @@
      hero_is_gps 변수는 GPS 이미지에
      별도의 디자인을 적용하기 위해 사용
 
-     두 이미지가 모두 없으면
-     대표 이미지 영역 전체를 생략
+     동영상과 이미지가 모두 없으면
+     대표 미디어 영역 전체를 생략
 
      기존 대표 이미지 선택 기능 유지
 ========================= -->
 
+{% assign hero_video = nil %}
 {% assign hero_image = nil %}
 {% assign hero_is_gps = false %}
 
@@ -190,7 +192,13 @@
 {% if page.type == "Running" %}
 
 
-  {% if page.gps_image and page.gps_image != "" %}
+  {% assign running_video = page.gps_video | default: "" | strip %}
+
+  {% if running_video != "" %}
+
+    {% assign hero_video = running_video %}
+
+  {% elsif page.gps_image and page.gps_image != "" %}
 
     {% assign hero_image = page.gps_image %}
     {% assign hero_is_gps = true %}
@@ -477,10 +485,15 @@
 
 
     <!-- =========================
-         HERO IMAGE
-         대표 이미지 표시
+         HERO MEDIA
+         대표 이미지 및 GPS 동영상 표시
 
-         앞에서 선택한 hero_image를 표시
+         앞에서 선택한 hero_video 또는 hero_image를 표시
+
+         GPS 동영상은 자동 재생, 반복 재생, 음소거
+         playsinline으로 모바일 인라인 재생 허용
+         재생 컨트롤은 기본적으로 표시하지 않음
+         브라우저 정책에 따라 자동 재생이 제한될 수 있음
 
          GPS 이미지인 경우 is-gps 클래스를
          추가하여 일반 사진과 구분
@@ -495,7 +508,30 @@
          기존 대표 이미지 표시 기능 유지
     ========================= -->
 
-    {% if hero_image %}
+    {% if hero_video %}
+
+      <div class="activity-hero is-gps is-video">
+
+        <!-- GPS 동영상: 원본 비율 유지 및 가운데 배치는 CSS에서 관리 -->
+        <video
+          class="gps-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="{{ page.title | escape }} GPS 동영상"
+          {% if page.gps_image and page.gps_image != "" %}
+            poster="{{ page.gps_image | relative_url }}"
+          {% endif %}
+        >
+          <source src="{{ hero_video | relative_url }}" type="video/mp4">
+          <a href="{{ hero_video | relative_url }}">GPS 동영상 보기</a>
+        </video>
+
+      </div>
+
+    {% elsif hero_image %}
 
 
       <div class="activity-hero{% if hero_is_gps %} is-gps{% endif %}">
