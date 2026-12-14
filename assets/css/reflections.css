@@ -16,7 +16,7 @@
    8. 태블릿 반응형 설정
    9. 모바일 반응형 설정
 
-   제목, 소개 문구, 목록 상단 여백 및 글씨 색상은 common.css에서 관리
+   제목, 소개 문구, 목록 상단 여백 및 게시글 목록 글씨 설정은 common.css에서 관리
    나머지 디자인은 이 파일에서 개별 관리
 ========================= */
 
@@ -250,13 +250,14 @@
     serif;
 
 
-  /* 날짜 숫자 글씨 크기 */
-  font-size: 30px;
+  /* 날짜 숫자 크기: PC 30px / 모바일 25px
+     common.css의 --list-day-size 참조 */
+  font-size: var(--list-day-size);
 
 
-  /* 날짜 숫자 줄 높이
-     글씨 크기와 동일한 높이 적용 */
-  line-height: 1;
+  /* 날짜 숫자 줄 높이: 1
+     common.css의 --list-day-line-height 참조 */
+  line-height: var(--list-day-line-height);
 
 
   /* 날짜 숫자 글씨 색상
@@ -292,15 +293,14 @@
   color: var(--text-meta-color, #888);
 
 
-  /* 월 및 연도 글씨 크기 */
-  font-size: 11px;
+  /* 월 및 연도 크기: 11px
+     common.css의 --list-month-size 참조 */
+  font-size: var(--list-month-size);
 
 
-  /* 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 0.8px;
+  /* 월 및 연도 자간: 0.8px
+     common.css의 --list-month-letter-spacing 참조 */
+  letter-spacing: var(--list-month-letter-spacing);
 
 
   /* 영문 월 표시를 대문자로 변환
@@ -372,15 +372,14 @@
   color: var(--text-meta-color, #888);
 
 
-  /* 게시글 유형 및 작품 정보 글씨 크기 */
-  font-size: 10px;
+  /* 작품 정보 크기: 10px
+     common.css의 --list-meta-size 참조 */
+  font-size: var(--list-meta-size);
 
 
-  /* 작품 정보 글자 사이의 간격
-
-     값이 클수록 글자 사이의 공간이 넓어짐
-  */
-  letter-spacing: 1px;
+  /* 작품 정보 자간: 1px
+     common.css의 --list-meta-letter-spacing 참조 */
+  letter-spacing: var(--list-meta-letter-spacing);
 
 
   /* 영문 작품 정보 및 유형을 대문자로 변환
@@ -429,23 +428,19 @@
   font-family: inherit;
 
 
-  /* 게시글 목록에 표시되는 제목 글씨 크기 */
-  font-size: 23px;
+  /* 게시글 제목 크기: PC 23px / 모바일 20px
+     common.css의 --list-title-size 참조 */
+  font-size: var(--list-title-size);
 
 
-  /* 게시글 제목 줄 높이
-     제목이 여러 줄일 때 줄 사이의 간격에 영향을 줌 */
-  line-height: 1.4;
+  /* 게시글 제목 줄 높이: 1.4
+     common.css의 --list-title-line-height 참조 */
+  line-height: var(--list-title-line-height);
 
 
-  /* 게시글 제목 글씨 굵기
-
-     normal : 400 (Regular)
-     500    : Medium
-     600    : SemiBold
-     700    : Bold
-  */
-  font-weight: normal;
+  /* 게시글 제목 굵기: 400 (Regular)
+     common.css의 --list-title-weight 참조 */
+  font-weight: var(--list-title-weight);
 
 
   /* 마우스를 올렸을 때 글씨 색상을
@@ -497,16 +492,14 @@
   color: var(--text-description-color, #666);
 
 
-  /* 게시글 요약 설명 글씨 크기 */
-  font-size: 14px;
+  /* 요약 설명 크기: PC 14px / 모바일 13px
+     common.css의 --list-description-size 참조 */
+  font-size: var(--list-description-size);
 
 
-  /* 게시글 요약 설명 줄 높이
-     글씨 크기의 1.8배
-
-     현재 14px × 1.8 = 25.2px
-  */
-  line-height: 1.8;
+  /* 요약 설명 줄 높이: 1.8
+     common.css의 --list-description-line-height 참조 */
+  line-height: var(--list-description-line-height);
 }
 
 
@@ -847,41 +840,6 @@ footer {
        모바일 : 상하 26px
     */
     padding: 26px 0;
-  }
-
-
-  .reflection-day {
-
-    /* 모바일 날짜 숫자 글씨 크기
-
-       PC : 30px
-       모바일 : 25px
-
-       Georgia 폰트는 그대로 유지
-    */
-    font-size: 25px;
-  }
-
-
-  .reflection-content h2 {
-
-    /* 모바일 게시글 제목 글씨 크기
-
-       PC : 23px
-       모바일 : 20px
-    */
-    font-size: 20px;
-  }
-
-
-  .reflection-description {
-
-    /* 모바일 게시글 요약 설명 글씨 크기
-
-       PC : 14px
-       모바일 : 13px
-    */
-    font-size: 13px;
   }
 
 
