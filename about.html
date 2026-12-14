@@ -18,6 +18,7 @@
 
   <!-- =========================
        COMMON CSS
+       홈페이지 공통 디자인
   ========================= -->
 
   <link
@@ -28,6 +29,7 @@
 
   <!-- =========================
        COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
   ========================= -->
 
   <link
@@ -38,6 +40,7 @@
 
   <!-- =========================
        ABOUT CSS
+       About 페이지 개별 디자인
   ========================= -->
 
   <link
@@ -72,6 +75,7 @@
 
     <!-- =========================
          TITLE
+         홈페이지 이름 및 소개
     ========================= -->
 
     <div class="about-header">
@@ -90,6 +94,7 @@
 
     <!-- =========================
          PROFILE IMAGE
+         프로필 이미지
     ========================= -->
 
     <div class="profile-image">
@@ -105,6 +110,7 @@
 
     <!-- =========================
          INTRO
+         홈페이지 소개 문구
     ========================= -->
 
     <div class="about-intro">
@@ -120,6 +126,8 @@
           소중하게 경험했던 많은 것들이 잊혀져 간다.
         </p>
 
+        <!-- 두 번째 문단의 상단 여백 : 21px -->
+
         <p style="margin-top: 21px;">
           앞으로 남은 생애 동안에는<br>
           잊고 싶지 않은 순간들과 생각들을 기록하기로 다짐했다.
@@ -132,8 +140,29 @@
     <hr class="divider">
 
 
+
     <!-- =========================
          CATEGORIES
+         홈페이지 카테고리 소개
+
+         [카테고리 배치 순서]
+
+         1. Photography
+         2. Activity
+            - Running
+            - Hiking
+         3. Moments
+         4. Reflections
+            - Films
+            - Books
+            - Papers
+         5. Daily
+         6. Thoughts
+
+         상단 공통 메뉴와 동일한 순서 유지
+
+         카테고리 영역의 너비, 글씨 크기,
+         간격 및 모바일 배치는 about.css에서 관리
     ========================= -->
 
     <section class="about-categories">
@@ -147,10 +176,15 @@
 
       </div>
 
+
+
       <div class="category-grid">
 
 
-        <!-- PHOTOGRAPHY -->
+        <!-- =========================
+             1. PHOTOGRAPHY
+             사진 기록
+        ========================= -->
 
         <a
           class="category-item"
@@ -169,27 +203,14 @@
 
 
 
-        <!-- DAILY -->
-
-        <a
-          class="category-item"
-          href="{{ '/daily.html' | relative_url }}"
-        >
-
-          <h3 class="category-name">
-            Daily
-          </h3>
-
-          <p class="category-description">
-            Notes from ordinary days.
-          </p>
-
-        </a>
-
-
-
         <!-- =========================
-             ACTIVITY
+             2. ACTIVITY
+             운동 기록
+
+             하위 카테고리
+
+             Running
+             Hiking
         ========================= -->
 
         <div class="category-item">
@@ -246,7 +267,36 @@
 
 
         <!-- =========================
-             REFLECTIONS
+             3. MOMENTS
+             기억하고 싶은 순간
+        ========================= -->
+
+        <a
+          class="category-item"
+          href="{{ '/moments.html' | relative_url }}"
+        >
+
+          <h3 class="category-name">
+            Moments
+          </h3>
+
+          <p class="category-description">
+            Moments I want to remember.
+          </p>
+
+        </a>
+
+
+
+        <!-- =========================
+             4. REFLECTIONS
+             영화, 책 및 논문에 대한 기록
+
+             하위 카테고리
+
+             Films
+             Books
+             Papers
         ========================= -->
 
         <div class="category-item">
@@ -314,7 +364,32 @@
 
 
 
-        <!-- THOUGHTS -->
+        <!-- =========================
+             5. DAILY
+             일상 기록
+        ========================= -->
+
+        <a
+          class="category-item"
+          href="{{ '/daily.html' | relative_url }}"
+        >
+
+          <h3 class="category-name">
+            Daily
+          </h3>
+
+          <p class="category-description">
+            Notes from ordinary days.
+          </p>
+
+        </a>
+
+
+
+        <!-- =========================
+             6. THOUGHTS
+             삶과 시간에 대한 생각
+        ========================= -->
 
         <a
           class="category-item"
@@ -327,25 +402,6 @@
 
           <p class="category-description">
             Notes on life, time, and thoughts.
-          </p>
-
-        </a>
-
-
-
-        <!-- MOMENTS -->
-
-        <a
-          class="category-item"
-          href="{{ '/moments.html' | relative_url }}"
-        >
-
-          <h3 class="category-name">
-            Moments
-          </h3>
-
-          <p class="category-description">
-            Moments I want to remember.
           </p>
 
         </a>
