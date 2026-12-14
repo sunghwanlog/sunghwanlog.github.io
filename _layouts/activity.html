@@ -549,187 +549,202 @@
 
 
     <!-- =========================
-         CHECK ACTIVITY STATS
-         운동 기록 입력 여부 확인
+         ACTIVITY STATS VISIBILITY
+         운동 유형에 따른 상세 페이지 기록 표시
 
-         distance  : 운동 거리
-         duration  : 운동 시간
-         pace      : 운동 페이스
-         elevation : 고도 정보
+         Running : 운동 기록 영역 전체 생략
+         Hiking 및 기타 유형 : 기존 운동 기록 표시 유지
 
-         네 가지 항목 중 하나라도
-         입력되어 있으면 has_stats를
-         true로 설정
-
-         모든 항목이 없거나 빈 값이면
-         운동 기록 영역 전체를 생략
-
-         기존 운동 기록 확인 기능 유지
+         Front Matter의 운동 기록 데이터는 삭제하지 않음
+         목록 페이지에서는 기존과 같이 참조 가능
     ========================= -->
 
-    {% assign has_stats = false %}
+    {% unless page.type == "Running" %}
 
+      <!-- =========================
+           CHECK ACTIVITY STATS
+           운동 기록 입력 여부 확인
 
-    {% if page.distance and page.distance != "" %}
+           distance  : 운동 거리
+           duration  : 운동 시간
+           pace      : 운동 페이스
+           elevation : 고도 정보
 
-      {% assign has_stats = true %}
+           네 가지 항목 중 하나라도
+           입력되어 있으면 has_stats를
+           true로 설정
 
-    {% endif %}
+           모든 항목이 없거나 빈 값이면
+           운동 기록 영역 전체를 생략
 
+           기존 운동 기록 확인 기능 유지
+      ========================= -->
 
-    {% if page.duration and page.duration != "" %}
+      {% assign has_stats = false %}
 
-      {% assign has_stats = true %}
 
-    {% endif %}
+      {% if page.distance and page.distance != "" %}
 
+        {% assign has_stats = true %}
 
-    {% if page.pace and page.pace != "" %}
+      {% endif %}
 
-      {% assign has_stats = true %}
 
-    {% endif %}
+      {% if page.duration and page.duration != "" %}
 
+        {% assign has_stats = true %}
 
-    {% if page.elevation and page.elevation != "" %}
+      {% endif %}
 
-      {% assign has_stats = true %}
 
-    {% endif %}
+      {% if page.pace and page.pace != "" %}
 
+        {% assign has_stats = true %}
 
+      {% endif %}
 
-    <!-- =========================
-         ACTIVITY STATS
-         운동 기록 표시
 
-         Front Matter에 입력된
-         운동 기록 항목만 개별적으로 표시
+      {% if page.elevation and page.elevation != "" %}
 
-         stat-label : 운동 기록 항목 이름
-         stat-value : 실제 운동 기록 수치
+        {% assign has_stats = true %}
 
+      {% endif %}
 
-         [폰트 설정]
 
-         운동 기록 항목 이름 : Pretendard
-         운동 기록 수치 : Georgia
 
-         운동 기록 수치의 기존 Georgia 폰트 유지
+      <!-- =========================
+           ACTIVITY STATS
+           운동 기록 표시
 
+           Front Matter에 입력된
+           운동 기록 항목만 개별적으로 표시
 
-         [디자인 관리]
+           stat-label : 운동 기록 항목 이름
+           stat-value : 실제 운동 기록 수치
 
-         운동 기록은 Activity의 고유한 정보이므로
-         게시글 상단 및 본문의 공통 디자인과
-         독립적으로 관리
 
-         폰트, 글씨 크기, 굵기, 색상,
-         항목 사이의 간격 및 반응형 배치는
-         activity-post.css에서 관리
-    ========================= -->
+           [폰트 설정]
 
-    {% if has_stats %}
+           운동 기록 항목 이름 : Pretendard
+           운동 기록 수치 : Georgia
 
+           운동 기록 수치의 기존 Georgia 폰트 유지
 
-      <div class="activity-stats">
 
+           [디자인 관리]
 
-        <!-- DISTANCE
-             운동 거리 -->
+           운동 기록은 Activity의 고유한 정보이므로
+           게시글 상단 및 본문의 공통 디자인과
+           독립적으로 관리
 
-        {% if page.distance and page.distance != "" %}
+           폰트, 글씨 크기, 굵기, 색상,
+           항목 사이의 간격 및 반응형 배치는
+           activity-post.css에서 관리
+      ========================= -->
 
+      {% if has_stats %}
 
-          <div class="activity-stat">
 
-            <span class="stat-label">
-              Distance
-            </span>
+        <div class="activity-stats">
 
-            <span class="stat-value">
-              {{ page.distance }}
-            </span>
 
-          </div>
+          <!-- DISTANCE
+               운동 거리 -->
 
+          {% if page.distance and page.distance != "" %}
 
-        {% endif %}
 
+            <div class="activity-stat">
 
+              <span class="stat-label">
+                Distance
+              </span>
 
-        <!-- TIME
-             운동 시간 -->
+              <span class="stat-value">
+                {{ page.distance }}
+              </span>
 
-        {% if page.duration and page.duration != "" %}
+            </div>
 
 
-          <div class="activity-stat">
+          {% endif %}
 
-            <span class="stat-label">
-              Time
-            </span>
 
-            <span class="stat-value">
-              {{ page.duration }}
-            </span>
 
-          </div>
+          <!-- TIME
+               운동 시간 -->
 
+          {% if page.duration and page.duration != "" %}
 
-        {% endif %}
 
+            <div class="activity-stat">
 
+              <span class="stat-label">
+                Time
+              </span>
 
-        <!-- PACE
-             운동 페이스 -->
+              <span class="stat-value">
+                {{ page.duration }}
+              </span>
 
-        {% if page.pace and page.pace != "" %}
+            </div>
 
 
-          <div class="activity-stat">
+          {% endif %}
 
-            <span class="stat-label">
-              Pace
-            </span>
 
-            <span class="stat-value">
-              {{ page.pace }}
-            </span>
 
-          </div>
+          <!-- PACE
+               운동 페이스 -->
 
+          {% if page.pace and page.pace != "" %}
 
-        {% endif %}
 
+            <div class="activity-stat">
 
+              <span class="stat-label">
+                Pace
+              </span>
 
-        <!-- ELEVATION
-             고도 정보 -->
+              <span class="stat-value">
+                {{ page.pace }}
+              </span>
 
-        {% if page.elevation and page.elevation != "" %}
+            </div>
 
 
-          <div class="activity-stat">
+          {% endif %}
 
-            <span class="stat-label">
-              Elevation
-            </span>
 
-            <span class="stat-value">
-              {{ page.elevation }}
-            </span>
 
-          </div>
+          <!-- ELEVATION
+               고도 정보 -->
 
+          {% if page.elevation and page.elevation != "" %}
 
-        {% endif %}
 
+            <div class="activity-stat">
 
-      </div>
+              <span class="stat-label">
+                Elevation
+              </span>
 
+              <span class="stat-value">
+                {{ page.elevation }}
+              </span>
 
-    {% endif %}
+            </div>
+
+
+          {% endif %}
+
+
+        </div>
+
+
+      {% endif %}
+
+    {% endunless %}
 
 
 
