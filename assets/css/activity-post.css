@@ -1490,7 +1490,7 @@ footer {
 
 .activity-hero.is-gps.is-video {
 
-  /* PC 및 모바일 동영상 최대 너비 : 320px
+  /* PC 및 모바일 동영상 최대 너비 : 600px
      화면이 좁으면 상위 영역의 너비에 맞춰 자동 축소
      기존 대표 이미지의 가운데 정렬 및 상단 여백 유지 */
   max-width: 600px;
