@@ -490,7 +490,8 @@
 
          앞에서 선택한 hero_video 또는 hero_image를 표시
 
-         GPS 동영상은 자동 재생, 반복 재생, 음소거
+         GPS 동영상은 자동으로 한 번 재생하며 음소거 유지
+         재생 완료 후 마지막 프레임에서 정지
          playsinline으로 모바일 인라인 재생 허용
          재생 컨트롤은 기본적으로 표시하지 않음
          브라우저 정책에 따라 자동 재생이 제한될 수 있음
@@ -516,7 +517,6 @@
         <video
           class="gps-video"
           autoplay
-          loop
           muted
           playsinline
           preload="metadata"
