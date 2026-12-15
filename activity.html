@@ -254,114 +254,42 @@
 
 
               <!-- =========================
-                   SELECT FOURTH STAT
-                   네 번째 운동 기록 항목 선택
-
-                   [Running]
-
-                   Distance   : 운동 거리
-                   Time       : 운동 시간
-                   Pace       : 평균 페이스
-                   Heart Rate : 평균 심박수
-
-                   [Hiking 및 기타 유형]
-
-                   Distance  : 운동 거리
-                   Time      : 운동 시간
-                   Pace      : 평균 페이스
-                   Elevation : 상승고도
-
-                   fourth_stat_value
-                   : 네 번째 운동 기록 수치
-
-                   fourth_stat_label
-                   : 네 번째 운동 기록 이름
-
-                   각 게시물마다 값을 새로 지정하여
-                   이전 게시물의 정보가 남지 않도록 설정
-              ========================= -->
-
-              {% if post.type == "Running" %}
-
-                {% assign fourth_stat_value =
-                  post.heart_rate %}
-
-                {% assign fourth_stat_label =
-                  "Heart Rate" %}
-
-              {% else %}
-
-                {% assign fourth_stat_value =
-                  post.elevation %}
-
-                {% assign fourth_stat_label =
-                  "Elevation" %}
-
-              {% endif %}
-
-
-
-              <!-- =========================
                    ACTIVITY STATS
                    운동 기록 표시
 
-                   [공통 운동 기록]
+                   Running : Distance / Time / Pace / Heart Rate
+                   Hiking  : Distance / Time / Elevation / Heart Rate
+                   기타    : Distance / Time / Pace / Elevation
 
-                   distance : 운동 거리
-                   duration : 운동 시간
-                   pace     : 평균 페이스
-
-                   [운동 유형별 기록]
-
-                   Running : heart_rate
-                   Hiking  : elevation
-
-                   입력되지 않은 항목은 개별 생략
-
-                   모든 항목이 비어 있으면
-                   운동 기록 영역 전체를 생략
-
-                   [폰트 설정]
-
-                   운동 기록 수치 : Georgia
-                   운동 기록 이름 : Pretendard
-
-                   [디자인 설정]
-
-                   수치 글씨 크기 : 18px
-                   항목 이름 크기 : 9px
-
-                   항목 사이 간격
-                   PC : 24px
-                   모바일 : 18px
-
-                   실제 디자인은
-                   activity.css에서 관리
+                   빈 기록은 항목 이름까지 생략
+                   수치 및 항목 이름 디자인은 activity.css에서 관리
               ========================= -->
 
-              {% if post.distance != blank
-                or post.duration != blank
-                or post.pace != blank
-                or fourth_stat_value != blank %}
+              {% assign distance = post.distance | default: "" | strip %}
+              {% assign duration = post.duration | default: "" | strip %}
+              {% assign third_stat_value = post.pace | default: "" | strip %}
+              {% assign third_stat_label = "Pace" %}
+              {% assign fourth_stat_value = post.heart_rate | default: "" | strip %}
+              {% assign fourth_stat_label = "Heart Rate" %}
 
+              {% if post.type == "Hiking" %}
+                {% assign third_stat_value = post.elevation | default: "" | strip %}
+                {% assign third_stat_label = "Elevation" %}
+              {% elsif post.type != "Running" %}
+                {% assign fourth_stat_value = post.elevation | default: "" | strip %}
+                {% assign fourth_stat_label = "Elevation" %}
+              {% endif %}
+
+              {% if distance != "" or duration != "" or third_stat_value != "" or fourth_stat_value != "" %}
 
                 <div class="activity-stats">
 
-
-                  <!-- =========================
-                       DISTANCE
-                       운동 거리
-
-                       Front Matter : distance
-                       입력 예시 : "5.20 km"
-                  ========================= -->
-
-                  {% if post.distance != blank %}
+                  {% if distance != "" %}
 
                     <div class="activity-stat">
 
                       <span class="activity-stat-value">
-                        {{ post.distance }}
+                        {{ distance }}
                       </span>
 
                       <span class="activity-stat-label">
@@ -373,21 +301,12 @@
                   {% endif %}
 
 
-
-                  <!-- =========================
-                       TIME
-                       운동 시간
-
-                       Front Matter : duration
-                       입력 예시 : "44:00"
-                  ========================= -->
-
-                  {% if post.duration != blank %}
+                  {% if duration != "" %}
 
                     <div class="activity-stat">
 
                       <span class="activity-stat-value">
-                        {{ post.duration }}
+                        {{ duration }}
                       </span>
 
                       <span class="activity-stat-label">
@@ -399,25 +318,16 @@
                   {% endif %}
 
 
-
-                  <!-- =========================
-                       PACE
-                       평균 운동 페이스
-
-                       Front Matter : pace
-                       입력 예시 : "8'28\""
-                  ========================= -->
-
-                  {% if post.pace != blank %}
+                  {% if third_stat_value != "" %}
 
                     <div class="activity-stat">
 
                       <span class="activity-stat-value">
-                        {{ post.pace }}
+                        {{ third_stat_value }}
                       </span>
 
                       <span class="activity-stat-label">
-                        Pace
+                        {{ third_stat_label }}
                       </span>
 
                     </div>
@@ -425,27 +335,7 @@
                   {% endif %}
 
 
-
-                  <!-- =========================
-                       HEART RATE / ELEVATION
-                       운동 유형별 네 번째 기록
-
-                       [Running]
-
-                       항목 이름 : Heart Rate
-                       Front Matter : heart_rate
-                       입력 예시 : "145 bpm"
-
-                       [Hiking 및 기타 유형]
-
-                       항목 이름 : Elevation
-                       Front Matter : elevation
-                       입력 예시 : "650 m"
-
-                       기록이 없는 경우 해당 항목 생략
-                  ========================= -->
-
-                  {% if fourth_stat_value != blank %}
+                  {% if fourth_stat_value != "" %}
 
                     <div class="activity-stat">
 
@@ -461,9 +351,7 @@
 
                   {% endif %}
 
-
                 </div>
-
 
               {% endif %}
 
@@ -489,99 +377,28 @@
 
             <!-- =========================
                  SELECT ACTIVITY MEDIA
-                 목록 페이지 대표 미디어 선택
-
-                 [Running 표시 우선순위]
+                 Running 및 Hiking 공통 대표 미디어 선택
 
                  1. GPS 동영상 (gps_video)
                  2. GPS 이미지 (gps_image)
                  3. 일반 대표 이미지 (image)
-                 4. GPS RECORD 대체 문구
+                 4. 운동 유형별 대체 문구
 
-                 [Hiking 및 기타 유형]
-
-                 1. 일반 대표 이미지
-                 2. GPS 이미지
-                 3. 운동 유형별 대체 문구
-
-                 GPS 동영상은 Running에만 적용
-
-                 각 게시물의 미디어 선택 전에
-                 관련 변수를 초기화하여
+                 게시물마다 변수를 초기화하여
                  이전 게시물의 정보가 남지 않도록 설정
             ========================= -->
 
-            {% assign activity_video = "" %}
-
+            {% assign activity_video = post.gps_video | default: "" | strip %}
+            {% assign gps_image = post.gps_image | default: "" | strip %}
+            {% assign regular_image = post.image | default: "" | strip %}
             {% assign activity_image = nil %}
-
             {% assign image_is_gps = false %}
 
-
-
-            <!-- =========================
-                 RUNNING MEDIA SELECTION
-                 러닝 대표 미디어 선택
-            ========================= -->
-
-            {% if post.type == "Running" %}
-
-
-              <!-- GPS VIDEO -->
-
-              {% assign activity_video =
-                post.gps_video | default: "" | strip %}
-
-
-
-              <!-- GPS IMAGE -->
-
-              {% if post.gps_image != blank %}
-
-                {% assign activity_image =
-                  post.gps_image %}
-
-                {% assign image_is_gps = true %}
-
-
-
-              <!-- ALTERNATIVE IMAGE -->
-
-              {% elsif post.image != blank %}
-
-                {% assign activity_image =
-                  post.image %}
-
-              {% endif %}
-
-
-
-            <!-- =========================
-                 HIKING / OTHER ACTIVITY
-                 등산 및 기타 운동 미디어 선택
-
-                 기존 이미지 선택 방식 유지
-            ========================= -->
-
-            {% else %}
-
-
-              {% if post.image != blank %}
-
-                {% assign activity_image =
-                  post.image %}
-
-
-              {% elsif post.gps_image != blank %}
-
-                {% assign activity_image =
-                  post.gps_image %}
-
-                {% assign image_is_gps = true %}
-
-              {% endif %}
-
-
+            {% if gps_image != "" %}
+              {% assign activity_image = gps_image %}
+              {% assign image_is_gps = true %}
+            {% elsif regular_image != "" %}
+              {% assign activity_image = regular_image %}
             {% endif %}
 
 
@@ -592,11 +409,8 @@
 
                  기존 이미지 영역을 그대로 사용
 
-                 PC 영역 높이 : 140px
-                 태블릿 영역 높이 : 120px
-                 모바일 영역 높이 : 120px
-
-                 모서리 둥글기 : 10px
+                 이미지 및 영상의 크기와 모서리 둥글기는
+                 activity.css의 최신 설정을 따름
 
                  실제 크기 및 배치 설정은
                  activity.css에서 관리
@@ -607,7 +421,7 @@
 
               <!-- =========================
                    GPS VIDEO
-                   러닝 GPS 동영상 미리보기
+                   Running 및 Hiking GPS 동영상 미리보기
 
                    autoplay 미사용
                    : 기본 자동 재생 방지
@@ -667,8 +481,7 @@
                  ACTIVITY IMAGE
                  기존 GPS 및 일반 대표 이미지
 
-                 동영상이 없는 Running 게시물과
-                 Hiking 및 기타 게시물에 적용
+                 동영상이 없는 운동 게시물에 적용
 
                  기존 이미지 디자인 유지
             ========================= -->
