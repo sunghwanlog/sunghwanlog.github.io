@@ -163,13 +163,13 @@
      ACTIVITY HERO MEDIA
      대표 이미지 및 GPS 동영상 선택
 
-     Running 표시 우선순위
+     Running 및 Hiking 공통 표시 우선순위
 
      1. GPS 동영상 (gps_video)
      2. GPS 경로 이미지
      3. 일반 대표 이미지
 
-     Hiking 및 기타 유형의 우선순위
+     기타 운동 유형의 우선순위
 
      1. 일반 대표 이미지
      2. GPS 경로 이미지
@@ -189,14 +189,14 @@
 
 
 
-{% if page.type == "Running" %}
+{% if page.type == "Running" or page.type == "Hiking" %}
 
 
-  {% assign running_video = page.gps_video | default: "" | strip %}
+  {% assign activity_video = page.gps_video | default: "" | strip %}
 
-  {% if running_video != "" %}
+  {% if activity_video != "" %}
 
-    {% assign hero_video = running_video %}
+    {% assign hero_video = activity_video %}
 
   {% elsif page.gps_image and page.gps_image != "" %}
 
@@ -552,14 +552,14 @@
          ACTIVITY STATS VISIBILITY
          운동 유형에 따른 상세 페이지 기록 표시
 
-         Running : 운동 기록 영역 전체 생략
-         Hiking 및 기타 유형 : 기존 운동 기록 표시 유지
+         Running 및 Hiking : 운동 기록 영역 전체 생략
+         기타 유형 : 기존 운동 기록 표시 유지
 
          Front Matter의 운동 기록 데이터는 삭제하지 않음
          목록 페이지에서는 기존과 같이 참조 가능
     ========================= -->
 
-    {% unless page.type == "Running" %}
+    {% unless page.type == "Running" or page.type == "Hiking" %}
 
       <!-- =========================
            CHECK ACTIVITY STATS
