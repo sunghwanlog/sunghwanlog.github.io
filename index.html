@@ -7,514 +7,184 @@
 <head>
 
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SH's Archive</title>
 
-
   <!-- =========================
-       COMMON CSS
+       COMMON CSS / HEADER CSS / HOME CSS
   ========================= -->
+  <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
 
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/common.css' | relative_url }}"
-  >
-
-
-  <!-- =========================
-       COMMON HEADER CSS
-  ========================= -->
-
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/header.css' | relative_url }}"
-  >
-
-
-  <!-- =========================
-       HOME CSS
-  ========================= -->
-
-  <link
-    rel="stylesheet"
-    href="{{ '/assets/css/home.css' | relative_url }}"
-  >
+  <!-- 홈페이지 전용 GPS 영상 중간 프레임 설정 -->
+  <script defer src="{{ '/assets/js/home-video.js' | relative_url }}"></script>
 
 </head>
 
-
-
 <body>
-
 
 <!-- =========================
      COMMON HEADER
 ========================= -->
-
 {% include header.html %}
-
-
-
-<!-- =========================
-     MAIN
-========================= -->
 
 <main class="container">
 
-
   <!-- =========================
-       HERO <p>사진 속 글</p>
+       HERO
   ========================= -->
-
   <section class="hero">
-
     <div>
-
       <p>
       <br>
       </p>
-
     </div>
-
   </section>
-
-
 
   <!-- =========================
        RECENT STORIES
-       홈페이지 최신 게시물
-
-       [노출 대상 카테고리]
-
-       1. Photography
-       2. Activity
-       3. Moments
-       4. Reflections
-
-       [제외 카테고리]
-
-       1. Daily
-       2. Thoughts
-
-       [게시물 표시 조건]
-
-       전체 최대 게시물 수 : 3개
-       카테고리별 최대 게시물 수 : 1개
-
-       게시물 작성 날짜 기준 최신순으로 표시
-
-       Activity의 Running과 Hiking은
-       하나의 카테고리로 처리
-
-       Reflections의 Films, Books, Papers는
-       하나의 카테고리로 처리
-
-       이미 표시된 카테고리의 게시물은
-       건너뛰고 다음 최신 게시물을 확인
+       전체 최대 3개, 상위 카테고리별 최대 1개
+       Daily 및 Thoughts 제외
+       Running / Hiking은 Activity로 통합
+       Films / Books / Papers는 Reflections로 통합
+       게시 날짜 기준 최신순
   ========================= -->
-
   <div class="section-title">
-
-    <h2>
-      Recent Stories
-    </h2>
-
+    <h2>Recent Stories</h2>
   </div>
-
-
 
   <section class="posts">
 
-
-    <!-- =========================
-         RECENT STORIES SETTINGS
-         최신 게시물 표시 설정
-    ========================= -->
-
-
-    <!-- 전체 최대 게시물 수 -->
-
+    <!-- 전체 최대 게시물 수 및 중복 카테고리 관리 -->
     {% assign recent_limit = 3 %}
-
-
-    <!-- 현재까지 표시된 게시물 수 -->
-
     {% assign recent_count = 0 %}
-
-
-    <!-- 노출을 허용하는 상위 카테고리 -->
-
-    {% assign allowed_categories =
-      "photography,activity,moments,reflections"
-      | split: "," %}
-
-
-    <!-- 이미 표시된 카테고리 기록
-
-         구분 기호를 사용하여
-         카테고리 이름을 정확하게 비교
-    -->
-
+    {% assign allowed_categories = "photography,activity,moments,reflections" | split: "," %}
     {% assign displayed_categories = "|" %}
-
-
-    <!-- 게시물 작성 날짜 기준 최신순 정렬 -->
-
-    {% assign recent_posts =
-      site.posts | sort: "date" | reverse %}
-
-
+    {% assign recent_posts = site.posts | sort: "date" | reverse %}
 
     {% for post in recent_posts %}
 
-
-      <!-- =========================
-           MAXIMUM POST COUNT
-           전체 게시물 수 제한
-
-           recent_limit에 지정된 수만큼
-           게시물이 표시되면 반복 종료
-      ========================= -->
-
+      <!-- 최대 게시물 수에 도달하면 종료 -->
       {% if recent_count >= recent_limit %}
-
         {% break %}
-
       {% endif %}
 
-
-
-      <!-- =========================
-           CATEGORY FILTER
-           노출 대상 카테고리 확인
-
-           허용된 카테고리만 표시
-
-           Daily와 Thoughts 및
-           기타 카테고리는 건너뜀
-      ========================= -->
-
+      <!-- 허용된 카테고리만 표시 -->
       {% unless allowed_categories contains post.category %}
-
         {% continue %}
-
       {% endunless %}
 
-
-
-      <!-- =========================
-           CATEGORY DUPLICATION CHECK
-           카테고리 중복 표시 방지
-
-           카테고리별 최대 1개만 표시
-
-           Activity의 Running과 Hiking은
-           동일한 activity 값으로 비교
-
-           Reflections의 Films, Books, Papers도
-           동일한 reflections 값으로 비교
-      ========================= -->
-
-      {% assign category_key =
-        post.category | prepend: "|" | append: "|" %}
-
-
+      <!-- 이미 표시된 상위 카테고리는 건너뜀 -->
+      {% assign category_key = post.category | prepend: "|" | append: "|" %}
       {% if displayed_categories contains category_key %}
-
         {% continue %}
-
       {% endif %}
+      {% assign displayed_categories = displayed_categories | append: post.category | append: "|" %}
+      {% assign recent_count = recent_count | plus: 1 %}
 
-
-
-      <!-- =========================
-           REGISTER CATEGORY
-           선택된 카테고리 기록
-
-           이미 선택된 카테고리가
-           다시 표시되지 않도록 관리
-      ========================= -->
-
-      {% assign displayed_categories =
-        displayed_categories
-        | append: post.category
-        | append: "|" %}
-
-
-
-      <!-- 표시된 게시물 수 증가 -->
-
-      {% assign recent_count =
-        recent_count | plus: 1 %}
-
-
-
-      <!-- 카드 클릭 시 해당 게시물로 이동 -->
-
-      <a
-        class="post-link"
-        href="{{ post.url | relative_url }}"
-      >
-
-
+      <!-- 카드 클릭 시 상세 페이지 이동 -->
+      <a class="post-link" href="{{ post.url | relative_url }}">
         <article class="card">
 
-
           <!-- =========================
-               SELECT CARD IMAGE
-               카드 대표 이미지 선택
-
-               [표시 우선순위]
-
-               1. 일반 대표 이미지
-               2. Activity의 GPS 이미지
-               3. 카테고리별 대체 이미지 영역
-
-               이미지 크기 및 배치는
-               home.css에서 관리
+               SELECT CARD MEDIA
+               Activity: GPS 영상 > GPS 이미지 > 일반 이미지
+               기타: 일반 이미지 > 기존 대체 배경
+               영상 준비 전 또는 실패 시 대체 이미지 유지
           ========================= -->
-
-          {% assign card_image = nil %}
-
-
-
-          <!-- 일반 대표 이미지 -->
-
-          {% if post.image
-            and post.image != "" %}
-
-            {% assign card_image = post.image %}
-
-
-
-          <!-- Activity의 대체 GPS 이미지 -->
-
-          {% elsif post.category == "activity"
-            and post.gps_image
-            and post.gps_image != "" %}
-
-            {% assign card_image = post.gps_image %}
-
-
-          {% endif %}
-
-
-
-          <!-- =========================
-               대표 이미지
-          ========================= -->
-
-          {% if card_image %}
-
-
-            <!-- 이미지가 있는 게시물 -->
-
-            <img
-              class="card-image-real"
-              src="{{ card_image | relative_url }}"
-              alt="{{ post.title | escape }}"
-            >
-
-
-          {% else %}
-
-
-            <!-- =========================
-                 이미지가 없는 게시물
-
-                 카테고리별 대체 배경 표시
-                 기존 디자인 유지
-            ========================= -->
-
-
-            {% if post.category == "reflections" %}
-
-              <div
-                class="card-placeholder placeholder-reflections">
-              </div>
-
-
-            {% elsif post.category == "moments" %}
-
-              <div
-                class="card-placeholder placeholder-moments">
-              </div>
-
-
-            {% elsif post.category == "photography" %}
-
-              <div
-                class="card-placeholder placeholder-photography">
-              </div>
-
-
-            {% else %}
-
-              <div
-                class="card-placeholder placeholder-default">
-              </div>
-
-
+          {% assign card_video = "" %}
+          {% assign card_image = post.image | default: "" | strip %}
+          {% if post.category == "activity" %}
+            {% assign card_video = post.gps_video | default: "" | strip %}
+            {% assign gps_image = post.gps_image | default: "" | strip %}
+            {% if gps_image != "" %}
+              {% assign card_image = gps_image %}
             {% endif %}
-
-
           {% endif %}
 
+          {% if card_video != "" %}
+            <div class="card-video-frame">
+          {% endif %}
 
+          <!-- 대표 이미지 또는 대체 배경 -->
+          {% if card_image != "" %}
+            <img class="card-image-real"
+                 src="{{ card_image | relative_url }}"
+                 alt="{{ post.title | escape }}">
+          {% else %}
+            {% if post.category == "reflections" %}
+              <div class="card-placeholder placeholder-reflections"></div>
+            {% elsif post.category == "moments" %}
+              <div class="card-placeholder placeholder-moments"></div>
+            {% elsif post.category == "photography" %}
+              <div class="card-placeholder placeholder-photography"></div>
+            {% else %}
+              <div class="card-placeholder placeholder-default"></div>
+            {% endif %}
+          {% endif %}
+
+          <!-- GPS 영상: 자동 재생 없이 중간 프레임만 표시 -->
+          {% if card_video != "" %}
+              <video class="card-image-real home-video-preview"
+                     muted playsinline preload="metadata"
+                     aria-hidden="true">
+                <source src="{{ card_video | relative_url }}" type="video/mp4">
+              </video>
+            </div>
+          {% endif %}
 
           <!-- =========================
                CARD CONTENT
-               카드 텍스트
-
-               작성 날짜 또는 촬영 날짜
-               게시물 제목
-               게시물 소개 문구
-               카테고리 이름
-
-               글씨 크기, 굵기, 색상,
-               줄 높이 및 여백은
-               home.css에서 관리
+               날짜, 제목, 소개 문구, 카테고리
+               글씨 크기 및 여백은 home.css에서 관리
           ========================= -->
-
           <div class="card-content">
 
-
-            <!--
-              Photography는 촬영 시점을 우선 표시합니다.
-              다른 카테고리는 게시 날짜를 표시합니다.
-
-              카드 선택 및 정렬 순서는
-              모든 카테고리에서 게시 날짜를 기준으로 합니다.
-            -->
-
-            {% if post.category == "photography"
-              and post.shooting_date
-              and post.shooting_date != "" %}
-
-
-              <span class="date">
-                {{ post.shooting_date }}
-              </span>
-
-
+            <!-- Photography는 촬영 날짜 우선 표시 -->
+            {% if post.category == "photography" and post.shooting_date and post.shooting_date != "" %}
+              <span class="date">{{ post.shooting_date }}</span>
             {% else %}
-
-
-              <span class="date">
-                {{ post.date | date: "%Y. %m. %d" }}
-              </span>
-
-
+              <span class="date">{{ post.date | date: "%Y. %m. %d" }}</span>
             {% endif %}
 
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.description }}</p>
 
-
-            <!-- 제목 -->
-
-            <h3>
-              {{ post.title }}
-            </h3>
-
-
-
-            <!-- 카드 설명 -->
-
-            <p>
-              {{ post.description }}
-            </p>
-
-
-
-            <!-- =========================
-                 CATEGORY
-                 카드 카테고리 이름
-
-                 Activity는 하위 유형을 표시
-
-                 Running : Running
-                 Hiking  : Hiking
-
-                 다른 게시물은 상위 카테고리 표시
-
-                 카테고리별 게시물 수 제한은
-                 상위 카테고리를 기준으로 적용
-            ========================= -->
-
+            <!-- Activity는 하위 유형, 기타는 상위 카테고리 표시 -->
             <span class="category">
-
-
-              <!-- Activity는 하위 유형을 표시 -->
-
-              {% if post.category == "activity"
-                and post.type
-                and post.type != "" %}
-
+              {% if post.category == "activity" and post.type and post.type != "" %}
                 {{ post.type }}
-
-
-              <!-- 다른 게시글은 기존 카테고리를 표시 -->
-
               {% else %}
-
                 {{ post.category | capitalize }}
-
-
               {% endif %}
-
-
             </span>
 
-
           </div>
-
-
         </article>
-
-
       </a>
-
-
     {% endfor %}
-
-
   </section>
-
-
 
   <!-- =========================
        ARCHIVE INTRO
   ========================= -->
-
   <section class="archive-intro">
-
     <h2>
       삶이 유한한다는 사실을 잊지 않으며 소중한 것들을 남기기
     </h2>
-
     <p>
       남은 삶 동안에는<br>
       생각하고, 느끼고, 경험한 것들을 기록하기로 다짐하였다.
     </p>
-
   </section>
 
-
 </main>
-
-
 
 <!-- =========================
      FOOTER
 ========================= -->
-
 {% include footer.html %}
 
-
 </body>
-
 </html>
