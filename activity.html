@@ -57,7 +57,8 @@
        GPS 동영상 마우스 오버 재생
 
        기본 상태 : 정지 화면
-       마우스 진입 : 동영상 재생
+       마우스 진입 : 동영상 한 번 재생
+       재생 완료 : 마지막 프레임에서 정지
        마우스 이탈 : 정지 및 처음으로 복귀
 
        모바일에서는 정지 화면 유지
@@ -429,8 +430,8 @@
                    muted
                    : 동영상 음소거
 
-                   loop
-                   : 재생 중 반복 재생
+                   loop 미사용
+                   : 한 번 재생 후 마지막 프레임에서 정지
 
                    playsinline
                    : 모바일 전체 화면 전환 방지
@@ -457,7 +458,6 @@
                 <video
                   class="activity-preview-video"
                   muted
-                  loop
                   playsinline
                   preload="metadata"
                   aria-label="{{ post.title | escape }} GPS 동영상 미리보기"
