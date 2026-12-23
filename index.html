@@ -20,8 +20,6 @@
   <!-- 홈페이지 전용 GPS 영상 중간 프레임 설정 -->
   <script defer src="{{ '/assets/js/home-video.js' | relative_url }}"></script>
 
-  <!-- PDF 보고서 첫 페이지 미리보기 (공통 모듈) -->
-  <script type="module" src="{{ '/assets/js/activity-pdf-preview.js' | relative_url }}"></script>
 
 </head>
 
@@ -92,7 +90,7 @@
 
           <!-- =========================
                SELECT CARD MEDIA
-               Activity: GPS 영상 > GPS 이미지 > 일반 이미지 > PDF 첫 페이지
+               Activity: GPS 영상 > GPS 이미지 > 일반 이미지 > PDF 안내
                기타: 일반 이미지 > 기존 대체 배경
                영상 준비 전 또는 실패 시 대체 이미지 유지
           ========================= -->
@@ -118,18 +116,7 @@
                  src="{{ card_image | relative_url }}"
                  alt="{{ post.title | escape }}">
           {% elsif card_video == "" and card_pdf != "" %}
-            <!-- PDF 첫 페이지: 기존 카드 높이 190px 유지
-                 contain: 문서 전체 비율 유지 및 잘림 방지
-                 렌더링 전 또는 실패 시 PDF REPORT 문구 표시 -->
-            <div class="card-placeholder placeholder-default"
-                 data-pdf-preview="{{ card_pdf | relative_url | escape }}"
-                 style="position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-              <span class="pdf-preview-status" style="font-size: 12px; color: #888;">PDF REPORT</span>
-              <img class="card-image-real"
-                   alt="{{ post.title | escape }} PDF 첫 페이지"
-                   style="display: none; position: absolute; inset: 0; object-fit: contain; background: #fff;"
-                   hidden>
-            </div>
+            <div class="card-placeholder placeholder-default">PDF REPORT</div>
           {% else %}
             {% if post.category == "reflections" %}
               <div class="card-placeholder placeholder-reflections"></div>

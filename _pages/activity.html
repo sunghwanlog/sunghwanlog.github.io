@@ -76,16 +76,6 @@ permalink: /activity.html
     defer
   ></script>
 
-  <!-- =========================
-       ACTIVITY PDF PREVIEW
-       PDF 첫 페이지 대표 이미지 자동 렌더링
-       Running 목록과 동일한 모듈 사용
-  ========================= -->
-
-  <script
-    type="module"
-    src="{{ '/assets/js/activity-pdf-preview.js' | relative_url }}"
-  ></script>
 
 </head>
 
@@ -395,7 +385,7 @@ permalink: /activity.html
                  1. GPS 동영상 (gps_video)
                  2. GPS 이미지 (gps_image)
                  3. 일반 대표 이미지 (image)
-                 4. PDF 첫 페이지 (pdf)
+                 4. PDF 링크 안내 (pdf)
                  5. 운동 유형별 대체 문구
 
                  게시물마다 변수를 초기화하여
@@ -514,18 +504,8 @@ permalink: /activity.html
 
 
 
-            <!-- PDF 첫 페이지: 기존 이미지 영역과 동일한 배치 -->
             {% elsif activity_pdf != "" %}
-
-              <div class="activity-image"
-                   data-pdf-preview="{{ activity_pdf | relative_url | escape }}">
-                <img
-                  alt="{{ post.title | escape }} PDF 첫 페이지"
-                  style="object-fit: contain; background: #fff;"
-                  hidden
-                >
-                <span class="pdf-preview-status">PDF REPORT</span>
-              </div>
+              <div class="activity-image">PDF REPORT</div>
 
             <!-- =========================
                  EMPTY MEDIA

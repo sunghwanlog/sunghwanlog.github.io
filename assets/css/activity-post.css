@@ -1530,39 +1530,6 @@ footer {
   margin: 45px auto 0;
 }
 
-.activity-pdf-pages {
-  /* PDF 페이지를 세로로 순서대로 배치, 페이지 간격 24px */
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
-.activity-pdf-pages canvas {
-  /* 원본 비율 유지, 좁은 화면에서 자동 축소 */
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  /* PDF 원본의 직각 모서리 유지, 흰색 배경 */
-  background: #fff;
-}
-
-.activity-pdf-status,
-.activity-pdf noscript {
-  /* 로딩 및 오류 안내: 15px, 공통 설명 색상, 가운데 정렬 */
-  font-size: 15px;
-  color: var(--text-description-color, #666);
-  line-height: 1.6;
-  text-align: center;
-  margin: 0 0 16px;
-}
-
-.activity-pdf-status[hidden] {
-  display: none;
-}
-
 .activity-pdf-actions {
   /* PDF 열기 및 다운로드 링크: 상단 20px, 링크 간격 18px */
   display: flex;
@@ -1587,10 +1554,6 @@ footer {
     /* 모바일 상단 여백: 35px (PC 45px) */
     margin-top: 35px;
   }
-  .activity-pdf-pages {
-    /* 모바일 페이지 간격: 16px (PC 24px) */
-    gap: 16px;
-  }
   .activity-pdf-actions a {
     /* 모바일 링크 글씨: 13px (PC 14px) */
     font-size: 13px;
@@ -1601,11 +1564,6 @@ footer {
    ACTIVITY SVG REPORT
    연간 러닝 보고서 그래프 전용 디자인
 
-   이 코드를 기존 assets/css/activity-post.css
-   파일의 맨 아래에 추가합니다.
-
-   일반 본문과 사진, GPS 동영상 및 기존 PDF 뷰어에는
-   기존 디자인을 그대로 적용합니다.
 ========================= */
 
 /* 보고서 그래프: 본문보다 넓은 최대 820px 영역 */
