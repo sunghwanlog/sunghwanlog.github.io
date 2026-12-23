@@ -8,6 +8,7 @@ report_type: Running
 
 image: /pdfs/activity/running/2026_annual_running_report_web/page-01.svg
 
+r2_pages: 12
 report_pdf: /pdfs/activity/running/2026_annual_running_report_web/2026_annual_running_report.pdf
 
 report_svg_dir: /pdfs/activity/running/2026_annual_running_report_web

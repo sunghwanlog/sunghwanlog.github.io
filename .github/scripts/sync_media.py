@@ -21,7 +21,22 @@ def image_urls(value):
             if isinstance(value.get(field), str):
                 yield value[field].strip()
 
+REPORT = re.compile(r'pdfs/(?:[\w-][\w .-]*/)*[\w-][\w .()-]*\.(?i:pdf|svg)')
+
 def media(meta, source):
+    directory = str(meta.get('report_svg_dir') or '').strip().rstrip('/')
+    if meta.get('r2_pages') or directory.startswith(HOST+'pdfs/'):
+        count = meta.get('r2_pages')
+        if type(count) is not int or not 1 <= count <= 999:
+            raise ValueError(f'Check r2_pages in {source}')
+        for value in (directory, str(meta.get('report_pdf') or '')):
+            if not value.startswith((HOST+'pdfs/', '/pdfs/')):
+                raise ValueError(f'Check report paths in {source}')
+        folder, pdf = [unquote(v.removeprefix(HOST).lstrip('/')) for v in (directory,meta['report_pdf'])]
+        for key in [pdf]+[f'{folder}/page-{i:02}.svg' for i in range(1,count+1)]:
+            if not REPORT.fullmatch(key):
+                raise ValueError(f'Unsupported report key in {source}')
+            yield key
     video = str(meta.get('gps_video') or '').strip()
     if video.startswith(HOST):
         key = video[len(HOST):]
@@ -34,7 +49,7 @@ def media(meta, source):
                 continue
             raw = url[len(HOST):].split('#',1)[0].split('?',1)[0]
             key = unquote(raw,errors='strict')
-            if not IMAGE.fullmatch(key) or re.search(r'%2f', raw, re.I):
+            if not (IMAGE.fullmatch(key) or REPORT.fullmatch(key)) or re.search(r'%2f', raw, re.I):
                 raise ValueError(f'Unsupported image path in {source} ({field})')
             yield key
 
@@ -134,7 +149,7 @@ def publish(keys, call=subprocess.run):
         path = Path(folder)/NAME
         aws('get-object', NAME, str(path))
         old = path.read_bytes()
-        if any(not (VIDEO.fullmatch(x.strip()) or IMAGE.fullmatch(x.strip())) for x in old.decode('utf-8-sig').splitlines() if x.strip()):
+        if any(not (VIDEO.fullmatch(x.strip()) or IMAGE.fullmatch(x.strip()) or REPORT.fullmatch(x.strip())) for x in old.decode('utf-8-sig').splitlines() if x.strip()):
             raise ValueError('Existing list contains unmanaged files. No changes made.')
         if old == data:
             print('Already synced')
