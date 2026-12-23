@@ -1,0 +1,97 @@
+---
+permalink: /summary.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summary | SH's Archive</title>
+
+  <!-- Activity와 동일한 목록 디자인 사용 -->
+  <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/activity.css' | relative_url }}">
+</head>
+<body>
+
+{% include header.html %}
+
+<main class="container">
+
+  <!-- 페이지 제목 및 소개 -->
+  <section class="activity-header">
+    <h1>Summary</h1>
+    <p class="activity-intro">Monthly and annual activity reports.</p>
+  </section>
+
+  <!-- Activity의 Summary 유형만 최신순으로 표시 -->
+  <section class="activity-list">
+    {% assign summary_posts = site.posts
+      | where: "category", "activity"
+      | where: "type", "Summary"
+      | sort: "date" | reverse %}
+
+    {% for post in summary_posts %}
+
+      <!-- 상세 페이지 하단에서도 Summary 탐색 범위 유지 -->
+      <a class="activity-link" href="{{ post.url | relative_url }}?from=summary">
+        <article class="activity-post is-summary">
+
+          <div class="activity-date">
+            <span class="activity-day">{{ post.date | date: "%d" }}</span>
+            <span class="activity-month">{{ post.date | date: "%b %Y" }}</span>
+          </div>
+
+          <div class="activity-content">
+            {% if post.location != blank %}
+              <div class="activity-location">{{ post.location | escape }}</div>
+            {% endif %}
+            
+            <!-- SUMMARY REPORT TYPE -->
+
+          <div class="activity-location">
+
+            SUMMARY
+
+            {% if post.report_type and post.report_type != "" %}
+              
+              · {{ post.report_type }}
+
+            {% endif %}
+
+          </div>
+
+            <h2 class="activity-title">{{ post.title | escape }}</h2>
+
+            {% if post.description != blank %}
+              <p class="activity-description">{{ post.description | escape }}</p>
+            {% endif %}
+          </div>
+
+          <!-- 보고서 표지 SVG 또는 일반 대표 이미지 표시 -->
+          {% if post.image != blank %}
+            <div class="activity-image">
+              <img src="{{ post.image | relative_url | escape }}"
+                alt="{{ post.title | escape }}"
+                loading="lazy">
+            </div>
+          {% else %}
+            <div class="activity-image-empty">SUMMARY</div>
+          {% endif %}
+
+        </article>
+      </a>
+
+    {% else %}
+      <div class="empty-activity">아직 작성된 Summary 보고서가 없습니다.</div>
+    {% endfor %}
+  </section>
+
+</main>
+
+{% include footer.html %}
+
+</body>
+</html>

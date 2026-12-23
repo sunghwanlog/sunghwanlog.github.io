@@ -1,0 +1,185 @@
+---
+permalink: /daily.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Daily | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       DAILY CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/daily.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <section class="daily-header">
+
+    <h1>
+      Daily
+    </h1>
+
+    <p class="daily-intro">
+      Ordinary days, thoughts, and small records
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       DAILY POSTS
+  ========================= -->
+
+  <section class="daily-list">
+
+
+    {% assign daily_posts = site.posts
+      | where: "category", "daily" %}
+
+
+    {% if daily_posts.size > 0 %}
+
+
+      {% for post in daily_posts %}
+
+
+        <article class="daily-post">
+
+
+          <!-- DATE -->
+
+          <div class="daily-date">
+
+            <span class="daily-day">
+              {{ post.date | date: "%d" }}
+            </span>
+
+            <span class="daily-month">
+              {{ post.date | date: "%b %Y" }}
+            </span>
+
+          </div>
+
+
+
+          <!-- CONTENT -->
+
+          <div class="daily-content">
+
+            <a href="{{ post.url | relative_url }}">
+
+              <h2>
+                {{ post.title }}
+              </h2>
+
+            </a>
+
+
+            {% if post.description
+              and post.description != "" %}
+
+              <p class="daily-description">
+                {{ post.description }}
+              </p>
+
+            {% endif %}
+
+
+            <span class="daily-category">
+              Daily
+            </span>
+
+          </div>
+
+
+        </article>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-daily">
+        아직 작성된 Daily 기록이 없습니다.
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

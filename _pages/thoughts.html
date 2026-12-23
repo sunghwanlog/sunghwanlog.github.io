@@ -1,0 +1,189 @@
+---
+permalink: /thoughts.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Thoughts | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       THOUGHTS CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/thoughts.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- Thoughts 소개 -->
+
+  <section class="thoughts-header">
+
+    <h1>
+      Thoughts
+    </h1>
+
+    <p class="thoughts-intro">
+      Notes on life, time, and thoughts
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       THOUGHTS LIST
+  ========================= -->
+
+  <section class="thoughts-list">
+
+
+    {% assign thought_posts = site.posts
+      | where: "category", "thoughts" %}
+
+
+    {% if thought_posts.size > 0 %}
+
+
+      {% for post in thought_posts %}
+
+
+        <a
+          class="thought-link"
+          href="{{ post.url | relative_url }}"
+        >
+
+
+          <article class="thought-post">
+
+
+            <!-- DATE -->
+
+            <div class="thought-date">
+
+              <span class="thought-day">
+                {{ post.date | date: "%d" }}
+              </span>
+
+              <span class="thought-month">
+                {{ post.date | date: "%b %Y" }}
+              </span>
+
+            </div>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="thought-content">
+
+              <h2>
+                {{ post.title }}
+              </h2>
+
+
+              {% if post.description
+                and post.description != "" %}
+
+                <p class="thought-description">
+                  {{ post.description }}
+                </p>
+
+              {% endif %}
+
+            </div>
+
+
+          </article>
+
+
+        </a>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-thoughts">
+
+        아직 작성된 Thoughts 기록이 없습니다.
+
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!-- =========================
+     COMMON FOOTER
+========================= -->
+
+<footer>
+
+  © 2026 SH's Archive ·
+  A personal archive by Sunghwan.
+
+</footer>
+
+<script>
+(() => {
+  function guardMedia(event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest('img, video')) {
+      event.preventDefault();
+      return;
+    }
+    // A card overlay may receive the event instead of the media.
+    const card = target.closest('a, .card-video-frame, .activity-image');
+    if (!card || target.closest('button, input, textarea, select')) return;
+    for (const media of card.querySelectorAll('img, video')) {
+      const box = media.getBoundingClientRect();
+      if (box.width && box.height &&
+          event.clientX >= box.left && event.clientX < box.right &&
+          event.clientY >= box.top && event.clientY < box.bottom) {
+        event.preventDefault();
+        return;
+      }
+    }
+  }
+  document.addEventListener('contextmenu', guardMedia, true);
+  document.addEventListener('dragstart', guardMedia, true);
+})();
+</script>

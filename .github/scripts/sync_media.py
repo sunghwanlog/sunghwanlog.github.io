@@ -1,0 +1,160 @@
+"""Run at the Jekyll site root. Only --publish writes to R2."""
+import os, sys, re, subprocess, tempfile
+from pathlib import Path
+from datetime import datetime, date, time
+from zoneinfo import ZoneInfo
+import yaml
+
+HOST = 'https://sunghwanlog-media.shppppark.workers.dev/'
+VIDEO = re.compile(r'activity/(running|hiking)/videos/[0-9]{4}/[A-Za-z0-9_-][A-Za-z0-9._-]*\.(mp4|webm)')
+IMAGE = re.compile(r'(?:[\w-][\w .-]*/)*images/(?:[\w-][\w .-]*/)*[\w-][\w .()-]*\.(?i:jpg|jpeg|webp|png|gif|avif)')
+from urllib.parse import unquote
+
+def image_urls(value):
+    if isinstance(value, str):
+        yield value.strip()
+    elif isinstance(value, list):
+        for item in value:
+            yield from image_urls(item)
+    elif isinstance(value, dict):
+        for field in ('src','url','path','image','thumbnail'):
+            if isinstance(value.get(field), str):
+                yield value[field].strip()
+
+def media(meta, source):
+    video = str(meta.get('gps_video') or '').strip()
+    if video.startswith(HOST):
+        key = video[len(HOST):]
+        if not VIDEO.fullmatch(key):
+            raise ValueError(f'Unsupported video path in {source}')
+        yield key
+    for field in ('image','images','gps_image','thumbnail','cover','poster','gallery','public_images'):
+        for url in image_urls(meta.get(field)):
+            if not url.startswith(HOST):
+                continue
+            raw = url[len(HOST):].split('#',1)[0].split('?',1)[0]
+            key = unquote(raw,errors='strict')
+            if not IMAGE.fullmatch(key) or re.search(r'%2f', raw, re.I):
+                raise ValueError(f'Unsupported image path in {source} ({field})')
+            yield key
+
+SEOUL = ZoneInfo('Asia/Seoul')
+NAME = 'public-files.txt'
+
+class Loader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep)
+        if len(result) != len(node.value):
+            raise ValueError('Duplicate YAML keys')
+        return result
+
+def instant(value):
+    if isinstance(value, datetime):
+        d = value
+    elif isinstance(value, date):
+        d = datetime.combine(value, time.min)
+    else:
+        d = datetime.fromisoformat(str(value).strip())
+    return d if d.tzinfo else d.replace(tzinfo=SEOUL)
+
+def collect(root, now):
+    posts = root / '_posts'
+    if not posts.is_dir() or posts.is_symlink():
+        raise ValueError('Missing _posts')
+    keys = set()
+    for p in posts.rglob('*'):
+        if p.suffix.lower() not in {'.md','.markdown','.html','.htm','.mkd','.mkdn'}:
+            continue
+        if p.is_symlink() or not p.is_file() or any(s.startswith(('_','.')) for s in p.relative_to(posts).parts):
+            continue
+        match = re.match(r'^(\d{4}-\d{2}-\d{2})-.+',p.name)
+        if not match:
+            continue
+        lines = p.read_text(encoding='utf-8-sig').splitlines()
+        if not lines or lines[0].rstrip() != '---':
+            continue
+        end = next((i for i in range(1,len(lines)) if lines[i].rstrip() in ('---','...')),None)
+        if end is None:
+            raise ValueError(f'Unclosed front matter in {p}')
+        try:
+            meta = yaml.load('\n'.join(lines[1:end]),Loader=Loader) or {}
+        except yaml.YAMLError:
+            raise ValueError(f'Invalid YAML in {p}') from None
+        if not isinstance(meta,dict):
+            raise ValueError(f'Invalid metadata in {p}')
+        if str(meta.get('published', True)).lower() != 'true':
+            continue
+        if any(str(meta.get(k,False)).lower() != 'false' for k in ('draft','private','hidden')):
+            continue
+        found = set(media(meta,p))
+        # Standalone Markdown pictures, as used by Moments. Skip code and comments.
+        body = re.sub(r'<!--.*?(?:-->|\Z)', '', '\n'.join(lines[end+1:]), flags=re.S)
+        fence = None
+        for line in body.splitlines():
+            if fence:
+                if re.fullmatch(r' {0,3}' + re.escape(fence[0]) + '{'+str(len(fence))+r',}\s*',line):
+                    fence = None
+                continue
+            opening = re.match(r' {0,3}(`{3,}|~{3,})',line)
+            if opening:
+                fence = opening[1]
+                continue
+            img = re.fullmatch(r' {0,3}!\[[^\]]*\]\((https://[^\s]+)\)\s*',line)
+            if img:
+                found.update(media({'image':img[1]},p))
+        if found and instant(meta.get('date',match[1])) <= now:
+            keys.update(found)
+    # Explicit public assets outside posts, e.g. the home banner.
+    static = root / '.github' / 'public-images.txt'
+    if static.exists():
+        for line in static.read_text(encoding='utf-8-sig').splitlines():
+            key = line.strip()
+            if key and not key.startswith('#'):
+                if not IMAGE.fullmatch(key):
+                    raise ValueError('Invalid static image path')
+                keys.add(key)
+    return keys
+
+def encode(keys):
+    data = ''.join(k+'\n' for k in sorted(keys)).encode()
+    if len(data)>2097152:
+        raise ValueError('Worker list limit exceeded')
+    return data
+
+def publish(keys, call=subprocess.run):
+    account = os.getenv('R2_ACCOUNT_ID','')
+    if not re.fullmatch('[a-f0-9]{32}',account) or not all(os.getenv(k) for k in ('AWS_ACCESS_KEY_ID','AWS_SECRET_ACCESS_KEY')):
+        raise ValueError('Check the three R2 secrets')
+    data = encode(keys)
+    def aws(action, key, *extra):
+        return call(['aws','s3api',action,'--bucket','sunghwanlog','--key',key,
+                     '--endpoint-url',f'https://{account}.r2.cloudflarestorage.com',*extra],
+                    check=True,stdout=subprocess.DEVNULL)
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder)/NAME
+        aws('get-object', NAME, str(path))
+        old = path.read_bytes()
+        if any(not (VIDEO.fullmatch(x.strip()) or IMAGE.fullmatch(x.strip())) for x in old.decode('utf-8-sig').splitlines() if x.strip()):
+            raise ValueError('Existing list contains unmanaged files. No changes made.')
+        if old == data:
+            print('Already synced')
+            return
+        for key in sorted(keys - set(old.decode("utf-8-sig").splitlines())):
+            aws('head-object',key)
+        path.write_bytes(data)
+        aws('put-object',NAME,'--body',str(path),'--content-type','text/plain; charset=utf-8','--cache-control','no-store')
+        path.unlink()
+        aws('get-object',NAME,str(path))
+        if path.read_bytes()!=data:
+            raise RuntimeError('Read-back verification failed')
+        print('R2 list verified')
+
+if __name__=='__main__':
+    keys=collect(Path.cwd(),datetime.now(SEOUL))
+    print('Eligible videos:',sum(bool(VIDEO.fullmatch(k)) for k in keys))
+    print('Eligible images:',sum(bool(IMAGE.fullmatch(k)) for k in keys))
+    print(encode(keys).decode())
+    if sys.argv[1:]==['--publish']:
+        publish(keys)
+    else:
+        print('Preview only. R2 unchanged.')

@@ -1,0 +1,227 @@
+---
+permalink: /moments.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Moments | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       MOMENTS CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/moments.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- Moments 소개 -->
+
+  <section class="moments-header">
+
+    <h1>
+      Moments
+    </h1>
+
+    <p class="moments-intro">
+      Moments I want to remember
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       MOMENTS LIST
+  ========================= -->
+
+  <section class="moments-list">
+
+
+    {% assign moment_posts = site.posts
+      | where: "category", "moments" %}
+
+
+    {% if moment_posts.size > 0 %}
+
+
+      {% for post in moment_posts %}
+
+
+        <a
+          class="moment-link"
+          href="{{ post.url | relative_url }}"
+        >
+
+
+          <article class="moment-post">
+
+
+            <!-- DATE -->
+
+            <div class="moment-date">
+
+              <span class="moment-day">
+                {{ post.date | date: "%d" }}
+              </span>
+
+              <span class="moment-month">
+                {{ post.date | date: "%b %Y" }}
+              </span>
+
+            </div>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="moment-content">
+
+
+              {% if post.location
+                and post.location != "" %}
+
+                <div class="moment-location">
+                  {{ post.location }}
+                </div>
+
+              {% endif %}
+
+
+              <h2>
+                {{ post.title }}
+              </h2>
+
+
+              {% if post.description
+                and post.description != "" %}
+
+                <p class="moment-description">
+                  {{ post.description }}
+                </p>
+
+              {% endif %}
+
+
+            </div>
+
+
+
+            <!-- REPRESENTATIVE IMAGE -->
+
+            {% if post.image
+              and post.image != "" %}
+
+
+              <div class="moment-image">
+
+                <img
+                  src="{{ post.image | relative_url }}"
+                  alt="{{ post.title }}"
+                >
+
+              </div>
+
+
+            {% else %}
+
+
+              <div class="moment-image-empty">
+                MOMENT
+              </div>
+
+
+            {% endif %}
+
+
+          </article>
+
+
+        </a>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-moments">
+        아직 작성된 Moments 기록이 없습니다.
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

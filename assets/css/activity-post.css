@@ -1,0 +1,1665 @@
+/* =========================
+   ACTIVITY POST
+
+   러닝 및 등산 게시글 상세 페이지 디자인
+
+   1. 게시글 전체 영역
+   2. 게시글 제목 및 기본 정보
+   3. 대표 이미지, GPS 이미지 및 GPS 동영상
+   4. 운동 기록
+   5. 게시글 본문 및 인용문
+   6. 본문 내부 이미지
+   7. 이미지 설명 문구
+   8. Footer
+   9. 모바일 반응형 설정
+
+   하단 공통 게시물 목록 디자인 : post-list.css
+
+   기본 폰트 및 글씨 색상은
+   common.css의 공통 디자인 설정을 참조
+
+   일반 텍스트 : Pretendard
+   운동 기록 수치 : Georgia
+
+   게시글 제목 및 본문 글씨 설정은 common.css 참조
+
+   게시글 전체, 일반 이미지 및 본문 최대 너비는 common.css 참조
+   GPS 이미지, GPS 동영상, 운동 기록 배치 및 여백은 개별 관리
+========================= */
+
+
+
+/* =========================
+   ARTICLE
+   게시글 전체 영역
+========================= */
+
+.article {
+
+  /* 게시글 전체 콘텐츠 영역의 최대 너비
+
+     값이 클수록 게시글 전체 영역이 넓어짐
+
+     공통 최대 너비 : 820px
+     common.css의 --article-max-width 참조
+  */
+  max-width: var(--article-max-width);
+
+
+  /* 게시글 전체 영역의 외부 여백
+
+     상단 : 70px
+     좌우 : auto (가운데 배치)
+     하단 : 0
+
+     상단 값을 키우면 헤더와 게시글 사이의
+     간격이 넓어짐
+
+     PC : 70px
+     모바일 : 45px
+  */
+  margin: var(--article-top-margin) auto 0;
+}
+
+
+
+/* =========================
+   ARTICLE HEADER
+   게시글 제목 및 기본 정보
+========================= */
+
+.article-header {
+
+  /* 제목 영역 최대 너비 680px 및 가운데 배치 유지 */
+  max-width: 680px;
+  margin: 0 auto;
+
+  /* 게시글 상단 정보 및 제목 정렬
+
+     common.css의 공통 변수 참조
+
+     --article-header-align
+
+     left   : 왼쪽 정렬
+     center : 가운데 정렬
+     right  : 오른쪽 정렬
+
+     현재 PC 및 모바일 모두 가운데 정렬
+
+     게시글 본문의 정렬 방식과는
+     독립적으로 관리
+  */
+  text-align: var(--article-header-align);
+}
+
+
+
+/* =========================
+   ARTICLE META
+   게시글 카테고리 및 작성 날짜
+========================= */
+
+.article-meta {
+
+  /* 카테고리와 작성 날짜를
+     Flexbox 형태로 가로 방향 배치
+  */
+  display: flex;
+
+
+  /* 항목을 가로 방향 가운데 정렬 */
+  justify-content: center;
+
+
+  /* 항목을 세로 방향 가운데 정렬 */
+  align-items: center;
+
+
+  /* 모바일 등 좁은 화면에서
+     필요한 경우 자동 줄바꿈 허용
+  */
+  flex-wrap: wrap;
+
+
+  /* 카테고리, 구분 기호 및 날짜 사이 간격
+
+     PC 및 모바일 : 6px
+
+     값이 클수록 각 항목 사이의
+     공간이 넓어짐
+  */
+  gap: 6px;
+
+
+  /* 카테고리 및 작성 날짜 글씨 색상
+
+     common.css의 공통 부가 정보 색상 참조
+
+     --text-meta-color
+
+     현재 #888 적용
+
+     PC와 모바일에 동일한 색상 사용
+  */
+  color: var(--text-meta-color, #888);
+
+
+  /* 카테고리 및 작성 날짜 글씨 크기
+
+     common.css의 공통 변수 참조
+
+     --article-meta-size
+
+     PC : 16px
+     모바일 : 13px
+
+     카테고리와 작성 날짜에
+     동일한 글씨 크기 적용
+  */
+  font-size: var(--article-meta-size);
+
+
+  /* 카테고리 및 작성 날짜 글씨 굵기
+
+     common.css의 공통 변수 참조
+
+     --article-meta-weight
+
+     300 : Light
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+
+     현재 400(Regular) 적용
+
+     PC 및 모바일 동일
+  */
+  font-weight: var(--article-meta-weight);
+}
+
+
+
+/* =========================
+   ARTICLE CATEGORY
+   게시글 카테고리 이름
+========================= */
+
+.article-category {
+
+  /* 카테고리 이름의 영문 대소문자 표시
+
+     common.css의 공통 변수 참조
+
+     --article-category-transform
+
+     uppercase  : 대문자
+     lowercase  : 소문자
+     capitalize : 각 단어의 첫 글자만 대문자
+     none       : 원래 입력된 형태 유지
+
+     현재 uppercase 적용
+
+     Running → RUNNING
+     Hiking → HIKING
+  */
+  text-transform: var(--article-category-transform);
+
+
+  /* 카테고리 글자 사이의 간격
+
+     common.css의 공통 변수 참조
+
+     --article-category-letter-spacing
+
+     PC 및 모바일 : 1px
+
+     값이 클수록 글자 사이의
+     공간이 넓어짐
+
+     작성 날짜에는 적용하지 않음
+  */
+  letter-spacing: var(--article-category-letter-spacing);
+}
+
+
+
+/* =========================
+   ARTICLE DATE
+   게시글 작성 날짜
+========================= */
+
+.article-date {
+
+  /* 작성 날짜 글씨 색상
+
+     상위 .article-meta의 색상 상속
+
+     현재 #888 적용
+  */
+  color: inherit;
+
+
+  /* 작성 날짜 글씨 크기
+
+     상위 .article-meta의 글씨 크기 상속
+
+     PC : 16px
+     모바일 : 13px
+  */
+  font-size: inherit;
+
+
+  /* 작성 날짜 글씨 굵기
+
+     상위 .article-meta의 글씨 굵기 상속
+
+     PC 및 모바일 : 400(Regular)
+  */
+  font-weight: inherit;
+}
+
+
+
+/* =========================
+   META SEPARATOR
+   카테고리 및 날짜 사이 구분 기호
+
+   RUNNING · September 8, 2026
+========================= */
+
+.article-meta .meta-dot {
+
+  /* 구분 기호 글씨 색상
+
+     카테고리 및 작성 날짜와
+     동일한 색상 사용
+
+     현재 #888 적용
+  */
+  color: inherit;
+
+
+  /* 구분 기호 글씨 크기
+
+     카테고리 및 작성 날짜와
+     동일한 글씨 크기 사용
+  */
+  font-size: inherit;
+
+
+  /* 좁은 화면에서 구분 기호가
+     불필요하게 축소되지 않도록 설정
+  */
+  flex-shrink: 0;
+}
+
+
+
+/* =========================
+   ARTICLE TITLE
+   게시글 상세 페이지 제목
+========================= */
+
+.article-title {
+
+  /* 게시글 제목의 정렬 방식
+
+     common.css의 공통 변수 참조
+
+     --article-header-align
+
+     현재 PC 및 모바일 모두 가운데 정렬
+  */
+  text-align: var(--article-header-align);
+
+
+  /* 게시글 제목의 외부 여백
+
+     common.css의 공통 변수 참조
+
+     --article-title-margin
+
+     PC
+     상하 : 14px
+     좌우 : 0
+
+     모바일
+     상하 : 12px
+     좌우 : 0
+
+     카테고리 및 작성 날짜와
+     게시글 제목 사이의 간격을 조절
+  */
+  margin: var(--article-title-margin) 0;
+
+
+  /* 게시글 제목 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     현재 #222 적용
+
+     모든 카테고리의 게시글 제목과
+     동일한 색상으로 관리
+  */
+  color: var(--text-title-color, #222);
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 게시글 제목 글씨 크기
+
+     common.css의 공통 변수 참조
+
+     --article-title-size
+
+     PC : 34px
+     모바일 : 28px
+
+     카테고리 목록 페이지의 대제목과는
+     별도의 공통 변수를 사용
+
+     모바일 글씨 크기는 common.css에서
+     자동으로 변경
+  */
+  font-size: var(--article-title-size);
+
+
+  /* 게시글 제목 글씨 굵기
+
+     common.css의 공통 변수 참조
+
+     --article-title-weight
+
+     300 : Light
+     400 : Regular
+     500 : Medium
+     600 : SemiBold
+     700 : Bold
+     800 : ExtraBold
+
+     현재 700(Bold) 적용
+
+     PC 및 모바일 동일
+  */
+  font-weight: var(--article-title-weight);
+
+
+  /* 게시글 제목 줄 높이
+
+     common.css의 공통 변수 참조
+
+     --article-title-line-height
+
+     글씨 크기의 1.3배
+
+     PC : 34px × 1.3 = 44.2px
+     모바일 : 28px × 1.3 = 36.4px
+
+     제목이 여러 줄로 표시될 때
+     줄 사이의 간격에 영향을 줌
+  */
+  line-height: var(--article-title-line-height);
+}
+
+
+/* 제목 아래 운동 장소 (선택적 추가 정보) */
+.article-extra-meta {
+
+  /* 공통 부가 정보 색상 : #888 */
+  color: var(--text-meta-color, #888);
+
+  /* PC : 16px / 모바일 : 13px */
+  font-size: var(--article-extra-meta-size);
+
+  /* 400 : Regular */
+  font-weight: var(--article-extra-meta-weight);
+
+  /* 제목 아래 가운데 정렬, 별도 상단 여백 없이 제목 하단 여백 사용 */
+  text-align: var(--article-header-align);
+}
+
+
+.article-location {
+
+  /* 영문 장소 이름을 대문자로 변환
+
+     Busan → BUSAN
+  */
+  text-transform: uppercase;
+
+
+  /* 장소 이름의 글자 사이 간격 */
+  letter-spacing: 0.7px;
+}
+
+
+/* =========================
+   ACTIVITY HERO IMAGE
+   대표 이미지 및 러닝 GPS 이미지
+========================= */
+
+/* 공통 대표 이미지 */
+
+.activity-hero {
+
+  /* 대표 이미지 영역이 사용 가능한
+     전체 너비를 차지하도록 설정
+  */
+  width: 100%;
+
+
+  /* 일반 대표 이미지의 최대 너비
+
+     게시글 전체 영역 : 820px
+     일반 대표 이미지 : 820px (공통 변수 참조)
+     러닝 GPS 이미지 : 600px
+  */
+  max-width: var(--article-image-max-width);
+
+
+  /* 대표 이미지 영역의 외부 여백
+
+     상단 : 45px
+     좌우 : auto (가운데 배치)
+     하단 : 0
+
+     게시글 제목 영역과 대표 이미지 사이의
+     세로 간격을 조절
+
+     PC : 45px
+     모바일 : 35px
+  */
+  margin: 45px auto 0;
+}
+
+
+
+/* 러닝 GPS 이미지 */
+
+.activity-hero.is-gps {
+
+  /* 러닝 GPS 이미지의 최대 너비
+
+     일반 대표 이미지보다 좁게 설정하여
+     러닝 경로가 지나치게 크게 표시되는 것을 방지
+
+     PC : 600px
+     모바일 : 사용 가능한 전체 너비
+  */
+  max-width: 600px;
+}
+
+
+
+/* 대표 이미지 및 GPS 이미지 */
+
+.activity-hero img {
+
+  /* 이미지가 할당된 영역의 전체 너비를 차지 */
+  width: 100%;
+
+
+  /* 원본 이미지의 가로세로 비율을 유지하면서
+     높이를 자동으로 조절
+  */
+  height: auto;
+
+
+  /* 이미지를 블록 요소로 표시하여
+     이미지 하단의 기본 여백 제거
+  */
+  display: block;
+
+
+  /* 대표 이미지 모서리 둥글기
+
+     0px  : 직각 모서리
+     10px : 현재의 둥근 모서리
+
+     값이 클수록 모서리가 둥글어짐
+  */
+  border-radius: 10px;
+}
+
+
+
+/* =========================
+   ACTIVITY STATS
+   운동 기록 표시 영역
+
+   DISTANCE  : 거리
+   TIME      : 운동 시간
+   PACE      : 페이스
+   ELEVATION : 상승고도
+
+   일반 텍스트 : Pretendard
+   운동 기록 수치 : Georgia
+========================= */
+
+.activity-stats {
+
+  /* 운동 기록 영역의 최대 너비
+
+     값이 클수록 각 운동 기록 항목에
+     할당되는 가로 공간이 넓어짐
+  */
+  max-width: 600px;
+
+
+  /* 운동 기록 영역의 외부 여백
+
+     상단 : 45px
+     좌우 : auto (가운데 배치)
+     하단 : 0
+
+     PC : 45px
+     모바일 : 35px
+  */
+  margin: 45px auto 0;
+
+
+  /* 운동 기록 영역의 내부 여백
+
+     상하 : 24px
+     좌우 : 0
+
+     상하 값을 키우면 운동 기록과
+     위아래 구분선 사이의 공간이 넓어짐
+
+     PC : 24px
+     모바일 : 20px
+  */
+  padding: 24px 0;
+
+
+  /* 운동 기록 항목을 격자 형태로 배치 */
+  display: grid;
+
+
+  /* 운동 기록 항목을 가로 방향으로 자동 배치 */
+  grid-auto-flow: column;
+
+
+  /* 표시되는 운동 기록 항목에
+     동일한 너비를 할당
+
+     운동 기록 항목의 개수가 달라져도
+     사용 가능한 공간을 균등하게 분배
+  */
+  grid-auto-columns: minmax(0, 1fr);
+
+
+  /* 운동 기록 영역의 상단 및 하단 구분선
+
+     1px     : 구분선 두께
+     solid   : 실선
+     #eeeeee : 밝은 회색
+  */
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+
+
+/* 개별 운동 기록 항목 */
+
+.activity-stat {
+
+  /* 운동 기록 항목이 격자 영역의 너비를
+     불필요하게 확장하지 않도록 설정
+  */
+  min-width: 0;
+
+
+  /* 운동 기록 항목 이름과 수치를 가운데 정렬 */
+  text-align: center;
+}
+
+
+
+/* 운동 기록 항목 사이의 세로 구분선 */
+
+.activity-stat + .activity-stat {
+
+  /* 첫 번째 항목을 제외한 나머지 항목의
+     왼쪽에 세로 구분선 추가
+  */
+  border-left: 1px solid #eeeeee;
+}
+
+
+
+/* 운동 기록 항목 이름 */
+
+.stat-label {
+
+  /* 운동 기록 항목 이름을 독립적인 줄에 표시 */
+  display: block;
+
+
+  /* 항목 이름과 운동 기록 수치 사이의 간격
+
+     값이 클수록 항목 이름과 수치 사이의
+     세로 공간이 넓어짐
+  */
+  margin-bottom: 8px;
+
+
+  /* 운동 기록 항목 이름의 글씨 색상
+
+     common.css의 공통 부가 정보 색상 참조
+
+     --text-meta-color
+
+     기존 : #aaa
+     변경 : #888
+
+     Activity 목록 페이지의 운동 기록 항목 이름과
+     동일한 색상으로 관리
+  */
+  color: var(--text-meta-color, #888);
+
+
+  /* 운동 기록 항목 이름의 글씨 크기
+
+     DISTANCE, TIME, PACE, ELEVATION
+
+     운동 기록 수치보다 작은 크기로 표시
+  */
+  font-size: 9px;
+
+
+  /* 운동 기록 항목 이름의 글자 사이 간격 */
+  letter-spacing: 1.1px;
+
+
+  /* 영문 운동 기록 항목 이름을 대문자로 변환 */
+  text-transform: uppercase;
+}
+
+
+
+/* 운동 기록 수치 */
+
+.stat-value {
+
+  /* 운동 기록 수치의 글씨 색상
+
+     common.css의 공통 숫자 색상 참조
+
+     --text-number-color
+
+     기존과 동일한 #333 적용
+
+     Activity 목록 페이지의 운동 기록 수치 및
+     다른 카테고리의 날짜 숫자와
+     동일한 색상으로 관리
+  */
+  color: var(--text-number-color, #333);
+
+
+  /* 운동 기록 수치에는 기존 Georgia 폰트 유지
+
+     일반 텍스트 : Pretendard
+     운동 기록 수치 : Georgia
+
+     거리, 시간, 페이스 및 상승고도 등의
+     숫자 표시 영역을 일반 텍스트와 구분
+  */
+  font-family:
+    Georgia,
+    serif;
+
+
+  /* 운동 기록 수치 글씨 크기
+
+     PC : 17px
+     모바일 : 15px
+
+     값이 클수록 운동 기록 수치가 강조됨
+  */
+  font-size: 17px;
+}
+
+
+
+/* =========================
+   STORY
+   게시글 본문
+
+   1. 일반 본문
+   2. 본문 문단
+   3. 본문 중간 제목
+   4. 본문 소제목
+   5. 인용문
+   6. 본문 내부 링크
+
+   글씨 색상은 common.css에서 공통 관리
+
+   본문 글씨 크기, 굵기, 줄 높이 및 문단 간격은
+   common.css에서 공통 관리
+
+   본문 최대 너비는 common.css 참조, 시작 여백은 개별 관리
+========================= */
+
+/* 게시글 본문 */
+
+.story {
+
+  /* 본문이 사용 가능한 전체 너비를 사용 */
+  width: 100%;
+
+
+  /* 본문 텍스트 영역의 최대 너비
+
+     게시글 전체 영역 : 820px
+     대표 이미지 영역 : 820px
+     본문 텍스트 영역 : 680px
+
+     텍스트 영역을 사진보다 좁게 설정하여
+     한 줄에 표시되는 글자의 수를 제한
+
+     값이 작을수록 줄바꿈이 빨라지고
+     값이 클수록 한 줄에 많은 글자가 표시됨
+  */
+  max-width: var(--story-max-width);
+
+
+  /* 본문 영역의 외부 여백
+
+     상단 : 55px
+     좌우 : auto (가운데 배치)
+     하단 : 0
+
+     운동 기록 영역과 본문 사이의 간격을 조절
+
+     PC : 55px
+     모바일 : 45px
+  */
+  margin: 55px auto 0;
+
+
+  /* 게시글 본문 글씨 색상
+
+     common.css의 공통 본문 색상 참조
+
+     --text-body-color
+
+     기존과 동일한 #444 적용
+
+     다른 카테고리의 게시글 본문과
+     동일한 색상으로 관리
+  */
+  color: var(--text-body-color, #444);
+
+
+  /* 본문 글씨 크기 : PC 18px / 모바일 15px */
+  font-size: var(--story-font-size);
+
+  /* 본문 글씨 굵기 : 400 (Regular) */
+  font-weight: var(--story-font-weight);
+
+  /* 본문 줄 높이 : 글씨 크기의 1.45배
+     PC : 26.1px / 모바일 : 21.75px
+     값이 클수록 줄 사이의 간격이 넓어짐
+  */
+  line-height: var(--story-line-height);
+}
+
+
+
+/* 본문 문단 */
+
+.story p {
+
+  /* 본문 문단의 외부 여백
+
+     상단 : 0
+     좌우 : 0
+     하단 : 19px
+
+     하단 값을 키우면 문단 사이의
+     세로 간격이 넓어짐
+  */
+  margin: 0 0 var(--story-paragraph-gap);
+}
+
+
+
+/* 본문 중간 제목
+   Markdown에서 ##으로 작성한 제목 */
+
+.story h2 {
+
+  /* 본문 중간 제목의 외부 여백
+
+     상단 : 55px
+     좌우 : 0
+     하단 : 22px
+
+     상단 값은 이전 문단과 제목 사이의 간격
+     하단 값은 제목과 다음 내용 사이의 간격
+  */
+  margin: 55px 0 22px;
+
+
+  /* 본문 중간 제목의 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     기존 : #444 (본문 색상 상속)
+     변경 : #222
+
+     일반 본문보다 진한 색상을 사용하여
+     제목과 본문을 시각적으로 구분
+  */
+  color: var(--text-title-color, #222);
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 본문 중간 제목의 글씨 크기
+
+     게시글 대제목 : 34px (PC)
+     본문 중간 제목 : 25px
+     본문 소제목 : 20px
+     일반 본문 : 18px (PC)
+  */
+  font-size: 25px;
+
+
+  /* 본문 중간 제목의 줄 높이
+
+     글씨 크기의 1.5배
+
+     현재 25px × 1.5 = 37.5px
+  */
+  line-height: 1.5;
+
+
+  /* 본문 중간 제목의 글씨 굵기
+
+     normal : 400 (Regular)
+     500    : Medium
+     600    : SemiBold
+     700    : Bold
+
+     기존 normal 설정 유지
+  */
+  font-weight: normal;
+}
+
+
+
+/* 본문 소제목
+   Markdown에서 ###으로 작성한 제목 */
+
+.story h3 {
+
+  /* 본문 소제목의 외부 여백
+
+     상단 : 45px
+     좌우 : 0
+     하단 : 20px
+
+     상위 제목(h2)보다 작은 여백을 사용하여
+     제목의 계층을 시각적으로 구분
+  */
+  margin: 45px 0 20px;
+
+
+  /* 본문 소제목의 글씨 색상
+
+     common.css의 공통 제목 색상 참조
+
+     --text-title-color
+
+     기존 : #444 (본문 색상 상속)
+     변경 : #222
+
+     상위 제목(h2)과 동일한 색상 적용
+  */
+  color: var(--text-title-color, #222);
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 본문 소제목의 글씨 크기
+
+     상위 제목(h2) : 25px
+     하위 제목(h3) : 20px
+  */
+  font-size: 20px;
+
+
+  /* 본문 소제목의 줄 높이
+
+     글씨 크기의 1.5배
+
+     현재 20px × 1.5 = 30px
+  */
+  line-height: 1.5;
+
+
+  /* 본문 소제목의 글씨 굵기
+
+     normal : 400 (Regular)
+
+     기존 글씨 굵기 유지
+  */
+  font-weight: normal;
+}
+
+
+
+/* 본문 인용문
+   Markdown에서 >로 작성한 문장 */
+
+.story blockquote {
+
+  /* 인용문의 외부 여백
+
+     common.css의 공통 변수 참조
+
+     --story-quote-margin
+
+     상하 : 34px
+     좌우 : 0
+
+     PC 및 모바일 동일
+
+     본문과 인용문 사이의 간격을 조절
+  */
+  margin: var(--story-quote-margin) 0;
+
+
+  /* 왼쪽 구분선과 인용문 텍스트 사이의 간격
+
+     common.css의 공통 변수 참조
+
+     --story-quote-padding-left
+
+     PC 및 모바일 : 22px
+
+     값이 클수록 인용문이 오른쪽으로
+     더 많이 들여쓰기 됨
+  */
+  padding-left: var(--story-quote-padding-left);
+
+
+  /* 인용문 왼쪽 구분선
+
+     common.css의 공통 변수 참조
+
+     --story-quote-border
+
+     2px   : 구분선 두께
+     solid : 실선
+     #ddd  : 밝은 회색
+
+     PC 및 모바일 동일
+
+     글씨 색상과는 독립적으로 관리
+  */
+  border-left: var(--story-quote-border);
+
+
+  /* 인용문 글씨 색상
+
+     common.css의 공통 소개 및 설명 색상 참조
+
+     --text-description-color
+
+     현재 #666 적용
+
+     본문 색상인 #444보다 밝은 색상을 사용하여
+     일반 본문과 인용문을 시각적으로 구분
+  */
+  color: var(--text-description-color, #666);
+
+
+  /* common.css의 기본 폰트(Pretendard) 사용 */
+  font-family: inherit;
+
+
+  /* 인용문 글씨 크기
+
+     common.css의 공통 변수 참조
+
+     --story-quote-font-size
+
+     PC : 20px
+     모바일 : 20px
+
+     일반 본문 글씨 크기
+     PC : 18px
+     모바일 : 15px
+
+     일반 본문보다 큰 크기로 표시하여
+     인용문을 시각적으로 강조
+  */
+  font-size: var(--story-quote-font-size);
+
+
+  /* 인용문 줄 높이
+
+     common.css의 공통 변수 참조
+
+     --story-quote-line-height
+
+     글씨 크기의 1.8배
+
+     PC : 20px × 1.8 = 36px
+     모바일 : 20px × 1.8 = 36px
+
+     일반 본문보다 넓은 줄 간격 적용
+  */
+  line-height: var(--story-quote-line-height);
+}
+
+
+
+/* 본문 내부 링크 */
+
+.story a {
+
+  /* 본문 내부 링크의 글씨 색상
+
+     common.css의 공통 본문 색상 참조
+
+     --text-body-color
+
+     기존과 동일한 #444 적용
+
+     일반 본문과 동일한 색상을 사용하고
+     밑줄을 통해 클릭 가능한 링크임을 표시
+  */
+  color: var(--text-body-color, #444);
+
+
+  /* 본문 내부 링크에 밑줄 표시 */
+  text-decoration: underline;
+
+
+  /* 글자와 밑줄 사이의 간격
+
+     값이 클수록 밑줄이 글자에서 멀어짐
+  */
+  text-underline-offset: 3px;
+}
+
+
+
+/* =========================
+   STORY IMAGES
+   본문 내부 이미지
+
+   PC 화면 기준
+
+   본문 텍스트 : 최대 680px
+   본문 이미지 : 최대 820px
+
+   텍스트보다 사진을 넓게 배치하여
+   러닝 및 등산 사진을 효과적으로 표시
+
+   모바일에서는 본문 텍스트와
+   이미지의 너비를 동일하게 설정
+========================= */
+
+/* 이미지가 포함된 본문 문단 */
+
+.story p:has(img) {
+
+  /* 이미지가 포함된 문단의 너비
+
+     공통 설정 기준 일반 본문보다 140px 넓게 설정
+  */
+  width: var(--article-image-max-width);
+
+
+  /* 이미지 영역의 최대 너비
+
+     100vw : 브라우저 화면 전체 너비
+     90% : 공통 container 너비에 맞춤
+
+     좁은 화면에서 이미지가 화면 밖으로
+     벗어나지 않도록 제한
+  */
+  max-width: min(90vw, var(--article-max-width));
+
+
+  /* 이미지가 포함된 문단의 외부 여백
+
+     상단 : 48px
+     오른쪽 : 0
+     하단 : 48px
+     왼쪽 : 50%
+
+     왼쪽 여백과 아래의 transform을 이용하여
+     본문보다 넓은 이미지 영역을 가운데 배치
+  */
+  margin:
+    48px
+    0
+    48px
+    50%;
+
+
+  /* 이미지 영역 자체 너비의 절반만큼
+     왼쪽으로 이동하여 가운데 정렬
+  */
+  transform: translateX(-50%);
+}
+
+
+
+/* 이미지가 포함된 문단 내부의 이미지 */
+
+.story p:has(img) img {
+
+  /* 이미지가 해당 문단의 전체 너비를 차지 */
+  width: 100%;
+
+
+  /* 원본 이미지의 가로세로 비율 유지 */
+  height: auto;
+
+
+  /* 이미지 하단의 기본 여백 제거 */
+  display: block;
+
+
+  /* 이미지 자체의 외부 여백 제거 및 가운데 배치 */
+  margin: 0 auto;
+
+
+  /* 본문 이미지 모서리 둥글기
+
+     대표 이미지 : 10px
+     본문 이미지 : 9px
+  */
+  border-radius: 9px;
+}
+
+
+
+/* 본문에 직접 삽입된 이미지 */
+
+.story > img {
+
+  /* 본문에 직접 삽입된 이미지의 너비 */
+  width: var(--article-image-max-width);
+
+
+  /* 화면 좌우에 여유 공간을 확보하기 위한
+     이미지 최대 너비 제한
+  */
+  max-width: min(90vw, var(--article-max-width));
+
+
+  /* 원본 이미지의 가로세로 비율 유지 */
+  height: auto;
+
+
+  /* 이미지를 블록 요소로 표시 */
+  display: block;
+
+
+  /* 본문보다 넓은 이미지를 가운데 배치하기 위한
+     상대 위치 설정
+  */
+  position: relative;
+
+
+  /* 본문 영역의 가로 중앙 위치로 이동 */
+  left: 50%;
+
+
+  /* 이미지 자체 너비의 절반만큼
+     왼쪽으로 이동하여 가운데 정렬
+  */
+  transform: translateX(-50%);
+
+
+  /* 이미지 상단 외부 여백
+
+     PC : 48px
+     모바일 : 38px
+  */
+  margin-top: 48px;
+
+
+  /* 이미지 하단 외부 여백
+
+     PC : 48px
+     모바일 : 38px
+  */
+  margin-bottom: 48px;
+
+
+  /* 본문 이미지 모서리 둥글기 */
+  border-radius: 9px;
+}
+
+
+
+/* =========================
+   IMAGE CAPTION
+   이미지 설명 문구 및 본문 기울임꼴
+========================= */
+
+.story em {
+
+  /* 이미지 설명 문구의 글씨 색상
+
+     common.css의 공통 부가 정보 색상 참조
+
+     --text-meta-color
+
+     기존 : #999
+     변경 : #888
+
+     Photography의 촬영 정보 및
+     다른 게시글의 부가 정보와 동일한 색상 적용
+
+     현재 선택자는 이미지 설명뿐 아니라
+     본문 내부의 모든 em 요소에도 적용됨
+  */
+  color: var(--text-meta-color, #888);
+
+
+  /* 이미지 설명 문구의 글씨 크기
+
+     일반 본문보다 작은 크기로 표시하여
+     부가 정보임을 시각적으로 표현
+
+     기존 12px 설정 유지
+  */
+  font-size: 12px;
+
+
+  /* 이미지 설명 문구의 줄 높이
+
+     글씨 크기의 1.7배
+
+     현재 12px × 1.7 = 20.4px
+  */
+  line-height: 1.7;
+}
+
+
+
+/* =========================
+   FOOTER
+   페이지 최하단 영역
+========================= */
+
+footer {
+
+  /* 하단 공통 게시물 목록과 Footer 사이의 외부 여백
+
+     기존 90px 설정 유지
+
+     Footer 자체의 글씨 크기, 색상 및 내부 여백은
+     common.css에서 공통으로 관리
+  */
+  margin-top: 90px;
+}
+
+
+
+/* =========================
+   MOBILE
+   모바일 화면 설정
+
+   화면 너비가 650px 이하일 때 적용
+
+   글씨 색상 및 기본 폰트는
+   PC와 모바일에서 동일하게 적용
+
+   게시글 상단 및 본문 공통 글씨 설정은 common.css 참조
+
+   아래에서는 모바일 화면에 필요한
+   운동 기록, 여백 및 이미지 배치를
+   개별적으로 관리
+
+   별도로 지정하지 않은 속성은
+   위의 기본 디자인 설정을 사용
+========================= */
+
+@media (max-width: 650px) {
+
+  .activity-hero {
+
+    /* 모바일 대표 이미지의 상단 여백
+
+       PC : 45px
+       모바일 : 35px
+    */
+    margin-top: 35px;
+  }
+
+
+  .activity-hero.is-gps {
+
+    /* 모바일 GPS 이미지의 최대 너비
+
+       사용 가능한 콘텐츠 영역의
+       전체 너비까지 표시할 수 있도록 설정
+    */
+    max-width: 100%;
+  }
+
+
+  .activity-stats {
+
+    /* 모바일 운동 기록 영역의 상단 여백
+
+       PC : 45px
+       모바일 : 35px
+    */
+    margin-top: 35px;
+
+
+    /* 모바일 운동 기록 영역의 내부 여백
+
+       PC : 상하 24px
+       모바일 : 상하 20px
+       좌우 : 0
+    */
+    padding: 20px 0;
+  }
+
+
+  .stat-value {
+
+    /* 모바일 운동 기록 수치의 글씨 크기
+
+       PC : 17px
+       모바일 : 15px
+
+       Georgia 폰트와 공통 숫자 색상은 유지
+    */
+    font-size: 15px;
+  }
+
+
+  .story {
+
+    /* 본문 최대 너비는 PC와 동일한 공통 변수 참조 */
+
+    /* 모바일 본문 상단 여백
+
+       PC : 55px
+       모바일 : 45px
+    */
+    margin-top: 45px;
+
+
+    /* 본문 글씨 크기 및 줄 높이는 common.css의 모바일 변수 참조 */
+  }
+
+
+
+  /* 모바일에서는 본문 이미지와
+     텍스트의 너비를 동일하게 설정 */
+
+  .story p:has(img) {
+
+    /* 이미지가 포함된 문단의 전체 너비 */
+    width: 100%;
+
+
+    /* 이미지 문단이 본문 영역을
+       벗어나지 않도록 제한
+    */
+    max-width: 100%;
+
+
+    /* 모바일 이미지 문단의 외부 여백
+
+       상하 : 38px
+       좌우 : 0
+
+       PC의 48px보다 작은 상하 여백 적용
+    */
+    margin:
+      38px
+      0;
+
+
+    /* PC에서 사용하던 가로 위치 이동 제거 */
+    transform: none;
+  }
+
+
+  .story > img {
+
+    /* 본문에 직접 삽입된 이미지의 너비
+
+       모바일 본문 텍스트와 동일한 너비 사용
+    */
+    width: 100%;
+    max-width: 100%;
+
+
+    /* PC에서 사용하던 상대 위치 설정 제거 */
+    position: static;
+
+
+    /* PC에서 사용하던 왼쪽 위치 설정 초기화 */
+    left: auto;
+
+
+    /* PC에서 사용하던 가로 위치 이동 제거 */
+    transform: none;
+
+
+    /* 모바일 본문 이미지의 상하 외부 여백
+
+       PC : 48px
+       모바일 : 38px
+    */
+    margin-top: 38px;
+    margin-bottom: 38px;
+  }
+
+
+
+}
+
+/* =========================
+   GPS VIDEO
+   러닝 GPS 동영상 전용 디자인
+
+   기존 GPS 이미지 및 일반 사진에는 적용하지 않음
+   모바일 GPS 이미지의 최대 너비 설정보다 우선 적용
+========================= */
+
+.activity-hero.is-gps.is-video {
+
+  /* PC 및 모바일 동영상 최대 너비 : 600px
+     화면이 좁으면 상위 영역의 너비에 맞춰 자동 축소
+     기존 대표 이미지의 가운데 정렬 및 상단 여백 유지 */
+  max-width: 600px;
+}
+
+.activity-hero.is-video .gps-video {
+
+  /* 동영상 영역 전체 너비 사용 */
+  width: 100%;
+
+  /* 원본 가로세로 비율 유지 */
+  height: auto;
+
+  /* 블록 요소로 표시하여 하단 기본 여백 제거 */
+  display: block;
+
+  /* 좌우 가운데 배치 */
+  margin: 0 auto;
+
+  /* 대표 이미지와 동일한 모서리 둥글기 : 10px */
+  border-radius: 10px;
+}
+
+
+
+/* =========================
+   ACTIVITY PDF
+   PDF 보고서 전용 디자인
+   기존 GPS 영상 및 본문에는 적용하지 않음
+========================= */
+
+.activity-pdf {
+  /* 일반 대표 이미지와 동일한 최대 너비: 820px (공통 변수 참조) */
+  width: 100%;
+  max-width: var(--article-image-max-width, 820px);
+  /* 상단 45px, 좌우 가운데 정렬, 하단 0 */
+  margin: 45px auto 0;
+}
+
+.activity-pdf-pages {
+  /* PDF 페이지를 세로로 순서대로 배치, 페이지 간격 24px */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.activity-pdf-pages canvas {
+  /* 원본 비율 유지, 좁은 화면에서 자동 축소 */
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  /* PDF 원본의 직각 모서리 유지, 흰색 배경 */
+  background: #fff;
+}
+
+.activity-pdf-status,
+.activity-pdf noscript {
+  /* 로딩 및 오류 안내: 15px, 공통 설명 색상, 가운데 정렬 */
+  font-size: 15px;
+  color: var(--text-description-color, #666);
+  line-height: 1.6;
+  text-align: center;
+  margin: 0 0 16px;
+}
+
+.activity-pdf-status[hidden] {
+  display: none;
+}
+
+.activity-pdf-actions {
+  /* PDF 열기 및 다운로드 링크: 상단 20px, 링크 간격 18px */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.activity-pdf-actions a {
+  /* 링크 글씨: 14px, Regular, 공통 설명 색상 */
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-description-color, #666);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .activity-pdf {
+    /* 모바일 상단 여백: 35px (PC 45px) */
+    margin-top: 35px;
+  }
+  .activity-pdf-pages {
+    /* 모바일 페이지 간격: 16px (PC 24px) */
+    gap: 16px;
+  }
+  .activity-pdf-actions a {
+    /* 모바일 링크 글씨: 13px (PC 14px) */
+    font-size: 13px;
+  }
+}
+
+/* =========================
+   ACTIVITY SVG REPORT
+   연간 러닝 보고서 그래프 전용 디자인
+
+   이 코드를 기존 assets/css/activity-post.css
+   파일의 맨 아래에 추가합니다.
+
+   일반 본문과 사진, GPS 동영상 및 기존 PDF 뷰어에는
+   기존 디자인을 그대로 적용합니다.
+========================= */
+
+/* 보고서 그래프: 본문보다 넓은 최대 820px 영역 */
+.story p.report-figure {
+  width: var(--article-image-max-width, 820px);
+  max-width: min(90vw, var(--article-max-width, 820px));
+  margin: 28px 0 28px 50%;
+  transform: translateX(-50%);
+}
+
+/* 그림 전체를 클릭하면 원본 SVG 열기 */
+.story .report-figure a {
+  display: block;
+  text-decoration: none;
+}
+
+/* 벡터 그래프: 원본 비율 유지, 직각 모서리 */
+.story p.report-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 0;
+  background: #fff;
+}
+
+/* PDF 원본 열기 및 다운로드 링크 */
+.story p.report-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 22px 0 44px;
+  font-size: var(--story-font-size, 16px);
+}
+
+.story .report-links a {
+  color: var(--text-description-color, #666);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 모바일: 일반 본문 및 보고서 그림이 같은 너비를 사용 */
+@media (max-width: 650px) {
+  .story p.report-figure {
+    width: 100%;
+    max-width: 100%;
+    margin: 22px 0;
+    transform: none;
+  }
+
+  .story p.report-links {
+    margin: 18px 0 32px;
+  }
+}
+

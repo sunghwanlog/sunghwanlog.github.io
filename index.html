@@ -1,0 +1,208 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SH's Archive</title>
+
+  <!-- =========================
+       COMMON CSS / HEADER CSS / HOME CSS
+  ========================= -->
+  <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+
+  <!-- 홈페이지 전용 GPS 영상 중간 프레임 설정 -->
+  <script defer src="{{ '/assets/js/home-video.js' | relative_url }}"></script>
+
+  <!-- PDF 보고서 첫 페이지 미리보기 (공통 모듈) -->
+  <script type="module" src="{{ '/assets/js/activity-pdf-preview.js' | relative_url }}"></script>
+
+</head>
+
+<body>
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+{% include header.html %}
+
+<main class="container">
+
+  <!-- =========================
+       HERO
+  ========================= -->
+  <section class="hero">
+    <div>
+      <p>
+      <br>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================
+       RECENT STORIES
+       전체 최대 3개, 상위 카테고리별 최대 1개
+       Daily 및 Thoughts 제외
+       Running / Hiking은 Activity로 통합
+       Films / Books / Papers는 Reflections로 통합
+       게시 날짜 기준 최신순
+  ========================= -->
+  <div class="section-title">
+    <h2>Recent Stories</h2>
+  </div>
+
+  <section class="posts">
+
+    <!-- 전체 최대 게시물 수 및 중복 카테고리 관리 -->
+    {% assign recent_limit = 3 %}
+    {% assign recent_count = 0 %}
+    {% assign allowed_categories = "photography,activity,moments,reflections" | split: "," %}
+    {% assign displayed_categories = "|" %}
+    {% assign recent_posts = site.posts | sort: "date" | reverse %}
+
+    {% for post in recent_posts %}
+
+      <!-- 최대 게시물 수에 도달하면 종료 -->
+      {% if recent_count >= recent_limit %}
+        {% break %}
+      {% endif %}
+
+      <!-- 허용된 카테고리만 표시 -->
+      {% unless allowed_categories contains post.category %}
+        {% continue %}
+      {% endunless %}
+
+      <!-- 이미 표시된 상위 카테고리는 건너뜀 -->
+      {% assign category_key = post.category | prepend: "|" | append: "|" %}
+      {% if displayed_categories contains category_key %}
+        {% continue %}
+      {% endif %}
+      {% assign displayed_categories = displayed_categories | append: post.category | append: "|" %}
+      {% assign recent_count = recent_count | plus: 1 %}
+
+      <!-- 카드 클릭 시 상세 페이지 이동 -->
+      <a class="post-link" href="{{ post.url | relative_url }}">
+        <article class="card">
+
+          <!-- =========================
+               SELECT CARD MEDIA
+               Activity: GPS 영상 > GPS 이미지 > 일반 이미지 > PDF 첫 페이지
+               기타: 일반 이미지 > 기존 대체 배경
+               영상 준비 전 또는 실패 시 대체 이미지 유지
+          ========================= -->
+          {% assign card_video = "" %}
+          {% assign card_pdf = "" %}
+          {% assign card_image = post.image | default: "" | strip %}
+          {% if post.category == "activity" %}
+            {% assign card_video = post.gps_video | default: "" | strip %}
+            {% assign card_pdf = post.pdf | default: "" | strip %}
+            {% assign gps_image = post.gps_image | default: "" | strip %}
+            {% if gps_image != "" %}
+              {% assign card_image = gps_image %}
+            {% endif %}
+          {% endif %}
+
+          {% if card_video != "" %}
+            <div class="card-video-frame">
+          {% endif %}
+
+          <!-- 대표 이미지 또는 대체 배경 -->
+          {% if card_image != "" %}
+            <img class="card-image-real"
+                 src="{{ card_image | relative_url }}"
+                 alt="{{ post.title | escape }}">
+          {% elsif card_video == "" and card_pdf != "" %}
+            <!-- PDF 첫 페이지: 기존 카드 높이 190px 유지
+                 contain: 문서 전체 비율 유지 및 잘림 방지
+                 렌더링 전 또는 실패 시 PDF REPORT 문구 표시 -->
+            <div class="card-placeholder placeholder-default"
+                 data-pdf-preview="{{ card_pdf | relative_url | escape }}"
+                 style="position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+              <span class="pdf-preview-status" style="font-size: 12px; color: #888;">PDF REPORT</span>
+              <img class="card-image-real"
+                   alt="{{ post.title | escape }} PDF 첫 페이지"
+                   style="display: none; position: absolute; inset: 0; object-fit: contain; background: #fff;"
+                   hidden>
+            </div>
+          {% else %}
+            {% if post.category == "reflections" %}
+              <div class="card-placeholder placeholder-reflections"></div>
+            {% elsif post.category == "moments" %}
+              <div class="card-placeholder placeholder-moments"></div>
+            {% elsif post.category == "photography" %}
+              <div class="card-placeholder placeholder-photography"></div>
+            {% else %}
+              <div class="card-placeholder placeholder-default"></div>
+            {% endif %}
+          {% endif %}
+
+          <!-- GPS 영상: 자동 재생 없이 중간 프레임만 표시 -->
+          {% if card_video != "" %}
+              <video class="card-image-real home-video-preview"
+                     muted playsinline preload="metadata"
+                     aria-hidden="true">
+                <source src="{{ card_video | relative_url }}" type="video/mp4">
+              </video>
+            </div>
+          {% endif %}
+
+          <!-- =========================
+               CARD CONTENT
+               날짜, 제목, 소개 문구, 카테고리
+               글씨 크기 및 여백은 home.css에서 관리
+          ========================= -->
+          <div class="card-content">
+
+            <!-- Photography는 촬영 날짜 우선 표시 -->
+            {% if post.category == "photography" and post.shooting_date and post.shooting_date != "" %}
+              <span class="date">{{ post.shooting_date }}</span>
+            {% else %}
+              <span class="date">{{ post.date | date: "%Y. %m. %d" }}</span>
+            {% endif %}
+
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.description }}</p>
+
+            <!-- Activity는 하위 유형, 기타는 상위 카테고리 표시 -->
+            <span class="category">
+              {% if post.category == "activity" and post.type and post.type != "" %}
+                {{ post.type }}
+              {% else %}
+                {{ post.category | capitalize }}
+              {% endif %}
+            </span>
+
+          </div>
+        </article>
+      </a>
+    {% endfor %}
+  </section>
+
+  <!-- =========================
+       ARCHIVE INTRO
+  ========================= -->
+  <section class="archive-intro">
+    <h2>
+      삶이 유한한다는 사실을 잊지 않으며 소중한 것들을 남기기
+    </h2>
+    <p>
+      남은 삶 동안에는<br>
+      생각하고, 느끼고, 경험한 것들을 기록하기로 다짐하였다.
+    </p>
+  </section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+{% include footer.html %}
+
+</body>
+</html>

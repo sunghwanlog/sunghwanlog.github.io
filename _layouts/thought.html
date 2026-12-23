@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>{{ page.title }} | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+       홈페이지 공통 디자인
+
+       기본 폰트 및 글씨 색상
+       페이지 제목 및 소개 문구
+       게시글 상단 및 제목
+       게시글 추가 정보
+       게시글 본문 및 인용문
+
+       공통 디자인 변수는
+       common.css에서 관리
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       THOUGHT POST CSS
+       Thoughts 게시글 상세 페이지 디자인
+
+       게시글 상단 및 본문 디자인은
+       common.css의 공통 변수를 참조
+
+       게시글 전체 영역의 최대 너비
+       게시글 제목 영역의 최대 너비
+       본문 텍스트 영역의 최대 너비
+       본문 시작 위치
+       중간 제목 및 소제목
+       본문 내부 이미지
+       개별 여백 및 반응형 배치
+
+       위 개별 디자인 설정은
+       thought-post.css에서 관리
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/thought-post.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       게시글 하단 공통 목록 디자인
+
+       목록 영역의 최대 너비 및 상단 여백
+       카테고리 이름의 글씨 크기 및 굵기
+       게시글 제목 및 작성 날짜의 글씨 크기
+       현재 게시글의 강조 표시
+       게시글 사이의 구분선 및 여백
+       Previous / Next 버튼
+       View all 및 TOP 버튼
+       PC 및 모바일 반응형 디자인
+
+       다른 카테고리와 동일한 디자인 적용
+
+       하단 목록의 디자인을 변경하려면
+       post-list.css에서 공통으로 수정
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       게시글 하단 공통 목록 기능
+
+       현재 게시글이 포함된 목록 표시
+       페이지당 게시물 수에 따른 목록 이동
+       Previous / Next 버튼의 상태 관리
+       카테고리별 탐색 범위 관리
+
+       Thoughts는 하위 카테고리가 없으므로
+       Thoughts 전체 게시물을 탐색 대상으로 사용
+
+       defer 속성을 사용하여
+       HTML 문서 해석 후 JavaScript 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+     홈페이지 상단 공통 헤더
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     ARTICLE
+     게시글 전체 콘텐츠 영역
+
+     게시글 전체 영역의 최대 너비는
+     thought-post.css에서 개별 관리
+
+
+     [게시글 상단 공통 여백]
+
+     PC : 70px
+     모바일 : 45px
+
+     common.css의 공통 변수 참조
+
+     --article-top-margin
+
+     값을 키우면 홈페이지 상단 헤더와
+     게시글 사이의 세로 간격이 넓어짐
+========================= -->
+
+<main class="container">
+
+
+  <article class="article">
+
+
+    <!-- =========================
+         ARTICLE HEADER
+         게시글 상세 페이지 상단
+
+         첫 번째 줄:
+         카테고리 · 게시글 작성 날짜
+
+         두 번째 줄:
+         게시글 제목
+
+
+         [표시 예시]
+
+         THOUGHTS · December 13, 2026
+
+         유한한 삶에 대하여
+
+
+         Thoughts는 별도의 추가 정보가 없으므로
+         제목 아래에 article-extra-meta 영역을
+         생성하지 않음
+
+         Photography 및 Daily와 동일한
+         공통 HTML 구조 및 클래스 이름 사용
+
+         글씨 크기, 굵기, 색상 및 여백은
+         common.css의 공통 변수를 참조
+
+         실제 CSS 속성 적용은
+         thought-post.css에서 관리
+    ========================= -->
+
+    <div class="article-header">
+
+
+      <!-- =========================
+           ARTICLE META
+           카테고리 및 게시글 작성 날짜
+
+           카테고리와 날짜를 하나의 영역으로 묶어
+           게시글 제목 위에 가로 방향으로 배치
+
+
+           [공통 디자인 기준]
+
+           글씨 크기
+           PC : 16px
+           모바일 : 13px
+
+           글씨 굵기 : 400 (Regular)
+           글씨 색상 : #888
+           정렬 방식 : 가운데
+
+           정보 항목 사이의 간격 : 6px
+
+
+           [공통 디자인 변수]
+
+           --article-meta-size
+           --article-meta-weight
+           --text-meta-color
+
+
+           글씨 크기, 굵기 및 색상은
+           common.css에서 공통 관리
+
+           정보 항목 사이의 간격 및
+           Flexbox 배치는 thought-post.css에서 관리
+      ========================= -->
+
+      <div class="article-meta">
+
+
+        <!-- =========================
+             ARTICLE CATEGORY
+             게시글 상단 카테고리
+
+             Thoughts로 고정하여 표시
+
+             CSS의 text-transform 속성을 통해
+             영문 카테고리를 대문자로 표시
+
+             Thoughts → THOUGHTS
+
+             글자 사이 간격 : 1px
+
+             대문자 변환 및 글자 간격은
+             카테고리 이름에만 적용
+
+
+             [공통 디자인 변수]
+
+             --article-category-transform
+             --article-category-letter-spacing
+
+
+             글씨 크기, 굵기 및 색상은
+             상위 article-meta의 설정을 상속
+        ========================= -->
+
+        <span class="article-category">
+          Thoughts
+        </span>
+
+
+        <!-- =========================
+             META SEPARATOR
+             카테고리와 날짜 사이 구분 기호
+
+             표시 기호 : ·
+
+             카테고리 및 작성 날짜와
+             동일한 글씨 크기 및 색상 사용
+
+             aria-hidden="true"를 사용하여
+             화면 읽기 프로그램에서
+             장식용 구분 기호를 읽지 않도록 설정
+        ========================= -->
+
+        <span
+          class="meta-dot"
+          aria-hidden="true"
+        >
+          ·
+        </span>
+
+
+        <!-- =========================
+             ARTICLE DATE
+             게시글 작성 날짜
+
+             Markdown Front Matter의
+             date 항목을 참조
+
+
+             [날짜 표시 형식]
+
+             %B  : 영문 월 이름
+             %-d : 앞에 0이 없는 날짜
+             %Y  : 네 자리 연도
+
+             표시 예시
+
+             September 8, 2026
+             December 13, 2026
+
+
+             다른 카테고리와 동일한 형식 사용
+
+             글씨 크기, 굵기 및 색상은
+             상위 article-meta의 설정을 상속
+
+             날짜에는 카테고리의 대문자 변환 및
+             별도의 글자 간격을 적용하지 않음
+        ========================= -->
+
+        <span class="article-date">
+          {{ page.date | date: "%B %-d, %Y" }}
+        </span>
+
+
+      </div>
+
+
+
+      <!-- =========================
+           ARTICLE TITLE
+           게시글 제목
+
+           Markdown Front Matter의
+           title 항목을 참조
+
+
+           [공통 디자인 기준]
+
+           글씨 크기
+           PC : 34px
+           모바일 : 28px
+
+           글씨 굵기 : 700 (Bold)
+           글씨 색상 : #222
+           줄 높이 : 1.3
+           정렬 방식 : 가운데
+
+
+           [제목 외부 여백]
+
+           PC 상하 : 14px
+           모바일 상하 : 12px
+
+           제목 좌우 여백 : 0
+
+           상하 여백을 키우면
+           제목과 주변 요소 사이의 간격이 넓어짐
+
+
+           [실제 제목 줄 높이]
+
+           PC : 34px × 1.3 = 44.2px
+           모바일 : 28px × 1.3 = 36.4px
+
+           제목이 여러 줄로 표시되는 경우
+           각 줄 사이의 세로 간격에 영향을 줌
+
+
+           [공통 디자인 변수]
+
+           --article-title-size
+           --article-title-weight
+           --article-title-line-height
+           --article-title-margin
+           --article-header-align
+           --text-title-color
+
+
+           common.css의 공통 변수를 참조하여
+           모든 카테고리에서 동일하게 관리
+      ========================= -->
+
+      <h1 class="article-title">
+        {{ page.title }}
+      </h1>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         STORY
+         게시글 본문 및 인용문
+
+         Markdown 파일에 작성한
+         본문 내용을 표시
+
+         Thoughts는 텍스트 중심 카테고리이므로
+         별도의 대표 이미지 영역을 생성하지 않고
+         게시글 제목 다음에 본문을 배치
+
+
+         [본문 공통 디자인]
+
+         글씨 크기
+         PC : 18px
+         모바일 : 15px
+
+         글씨 굵기 : 400 (Regular)
+         글씨 색상 : #444
+
+         기본 폰트 : Pretendard
+
+         줄 높이 : 1.45
+
+
+         [실제 본문 줄 높이]
+
+         PC : 18px × 1.45 = 26.1px
+         모바일 : 15px × 1.45 = 21.75px
+
+         문단 하단 여백 : 19px
+
+         문단 하단 여백을 키우면
+         문단 사이의 세로 간격이 넓어짐
+
+
+         [본문 공통 디자인 변수]
+
+         --story-font-size
+         --story-font-weight
+         --story-line-height
+         --story-paragraph-gap
+         --text-body-color
+
+
+         [인용문 공통 디자인]
+
+         글씨 크기 : 20px
+         글씨 색상 : #666
+         기본 폰트 : Pretendard
+
+         줄 높이 : 1.8
+         실제 줄 높이 : 36px
+
+         상하 외부 여백 : 34px
+         좌우 외부 여백 : 0
+
+         왼쪽 내부 여백 : 22px
+
+         왼쪽 구분선 : 2px solid #ddd
+
+         왼쪽 내부 여백은 구분선과
+         인용문 텍스트 사이의 간격을 의미
+
+
+         [인용문 공통 디자인 변수]
+
+         --story-quote-font-size
+         --story-quote-line-height
+         --story-quote-margin
+         --story-quote-padding-left
+         --story-quote-border
+         --text-description-color
+
+
+         위 공통 디자인 설정은
+         common.css의 변수를 참조
+
+
+         [Thoughts 개별 디자인]
+
+         본문 텍스트 영역의 최대 너비
+         본문 시작 위치
+         본문 중간 제목 및 소제목
+         본문 내부 이미지 크기 및 배치
+         개별 요소의 여백
+
+         위 개별 디자인 설정은
+         thought-post.css에서 관리
+    ========================= -->
+
+    <div class="story">
+
+      {{ content }}
+
+    </div>
+
+
+
+    <!-- =========================
+         COMMON POST LIST
+         게시글 하단 공통 탐색 영역
+
+         Front Matter의 category 값을 기준으로
+         동일한 카테고리의 게시물을 불러옴
+
+         category: thoughts
+
+         Thoughts는 별도의 하위 카테고리가
+         존재하지 않으므로 접근 경로와 관계없이
+         Thoughts 전체 게시물을 탐색 대상으로 사용
+
+
+         [목록 구성]
+
+         1. Thoughts 카테고리 이름
+         2. View all 링크
+         3. 게시글 제목
+         4. 게시글 작성 날짜
+         5. Previous / Next 버튼
+         6. TOP 버튼
+
+
+         [목록 표시 방식]
+
+         최신 게시물부터 내림차순으로 정렬
+
+         페이지당 게시물 수 : 5개
+
+         현재 읽고 있는 게시물이 포함된
+         목록 페이지를 처음에 표시
+
+         현재 게시글은 글씨 굵기로 강조
+
+         게시글 작성 날짜 표시 형식
+         : 2026. 12. 13.
+
+         View all 이동 주소
+         : /thoughts.html
+
+         Previous / Next 버튼은
+         개별 게시글이 아닌 목록 페이지를 이동
+
+         TOP 버튼을 누르면 페이지 최상단으로 이동
+
+
+         [관련 파일]
+
+         HTML 구조
+         : _includes/post-list.html
+
+         글씨 크기, 굵기, 색상, 너비 및 여백
+         : assets/css/post-list.css
+
+         목록 이동 및 현재 게시글 표시 기능
+         : assets/js/post-list.js
+
+
+         [설정 변경]
+
+         페이지당 게시물 수는
+         post-list.html에서 관리
+
+         하단 목록의 디자인을 변경하려면
+         post-list.css의 공통 디자인 변수 수정
+
+         본문과 하단 게시물 목록 사이의 간격도
+         post-list.css에서 공통으로 관리
+
+         변경된 설정은 공통 목록을 사용하는
+         다른 카테고리에도 동일하게 적용
+
+
+         기존 공통 게시물 목록 기능 유지
+    ========================= -->
+
+    {% include post-list.html %}
+
+
+  </article>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+     홈페이지 하단 공통 영역
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

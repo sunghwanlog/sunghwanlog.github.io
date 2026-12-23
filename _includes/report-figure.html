@@ -1,0 +1,29 @@
+<!-- =========================
+     REPORT FIGURE
+     연간 운동 보고서의 SVG 한 페이지를 표시합니다.
+
+     사용 예:
+     number="02", alt="Total Runs"
+
+     Markdown Front Matter의 report_svg_dir에서
+     SVG 파일 폴더를 지정합니다.
+     number는 파일명과 동일한 두 자리 숫자를 사용합니다.
+     이미지를 클릭하면 원본 SVG를 새 탭에서 볼 수 있습니다.
+========================= -->
+{% assign report_figure_url = page.report_svg_dir | append: '/page-' | append: include.number | append: '.svg' | relative_url %}
+
+<p class="report-figure">
+  <a
+    href="{{ report_figure_url | escape }}"
+    target="_blank"
+    rel="noopener"
+    aria-label="{{ include.alt | escape }} — 원본 SVG 새 탭에서 보기"
+  >
+    <img
+      src="{{ report_figure_url | escape }}"
+      alt="{{ include.alt | escape }}"
+      loading="lazy"
+      decoding="async"
+    >
+  </a>
+</p>

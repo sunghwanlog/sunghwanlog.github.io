@@ -1,0 +1,171 @@
+---
+permalink: /photography.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Photography | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       PHOTOGRAPHY CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/photography.css' | relative_url }}"
+  >
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- =========================
+       PAGE HEADER
+  ========================= -->
+
+  <section class="page-header">
+
+    <h1>
+      Photography
+    </h1>
+
+    <p>
+      Moments through my viewfinder, captured on film
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       GALLERY
+  ========================= -->
+
+  <section class="gallery">
+
+
+    {% assign photo_posts = site.posts
+      | where: "category", "photography" %}
+
+
+    {% for post in photo_posts %}
+
+
+      <a
+        class="photo-link"
+        href="{{ post.url | relative_url }}"
+      >
+
+
+        <article class="photo-card">
+
+
+          <img
+            src="{{ post.image | relative_url }}"
+            alt="{{ post.title }}"
+          >
+
+
+          <div class="photo-content">
+
+
+            {% if post.shooting_date
+              and post.shooting_date != "" %}
+
+              <span class="photo-date">
+                {{ post.shooting_date }}
+              </span>
+
+            {% endif %}
+
+
+
+            <h2>
+              {{ post.title }}
+            </h2>
+
+
+
+            <p>
+              {{ post.description }}
+            </p>
+
+
+          </div>
+
+
+        </article>
+
+
+      </a>
+
+
+    {% endfor %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

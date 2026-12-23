@@ -1,0 +1,8 @@
+title: "SH's Archive"
+url: "https://sunghwanlog.github.io"
+baseurl: ""
+
+timezone: Asia/Seoul
+
+include:
+  - _pages

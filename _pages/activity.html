@@ -1,0 +1,610 @@
+---
+permalink: /activity.html
+---
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Activity | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+       홈페이지 공통 디자인
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+       홈페이지 공통 헤더 디자인
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       ACTIVITY CSS
+       운동 게시물 목록 페이지 디자인
+
+       날짜, 제목, 장소, 운동 기록,
+       대표 이미지 및 GPS 동영상 관리
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/activity.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       ACTIVITY VIDEO JAVASCRIPT
+       GPS 동영상 마우스 오버 재생
+
+       기본 상태 : 정지 화면
+       마우스 진입 : 동영상 한 번 재생
+       재생 완료 : 마지막 프레임에서 정지
+       마우스 이탈 : 정지 및 처음으로 복귀
+
+       모바일에서는 정지 화면 유지
+
+       Running 목록 페이지와 동일한
+       JavaScript 파일을 공통으로 사용
+
+       defer 속성을 사용하여
+       HTML 문서 분석 완료 후 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/activity-video.js' | relative_url }}"
+    defer
+  ></script>
+
+  <!-- =========================
+       ACTIVITY PDF PREVIEW
+       PDF 첫 페이지 대표 이미지 자동 렌더링
+       Running 목록과 동일한 모듈 사용
+  ========================= -->
+
+  <script
+    type="module"
+    src="{{ '/assets/js/activity-pdf-preview.js' | relative_url }}"
+  ></script>
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+  <!-- =========================
+       ACTIVITY HEADER
+  ========================= -->
+
+  <section class="activity-header">
+
+    <h1>
+      Activity
+    </h1>
+
+    <p class="activity-intro">
+      Records of runs and hike
+    </p>
+
+  </section>
+
+
+
+  <!-- =========================
+       ACTIVITY LIST
+
+       Activity 카테고리에 속하는
+       전체 운동 게시물을 표시
+
+       Running 및 Hiking 모두 포함
+  ========================= -->
+
+  <section class="activity-list">
+
+
+    {% assign activity_posts = site.posts
+      | where: "category", "activity" %}
+
+
+    {% if activity_posts.size > 0 %}
+
+
+      {% for post in activity_posts %}
+
+
+        <!-- =========================
+             ACTIVITY POST LINK
+
+             카드 전체가 개별 게시글로 이동
+
+             ?from=activity 값을 추가하여
+             Activity 전체 목록에서 접근했음을
+             게시물 상세 페이지에 전달
+
+             상세 페이지의 하단 공통 목록에서
+             Running과 Hiking 게시물을 모두 표시
+
+             하단 목록에서 다른 게시물로 이동해도
+             Activity 전체 탐색 범위를 유지
+
+             접근 경로 처리 : post-list.js
+        ========================= -->
+
+        <a
+          class="activity-link"
+          href="{{ post.url | relative_url }}?from=activity"
+        >
+
+
+    {% assign activity_type = post.type | downcase %}
+
+  <article class="activity-post{% if activity_type == 'summary' or post.layout == 'summary' %} is-summary{% endif %}">
+
+
+
+            <!-- =========================
+                 DATE
+                 게시글 작성 날짜
+
+                 activity-day
+                 : 일자 표시
+
+                 activity-month
+                 : 영문 월 및 연도 표시
+            ========================= -->
+
+            <div class="activity-date">
+
+              <span class="activity-day">
+                {{ post.date | date: "%d" }}
+              </span>
+
+              <span class="activity-month">
+                {{ post.date | date: "%b %Y" }}
+              </span>
+
+            </div>
+
+
+
+            <!-- =========================
+                 ACTIVITY CONTENT
+            ========================= -->
+
+            <div class="activity-content">
+
+
+              <!-- =========================
+                   TYPE / LOCATION
+                   운동 유형 및 운동 장소
+
+                   표시 예시
+
+                   Running · Busan, Korea
+                   Hiking · Geumjeongsan
+
+                   운동 유형과 장소가 모두 있는
+                   경우에만 구분 기호 표시
+              ========================= -->
+
+              {% if post.type != blank
+                or post.location != blank %}
+
+            <div class="activity-location">
+
+              {% if post.type == "Summary" or post.layout == "summary" %}
+
+               SUMMARY
+
+               {% if post.report_type and post.report_type != "" %}
+
+               · {{ post.report_type }}
+
+             {% endif %}
+
+          {% else %}
+
+             {{ post.type }}
+
+             {% if post.location and post.location != "" %}
+
+               · {{ post.location }}
+
+             {% endif %}
+
+          {% endif %}
+
+        </div>
+
+              {% endif %}
+
+
+
+              <!-- TITLE
+                   게시글 제목 -->
+
+              <h2 class="activity-title">
+                {{ post.title }}
+              </h2>
+
+
+
+              <!-- =========================
+                   ACTIVITY STATS
+                   운동 기록 표시
+
+                   Running : Distance / Time / Pace / Heart Rate
+                   Hiking  : Distance / Time / Elevation / Heart Rate
+                   기타    : Distance / Time / Pace / Elevation
+
+                   빈 기록은 항목 이름까지 생략
+                   수치 및 항목 이름 디자인은 activity.css에서 관리
+              ========================= -->
+
+              {% assign distance = post.distance | default: "" | strip %}
+              {% assign duration = post.duration | default: "" | strip %}
+              {% assign third_stat_value = post.pace | default: "" | strip %}
+              {% assign third_stat_label = "Pace" %}
+              {% assign fourth_stat_value = post.heart_rate | default: "" | strip %}
+              {% assign fourth_stat_label = "Heart Rate" %}
+
+              {% if post.type == "Hiking" %}
+                {% assign third_stat_value = post.elevation | default: "" | strip %}
+                {% assign third_stat_label = "Elevation" %}
+              {% elsif post.type != "Running" %}
+                {% assign fourth_stat_value = post.elevation | default: "" | strip %}
+                {% assign fourth_stat_label = "Elevation" %}
+              {% endif %}
+
+              {% if distance != "" or duration != "" or third_stat_value != "" or fourth_stat_value != "" %}
+
+                <div class="activity-stats">
+
+                  {% if distance != "" %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ distance }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Distance
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                  {% if duration != "" %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ duration }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        Time
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                  {% if third_stat_value != "" %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ third_stat_value }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        {{ third_stat_label }}
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+
+                  {% if fourth_stat_value != "" %}
+
+                    <div class="activity-stat">
+
+                      <span class="activity-stat-value">
+                        {{ fourth_stat_value }}
+                      </span>
+
+                      <span class="activity-stat-label">
+                        {{ fourth_stat_label }}
+                      </span>
+
+                    </div>
+
+                  {% endif %}
+
+                </div>
+
+              {% endif %}
+
+
+
+              <!-- =========================
+                   DESCRIPTION
+                   게시글 소개 문구
+              ========================= -->
+
+              {% if post.description != blank %}
+
+                <p class="activity-description">
+                  {{ post.description }}
+                </p>
+
+              {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =========================
+                 SELECT ACTIVITY MEDIA
+                 Running 및 Hiking 공통 대표 미디어 선택
+
+                 1. GPS 동영상 (gps_video)
+                 2. GPS 이미지 (gps_image)
+                 3. 일반 대표 이미지 (image)
+                 4. PDF 첫 페이지 (pdf)
+                 5. 운동 유형별 대체 문구
+
+                 게시물마다 변수를 초기화하여
+                 이전 게시물의 정보가 남지 않도록 설정
+            ========================= -->
+
+            {% assign activity_pdf = post.pdf | default: "" | strip %}
+            {% assign activity_video = post.gps_video | default: "" | strip %}
+            {% assign gps_image = post.gps_image | default: "" | strip %}
+            {% assign regular_image = post.image | default: "" | strip %}
+            {% assign activity_image = nil %}
+            {% assign image_is_gps = false %}
+
+            {% if gps_image != "" %}
+              {% assign activity_image = gps_image %}
+              {% assign image_is_gps = true %}
+            {% elsif regular_image != "" %}
+              {% assign activity_image = regular_image %}
+            {% endif %}
+
+
+
+            <!-- =========================
+                 ACTIVITY MEDIA
+                 대표 미디어 표시
+
+                 기존 이미지 영역을 그대로 사용
+
+                 이미지 및 영상의 크기와 모서리 둥글기는
+                 activity.css의 최신 설정을 따름
+
+                 실제 크기 및 배치 설정은
+                 activity.css에서 관리
+            ========================= -->
+
+            {% if activity_video != "" %}
+
+
+              <!-- =========================
+                   GPS VIDEO
+                   Running 및 Hiking GPS 동영상 미리보기
+
+                   autoplay 미사용
+                   : 기본 자동 재생 방지
+
+                   muted
+                   : 동영상 음소거
+
+                   loop 미사용
+                   : 한 번 재생 후 마지막 프레임에서 정지
+
+                   playsinline
+                   : 모바일 전체 화면 전환 방지
+
+                   preload="metadata"
+                   : 초기 동영상 로딩 최소화
+
+                   poster
+                   : 대표 이미지가 있는 경우
+                     재생 전 정지 화면으로 사용
+
+                   controls 미사용
+                   : 재생 컨트롤 표시하지 않음
+
+                   마우스 오버 재생 및 초기화는
+                   activity-video.js에서 관리
+
+                   Running 목록 페이지와 동일한
+                   CSS 클래스 및 재생 기능 사용
+              ========================= -->
+
+              <div class="activity-image is-video">
+
+                <video
+                  class="activity-preview-video"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label="{{ post.title | escape }} GPS 동영상 미리보기"
+                  {% if activity_image %}
+                    poster="{{ activity_image | relative_url }}"
+                  {% endif %}
+                >
+
+                  <source
+                    src="{{ activity_video | relative_url }}"
+                    type="video/mp4"
+                  >
+
+                </video>
+
+              </div>
+
+
+
+            <!-- =========================
+                 ACTIVITY IMAGE
+                 기존 GPS 및 일반 대표 이미지
+
+                 동영상이 없는 운동 게시물에 적용
+
+                 기존 이미지 디자인 유지
+            ========================= -->
+
+            {% elsif activity_image %}
+
+
+              <div class="activity-image">
+
+                <img
+                  src="{{ activity_image | relative_url }}"
+                  alt="{{ post.title | escape }}{% if image_is_gps %} GPS 기록{% endif %}"
+                >
+
+              </div>
+
+
+
+            <!-- PDF 첫 페이지: 기존 이미지 영역과 동일한 배치 -->
+            {% elsif activity_pdf != "" %}
+
+              <div class="activity-image"
+                   data-pdf-preview="{{ activity_pdf | relative_url | escape }}">
+                <img
+                  alt="{{ post.title | escape }} PDF 첫 페이지"
+                  style="object-fit: contain; background: #fff;"
+                  hidden
+                >
+                <span class="pdf-preview-status">PDF REPORT</span>
+              </div>
+
+            <!-- =========================
+                 EMPTY MEDIA
+
+                 동영상, 이미지 및 PDF가 모두 없는 경우
+                 운동 유형에 따라 대체 문구 표시
+
+                 Running : GPS RECORD
+                 Hiking  : HIKING
+                 기타    : ACTIVITY
+            ========================= -->
+
+            {% else %}
+
+
+              <div class="activity-image-empty">
+
+
+                {% if post.type == "Running" %}
+
+                  GPS RECORD
+
+
+                {% elsif post.type == "Hiking" %}
+
+                  HIKING
+
+
+                {% else %}
+
+                  ACTIVITY
+
+
+                {% endif %}
+
+
+              </div>
+
+
+            {% endif %}
+
+
+          </article>
+
+
+        </a>
+
+
+      {% endfor %}
+
+
+
+    {% else %}
+
+
+      <div class="empty-activity">
+
+        아직 작성된 Activity 기록이 없습니다.
+
+      </div>
+
+
+    {% endif %}
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>

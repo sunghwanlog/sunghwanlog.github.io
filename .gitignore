@@ -1,0 +1,35 @@
+# Jekyll
+/_site/
+/.sass-cache/
+/.jekyll-cache/
+/.jekyll-metadata
+
+# Ruby / Bundler
+/.bundle/
+/vendor/bundle/
+
+# Operating System
+Thumbs.db
+.DS_Store
+
+# Videos - Cloudflare R2
+/videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.m4v
+
+# Images - Cloudflare R2
+/images/*
+
+# Fixed website images - GitHub Pages
+!/images/hero.jpg
+!/images/about.jpg
+
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/

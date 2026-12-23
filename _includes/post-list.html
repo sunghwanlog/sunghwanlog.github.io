@@ -1,0 +1,418 @@
+
+<!-- =========================
+     POST LIST
+     게시물 상세 페이지 하단 공통 탐색 영역
+
+     Photography, Daily, Activity,
+     Reflections, Thoughts, Moments에서 공통 사용
+
+     1. 현재 카테고리의 게시물 목록
+     2. 현재 읽고 있는 게시물 강조
+     3. 게시물 제목 및 작성 날짜
+     4. 카테고리 전체 게시물 보기
+     5. 이전 및 다음 목록 이동
+     6. 페이지 최상단 이동
+     7. 접근 경로에 따른 하위 카테고리 구분
+
+     Activity 하위 카테고리
+     - Running
+     - Hiking
+     - Summary
+
+     Reflections 하위 카테고리
+     - Films
+     - Books
+     - Papers
+
+     상위 카테고리에서 접근한 경우
+     해당 카테고리의 전체 게시물을 표시
+
+     하위 카테고리에서 접근한 경우
+     해당 유형의 게시물만 표시
+
+     접근 경로 정보가 없는 경우
+     일반 게시물은 상위 카테고리 전체 표시
+     Summary 보고서는 Summary 목록 표시
+
+     디자인 설정 : post-list.css
+     목록 이동 및 필터링 기능 : post-list.js
+========================= -->
+
+
+<!-- =========================
+     CATEGORY SETTINGS
+     카테고리 및 게시물 목록 설정
+========================= -->
+
+
+<!-- 현재 게시물의 상위 카테고리
+
+     Markdown 파일의 Front Matter에
+     입력된 category 값을 사용
+
+     예:
+     photography
+     daily
+     activity
+     reflections
+     thoughts
+     moments
+-->
+
+{% assign list_category = page.category %}
+
+
+<!-- 상위 카테고리의 기본 표시 이름
+
+     첫 번째 글자를 대문자로 변환
+
+     activity → Activity
+     reflections → Reflections
+
+     하위 카테고리에서 접근한 경우에는
+     JavaScript에서 표시 이름을 변경
+-->
+
+{% assign list_title =
+  list_category | capitalize %}
+
+
+<!-- 상위 카테고리의 기본 이동 주소
+
+     예:
+     /activity.html
+     /reflections.html
+
+     하위 카테고리에서 접근한 경우에는
+     JavaScript에서 View all 이동 주소를 변경
+-->
+
+{% assign list_url =
+  list_category | prepend: "/" | append: ".html" %}
+
+
+<!-- 현재 상위 카테고리에 속하는 게시물만 선택
+
+     Activity의 경우 Running, Hiking, Summary를
+     모두 포함하여 목록을 생성
+
+     Reflections의 경우 Film, Book, Paper를
+     모두 포함하여 목록을 생성
+
+     접근 경로에 따른 하위 카테고리 필터링은
+     JavaScript에서 별도로 처리
+-->
+
+{% assign category_posts = site.posts
+  | where: "category", list_category %}
+
+
+<!-- 게시물을 작성 날짜 기준 최신순으로 정렬 -->
+
+{% assign category_posts = category_posts
+  | sort: "date" | reverse %}
+
+
+<!-- 한 페이지에 표시할 게시물 수
+
+     현재 : 5개
+
+     10개씩 표시하려면 5를 10으로 변경
+
+     하위 카테고리 필터링을 적용한 후에도
+     동일한 페이지당 게시물 수를 사용
+-->
+
+{% assign posts_per_page = 5 %}
+
+
+
+{% if category_posts.size > 0 %}
+
+
+  <!-- =========================
+       POST LIST CONTAINER
+       공통 게시물 목록 전체 영역
+
+       data-page-size
+       : 한 페이지에 표시할 게시물 수
+
+       data-category
+       : 현재 게시물의 상위 카테고리
+
+       data-category-title
+       : 상위 카테고리의 기본 표시 이름
+
+       data-category-url
+       : 상위 카테고리의 기본 이동 주소
+
+       위의 정보는 JavaScript에서
+       접근 경로 확인, 목록 필터링,
+       카테고리 이름 및 이동 주소 변경에 사용
+  ========================= -->
+
+  <nav
+    class="post-list"
+    aria-label="{{ list_title | escape }} posts"
+    data-page-size="{{ posts_per_page }}"
+    data-category="{{ list_category | escape }}"
+    data-category-title="{{ list_title | escape }}"
+    data-category-url="{{ list_url | relative_url | escape }}"
+  >
+
+
+    <!-- =========================
+         POST LIST HEADER
+         카테고리 이름 및 전체 글 보기
+    ========================= -->
+
+    <div class="post-list-header">
+
+
+      <!-- 카테고리 이름
+
+           기본적으로 상위 카테고리 이름을 표시
+
+           Activity 접근 : Activity
+           Running 접근  : Running
+           Hiking 접근   : Hiking
+           Summary 접근  : Summary
+
+           Reflections 접근 : Reflections
+           Films 접근       : Films
+           Books 접근       : Books
+           Papers 접근      : Papers
+
+           접근 경로에 따른 이름 변경은
+           JavaScript에서 처리
+      -->
+
+      <h2 class="post-list-heading">
+
+        {{ list_title }}
+
+      </h2>
+
+
+      <!-- 해당 카테고리 전체 게시물 보기
+
+           기본적으로 상위 카테고리로 이동
+
+           하위 카테고리에서 접근한 경우
+           해당 하위 카테고리로 이동하도록
+           JavaScript에서 href 값을 변경
+      -->
+
+      <a
+        class="post-list-view-all"
+        href="{{ list_url | relative_url }}"
+      >
+
+        View all
+
+      </a>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         POST LIST ITEMS
+         카테고리 게시물 목록
+
+         상위 카테고리의 전체 게시물을 생성한 후
+         JavaScript에서 접근 경로에 따라
+         표시할 게시물을 선택
+    ========================= -->
+
+    <ul class="post-list-items">
+
+
+      {% for list_post in category_posts %}
+
+
+        <!-- 현재 읽고 있는 게시물에는
+             is-current 클래스 추가
+
+             data-post-type 속성에는
+             각 게시물의 type 값을 저장
+
+             Activity 게시물
+             Running / Hiking / Summary
+
+             Reflections 게시물
+             Film / Book / Paper
+
+             type 값이 없는 게시물은
+             빈 문자열을 사용
+
+             JavaScript에서 이 정보를 이용하여
+             하위 카테고리별 게시물을 구분
+        -->
+
+        <li
+          class="post-list-item{% if list_post.url == page.url %} is-current{% endif %}"
+          data-post-type="{{ list_post.type | default: '' | escape }}"
+        >
+
+
+          <!-- 게시물 제목
+
+               현재 읽고 있는 게시물에는
+               aria-current="page" 속성 추가
+
+               기본 링크는 게시물 상세 페이지 주소
+
+               하위 카테고리에서 접근한 경우
+               다른 게시물로 이동하더라도
+               동일한 탐색 범위를 유지할 수 있도록
+               JavaScript에서 접근 경로 정보를 추가
+          -->
+
+          <a
+            class="post-list-title"
+            href="{{ list_post.url | relative_url }}"
+            {% if list_post.url == page.url %}
+              aria-current="page"
+            {% endif %}
+          >
+
+            {{ list_post.title | escape }}
+
+          </a>
+
+
+          <!-- 게시물 작성 날짜
+
+               촬영 날짜가 아닌 작성 날짜 사용
+
+               표시 형식 : 2026. 09. 08.
+
+               글씨 크기, 색상 및 정렬은
+               post-list.css에서 공통 관리
+          -->
+
+          <time
+            class="post-list-date"
+            datetime="{{ list_post.date | date: '%Y-%m-%d' }}"
+          >
+
+            {{ list_post.date | date: "%Y. %m. %d." }}
+
+          </time>
+
+
+        </li>
+
+
+      {% endfor %}
+
+
+    </ul>
+
+
+
+    <!-- =========================
+         POST LIST FOOTER
+         목록 이동 및 페이지 최상단 이동
+    ========================= -->
+
+    <div class="post-list-footer">
+
+
+      <!-- =========================
+           PAGINATION
+           이전 및 다음 목록 이동
+
+           게시물 자체를 이동하는 것이 아니라
+           하단 목록을 페이지 단위로 전환
+
+           기본적으로 5개씩 표시
+
+           하위 카테고리에서 접근한 경우
+           해당 유형의 게시물 수를 기준으로
+           전체 목록 페이지 수를 계산
+
+           현재 읽고 있는 게시물이 포함된
+           목록 페이지부터 자동으로 표시
+
+           JavaScript에서 버튼 활성화 및
+           비활성화 상태를 자동으로 관리
+      ========================= -->
+
+      <div class="post-list-pagination" hidden>
+
+
+        <!-- 이전 목록
+
+             첫 번째 목록 페이지에서는 비활성화
+        -->
+
+        <button
+          class="post-list-prev"
+          type="button"
+          aria-label="Previous page of posts"
+          disabled
+        >
+
+          <span aria-hidden="true">‹</span>
+
+          Previous
+
+        </button>
+
+
+        <!-- 다음 목록
+
+             마지막 목록 페이지에서는 비활성화
+        -->
+
+        <button
+          class="post-list-next"
+          type="button"
+          aria-label="Next page of posts"
+          disabled
+        >
+
+          Next
+
+          <span aria-hidden="true">›</span>
+
+        </button>
+
+
+      </div>
+
+
+
+      <!-- =========================
+           BACK TO TOP
+           페이지 최상단 이동
+
+           현재 게시물의 최상단으로 이동
+
+           글씨 크기, 굵기, 색상 및 정렬은
+           post-list.css에서 공통 관리
+      ========================= -->
+
+      <a
+        class="post-list-top"
+        href="#"
+        aria-label="Back to top"
+      >
+
+        <span aria-hidden="true">▲</span>
+
+        TOP
+
+      </a>
+
+
+    </div>
+
+
+  </nav>
+
+
+{% endif %}

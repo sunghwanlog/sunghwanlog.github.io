@@ -1,0 +1,1 @@
+# Fixed site images are served by GitHub Pages.

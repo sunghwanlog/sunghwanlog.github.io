@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | escape }} | SH's Archive</title>
+
+  <!-- 기존 Activity 상세 페이지의 글꼴과 공통 디자인 유지 -->
+  <link rel="stylesheet" href="{{ '/assets/css/common.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/activity-post.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/post-list.css' | relative_url }}">
+
+  <!-- Summary 전용 스타일: 반드시 공통 스타일 뒤에서 불러오기 -->
+  <link rel="stylesheet" href="{{ '/assets/css/summary-post.css' | relative_url }}">
+
+  <!-- 공통 하단 게시물 목록: Summary도 동일한 JS로 관리 -->
+  <script src="{{ '/assets/js/post-list.js' | relative_url }}" defer></script>
+</head>
+<body id="top">
+
+{% include header.html %}
+
+<main class="container">
+
+  <article class="article summary-post">
+
+    <!-- 게시글 제목 및 날짜: 기존 Activity 스타일 -->
+    <div class="article-header">
+      <div class="article-meta">
+        <span class="article-category">Summary</span>
+        <span class="meta-dot">·</span>
+        <time class="article-date" datetime="{{ page.date | date_to_xmlschema }}">
+          {{ page.date | date: "%B %d, %Y" }}
+        </time>
+      </div>
+
+      <h1 class="article-title">{{ page.title | escape }}</h1>
+    </div>
+
+    <!-- 보고서 표지: image 값이 있고 cover가 false가 아닌 경우 -->
+    {% if page.image != blank and page.cover != false %}
+      <div class="activity-hero summary-cover">
+        <a href="{{ page.image | relative_url | escape }}"
+          target="_blank" rel="noopener">
+          <img src="{{ page.image | relative_url | escape }}"
+            alt="{{ page.title | escape }} — 보고서 표지">
+        </a>
+      </div>
+    {% endif %}
+
+    <!-- SVG와 본문을 정렬하는 Summary 전용 본문 -->
+    <div class="story">
+      {{ content }}
+    </div>
+
+    <!-- 기존 목록과 동일한 디자인, Summary/Activity 탐색 범위 지원 -->
+    {% include post-list.html %}
+
+  </article>
+
+</main>
+
+{% include footer.html %}
+
+</body>
+</html>

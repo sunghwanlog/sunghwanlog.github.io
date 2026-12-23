@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>{{ page.title }} | SH's Archive</title>
+
+
+  <!-- =========================
+       COMMON CSS
+       홈페이지 공통 디자인
+
+       기본 폰트 및 글씨 색상
+       페이지 제목 및 소개 문구
+       게시글 상단 및 제목
+       게시글 추가 정보
+       게시글 본문 및 인용문
+
+       공통 디자인 변수는
+       common.css에서 관리
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/common.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON HEADER CSS
+       상단 공통 헤더 디자인
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/header.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       REFLECTION POST CSS
+       Reflections 게시글 상세 페이지 디자인
+
+       게시글 상단 및 본문 디자인은
+       common.css의 공통 변수를 참조
+
+       게시글 전체 너비, 본문 너비,
+       대표 이미지, 본문 내부 이미지,
+       소제목 및 개별 여백 등은
+       reflection-post.css에서 관리
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/reflection-post.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST CSS
+       게시글 하단 공통 목록 디자인
+
+       목록 제목 및 게시글 글씨 크기
+       현재 게시글의 강조 표시
+       작성 날짜 및 구분선
+       목록 이동 버튼 및 TOP 버튼
+       PC 및 모바일 반응형 디자인
+
+       다른 카테고리와 동일한 디자인 적용
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/post-list.css' | relative_url }}"
+  >
+
+
+  <!-- =========================
+       COMMON POST LIST JAVASCRIPT
+       게시글 하단 공통 목록 기능
+
+       접근 경로에 따른 게시물 목록 구분
+       현재 게시글이 포함된 목록 표시
+       페이지당 게시물 수에 따른 목록 이동
+       이전 및 다음 목록 버튼 상태 관리
+       게시물 이동 시 탐색 범위 유지
+
+       defer 속성을 사용하여
+       HTML 문서 해석 후 JavaScript 실행
+  ========================= -->
+
+  <script
+    src="{{ '/assets/js/post-list.js' | relative_url }}"
+    defer
+  ></script>
+
+</head>
+
+
+
+<body>
+
+
+<!-- =========================
+     COMMON HEADER
+     홈페이지 공통 상단 메뉴
+========================= -->
+
+{% include header.html %}
+
+
+
+<!-- =========================
+     REFLECTION TYPE
+     게시글 상단 카테고리 이름 설정
+
+     Front Matter의 type 값을 기준으로
+     게시글 상단에 표시할 카테고리 이름 결정
+
+     Film  : Films
+     Book  : Books
+     Paper : Papers
+
+     별도의 유형이 지정되지 않은 경우
+     기본값인 Reflections 표시
+
+     게시글 하단 목록의 카테고리 이름과
+     탐색 범위는 접근 경로를 기준으로
+     post-list.js에서 별도로 관리
+
+     기존 게시글 유형 구분 기능 유지
+========================= -->
+
+{% assign reflection_category = "Reflections" %}
+
+
+
+<!-- FILMS -->
+
+{% if page.type == "Film" %}
+
+  {% assign reflection_category = "Films" %}
+
+
+
+<!-- BOOKS -->
+
+{% elsif page.type == "Book" %}
+
+  {% assign reflection_category = "Books" %}
+
+
+
+<!-- PAPERS -->
+
+{% elsif page.type == "Paper" %}
+
+  {% assign reflection_category = "Papers" %}
+
+
+{% endif %}
+
+
+
+<!-- =========================
+     ARTICLE
+     게시글 전체 콘텐츠 영역
+========================= -->
+
+<main class="container">
+
+
+  <article class="article">
+
+
+    <!-- =========================
+         ARTICLE HEADER
+         게시글 상세 페이지 상단
+
+         첫 번째 줄:
+         카테고리 · 게시글 작성 날짜
+
+         두 번째 줄:
+         게시글 제목
+
+         세 번째 줄:
+         감독 / 저자 / 연구자
+         (선택적 추가 정보)
+
+
+         [표시 예시]
+
+         FILMS · December 13, 2026
+
+         인터스텔라
+
+         Christopher Nolan
+
+
+         Photography, Daily, Activity와
+         동일한 공통 HTML 구조 및 클래스 사용
+
+         글씨 크기, 굵기, 색상 및 여백은
+         common.css의 공통 변수를 참조
+
+         실제 CSS 속성 적용은
+         reflection-post.css에서 관리
+    ========================= -->
+
+    <header class="article-header">
+
+
+      <!-- =========================
+           ARTICLE META
+           카테고리 및 게시글 작성 날짜
+
+           카테고리와 날짜를 하나의 영역으로 묶어
+           게시글 제목 위에 가로 방향으로 배치
+
+
+           [공통 디자인 기준]
+
+           글씨 크기
+           PC : 16px
+           모바일 : 13px
+
+           글씨 굵기 : 400 (Regular)
+           글씨 색상 : #888
+           정렬 방식 : 가운데
+
+
+           common.css의 공통 변수 참조
+
+           카테고리, 구분 기호 및 날짜 사이의
+           간격은 reflection-post.css에서 관리
+      ========================= -->
+
+      <div class="article-meta">
+
+
+        <!-- =========================
+             ARTICLE CATEGORY
+             게시글 상단 카테고리
+
+             reflection_category 변수 참조
+
+             Films       → FILMS
+             Books       → BOOKS
+             Papers      → PAPERS
+             Reflections → REFLECTIONS
+
+             CSS의 text-transform 속성을 통해
+             영문 카테고리를 대문자로 표시
+
+             글자 사이 간격 : 1px
+
+             대문자 변환 및 글자 간격은
+             카테고리 이름에만 적용
+        ========================= -->
+
+        <span class="article-category">
+          {{ reflection_category }}
+        </span>
+
+
+        <!-- =========================
+             META SEPARATOR
+             카테고리와 날짜 사이 구분 기호
+
+             표시 기호 : ·
+
+             카테고리 및 작성 날짜와
+             동일한 글씨 크기 및 색상 사용
+
+             aria-hidden="true"를 사용하여
+             화면 읽기 프로그램에서
+             장식용 구분 기호를 읽지 않도록 설정
+        ========================= -->
+
+        <span
+          class="meta-dot"
+          aria-hidden="true"
+        >
+          ·
+        </span>
+
+
+        <!-- =========================
+             ARTICLE DATE
+             게시글 작성 날짜
+
+             Markdown Front Matter의
+             date 항목을 참조
+
+             작품의 개봉일, 출판일 또는
+             논문 발표일이 아닌 게시글 작성 날짜
+
+
+             [날짜 표시 형식]
+
+             %B  : 영문 월 이름
+             %-d : 앞에 0이 없는 날짜
+             %Y  : 네 자리 연도
+
+             표시 예시
+             September 8, 2026
+
+
+             다른 카테고리와 동일한 형식 사용
+
+             글씨 크기, 굵기 및 색상은
+             상위 article-meta의 설정을 상속
+        ========================= -->
+
+        <span class="article-date">
+          {{ page.date | date: "%B %-d, %Y" }}
+        </span>
+
+
+      </div>
+
+
+
+      <!-- =========================
+           ARTICLE TITLE
+           게시글 제목
+
+           Markdown Front Matter의
+           title 항목을 참조
+
+
+           [공통 디자인 기준]
+
+           글씨 크기
+           PC : 34px
+           모바일 : 28px
+
+           글씨 굵기 : 700 (Bold)
+           글씨 색상 : #222
+           줄 높이 : 1.3
+           정렬 방식 : 가운데
+
+           제목 상하 여백
+           PC : 14px
+           모바일 : 12px
+
+           제목 좌우 여백 : 0
+
+
+           실제 제목 줄 높이
+
+           PC : 34px × 1.3 = 44.2px
+           모바일 : 28px × 1.3 = 36.4px
+
+
+           common.css의 공통 변수를 참조하여
+           모든 카테고리에서 동일하게 관리
+      ========================= -->
+
+      <h1 class="article-title">
+        {{ page.title }}
+      </h1>
+
+
+
+      <!-- =========================
+           ARTICLE EXTRA META
+           게시글 추가 정보
+
+           Reflections에서는 감독, 저자,
+           연구자 정보를 제목 아래에 표시
+
+           Film  : 감독
+           Book  : 저자
+           Paper : 연구자
+
+           Markdown Front Matter의
+           creator 항목을 참조
+
+
+           [표시 조건]
+
+           creator 항목이 없거나 빈 값이면
+           추가 정보 영역 전체를 생략
+
+           공백만 입력된 경우에도
+           추가 정보 영역을 생성하지 않음
+
+           불필요한 구분 기호나 빈 줄이
+           생성되지 않도록 설정
+
+
+           [중복 정보 제거]
+
+           Film / Book / Paper 유형은
+           게시글 상단 카테고리에 이미 표시되므로
+           제목 아래에 중복하여 표시하지 않음
+
+           Front Matter의 type 항목 및
+           게시글 유형 구분 기능은 그대로 유지
+
+
+           [공통 디자인 기준]
+
+           글씨 크기
+           PC : 16px
+           모바일 : 13px
+
+           글씨 굵기 : 400 (Regular)
+           글씨 색상 : #888
+           정렬 방식 : 가운데
+
+
+           common.css의 공통 변수 참조
+
+           --article-extra-meta-size
+           --article-extra-meta-weight
+           --text-meta-color
+
+           추가 정보 영역의 개별 여백은
+           reflection-post.css에서 관리
+      ========================= -->
+
+      {% assign reflection_creator =
+        page.creator | default: "" | strip %}
+
+
+      {% if reflection_creator != "" %}
+
+
+        <div class="article-extra-meta">
+
+
+          <!-- ARTICLE CREATOR
+               감독 / 저자 / 연구자
+
+               Front Matter에 입력된 이름의
+               대소문자 표기를 그대로 유지
+          -->
+
+          <span class="article-creator">
+            {{ reflection_creator | escape }}
+          </span>
+
+
+        </div>
+
+
+      {% endif %}
+
+
+    </header>
+
+
+
+    <!-- =========================
+         IMAGE
+         게시글 대표 이미지
+
+         Front Matter에 image 값이 존재하는
+         경우에만 대표 이미지 영역 표시
+
+         image 항목이 없거나 빈 값이면
+         대표 이미지 영역 전체를 생략
+
+         이미지 최대 너비, 모서리 둥글기 및
+         상단 여백은 reflection-post.css에서 관리
+
+         기존 대표 이미지 표시 기능 유지
+    ========================= -->
+
+    {% if page.image
+      and page.image != "" %}
+
+
+      <div class="reflection-image">
+
+        <img
+          src="{{ page.image | relative_url }}"
+          alt="{{ page.title | escape }}"
+        >
+
+      </div>
+
+
+    {% endif %}
+
+
+
+    <!-- =========================
+         STORY
+         게시글 본문 및 인용문
+
+         Markdown 파일에 작성한
+         본문 내용을 표시
+
+
+         [본문 공통 디자인]
+
+         글씨 크기
+         PC : 18px
+         모바일 : 15px
+
+         글씨 굵기 : 400 (Regular)
+         글씨 색상 : #444
+
+         줄 높이 : 1.45
+
+         실제 줄 높이
+         PC : 18px × 1.45 = 26.1px
+         모바일 : 15px × 1.45 = 21.75px
+
+         문단 하단 여백 : 19px
+
+
+         [인용문 공통 디자인]
+
+         글씨 크기 : 20px
+         글씨 색상 : #666
+
+         줄 높이 : 1.8
+         실제 줄 높이 : 36px
+
+         상하 외부 여백 : 34px
+         왼쪽 내부 여백 : 22px
+         왼쪽 구분선 : 2px solid #ddd
+
+
+         위 공통 디자인 설정은
+         common.css의 변수를 참조
+
+
+         [Reflections 개별 디자인]
+
+         본문 최대 너비
+         본문 시작 위치
+         중간 제목 및 소제목
+         본문 내부 이미지 크기 및 배치
+
+         위 개별 디자인 설정은
+         reflection-post.css에서 관리
+    ========================= -->
+
+    <div class="story">
+
+      {{ content }}
+
+    </div>
+
+
+
+    <!-- =========================
+         COMMON POST LIST
+         게시글 하단 공통 탐색 영역
+
+
+         [접근 경로에 따른 목록 표시]
+
+         Reflections
+         : Films, Books, Papers 전체 게시물
+
+         Films
+         : Film 유형의 게시물만 표시
+
+         Books
+         : Book 유형의 게시물만 표시
+
+         Papers
+         : Paper 유형의 게시물만 표시
+
+         접근 경로 정보가 없는 경우
+         Reflections 전체 게시물 표시
+
+
+         [게시물 목록 기능]
+
+         현재 읽고 있는 게시물 강조
+         게시물 작성 날짜 표시
+         해당 카테고리 전체 글 보기
+         이전 및 다음 목록 이동
+         페이지 최상단 이동
+
+         페이지당 게시물 수 : 5개
+
+         페이지당 게시물 수는
+         post-list.html에서 관리
+
+
+         [관련 파일]
+
+         HTML 구조 : _includes/post-list.html
+         디자인 설정 : assets/css/post-list.css
+         목록 기능 : assets/js/post-list.js
+
+         본문과 하단 게시물 목록 사이의 간격도
+         post-list.css에서 공통으로 관리
+
+
+         접근 경로별 목록 구분을 위해
+         각 카테고리 목록 페이지의
+         게시물 링크에도 접근 경로 정보 설정 필요
+
+         기존 공통 게시물 목록 기능 유지
+    ========================= -->
+
+    {% include post-list.html %}
+
+
+  </article>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+     홈페이지 공통 최하단 영역
+========================= -->
+
+{% include footer.html %}
+
+
+</body>
+
+</html>
