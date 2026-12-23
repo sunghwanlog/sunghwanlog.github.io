@@ -6,12 +6,12 @@ category: activity
 type: Summary
 report_type: Running
 
-image: /pdfs/activity/running/2026_annual_running_report_web/page-01.svg
+image: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web/page-01.svg
 
 r2_pages: 12
-report_pdf: /pdfs/activity/running/2026_annual_running_report_web/2026_annual_running_report.pdf
+report_pdf: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web/2026_annual_running_report.pdf
 
-report_svg_dir: /pdfs/activity/running/2026_annual_running_report_web
+report_svg_dir: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web
 
 description: "2026년 러닝 기록 및 분석 보고서"
 ---
@@ -52,5 +52,5 @@ description: "2026년 러닝 기록 및 분석 보고서"
 
 <p class="report-links">
   <a href="{{ page.report_pdf | relative_url | escape }}" target="_blank" rel="noopener">Open PDF</a>
-  <a href="{{ page.report_pdf | relative_url | escape }}" download>Download PDF</a>
+  <a href="{{ page.report_pdf | relative_url | escape }}?download=1" download>Download PDF</a>
 </p>
