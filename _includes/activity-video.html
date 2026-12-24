@@ -2,7 +2,7 @@
 {%- assign av_year = page.date | date: "%Y" -%}
 {%- assign av_year = include.year | default: av_year -%}
 {%- assign av_src = "https://sunghwanlog-media.shppppark.workers.dev/activity/" | append: av_kind | append: "/videos/" | append: av_year | append: "/" | append: include.file -%}
-<div class="activity-inline-video" style="width:100%;max-width:600px;margin:28px auto;">
+<div class="activity-inline-video" style="width:100%;margin:28px auto;">
   <video controls playsinline preload="metadata" controlslist="nodownload"
     data-activity-src="{{ av_src | escape }}" src="{{ av_src | escape }}"
     aria-label="{{ page.title | escape }} — {{ include.file | escape }}"
