@@ -17,7 +17,7 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,7 +30,14 @@ jobs:
       - name: Preview eligible media
         run: |
           "$RUNNER_TEMP/mediaenv/bin/python" .github/scripts/sync_media.py
-      - name: Update only public-files.txt
+      - name: Prepare FFmpeg
+        if: vars.MEDIA_SYNC_ENABLED == 'true' && (github.event_name == 'push' || inputs.publish)
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Generate first frames and update public-files.txt
         if: vars.MEDIA_SYNC_ENABLED == 'true' && (github.event_name == 'push' || inputs.publish)
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

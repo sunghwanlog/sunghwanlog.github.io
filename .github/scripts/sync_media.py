@@ -78,7 +78,7 @@ BODY_VIDEO = re.compile(
     r"""(?:\s+year=(["'])([0-9]{4})\3)?\s*-?%\}\s*"""
 )
 
-def collect(root, now):
+def collect(root, now, covers=None):
     posts = root / '_posts'
     if not posts.is_dir() or posts.is_symlink():
         raise ValueError('Missing _posts')
@@ -148,6 +148,10 @@ def collect(root, now):
                 found.update(media({'image':img[1]},p))
         if found and instant(meta.get('date',match[1])) <= now:
             keys.update(found)
+            if covers is not None:
+                video = str(meta.get("gps_video") or "").strip()
+                if video.startswith(HOST):
+                    covers.add(video[len(HOST):])
     # Explicit public assets outside posts, e.g. the home banner.
     static = root / '.github' / 'public-images.txt'
     if static.exists():
@@ -165,11 +169,63 @@ def encode(keys):
         raise ValueError('Worker list limit exceeded')
     return data
 
-def publish(keys, call=subprocess.run):
+def frame_key(key):
+    if not VIDEO.fullmatch(key):
+        raise ValueError("Invalid representative video")
+    return key.replace("/videos/", "/images/first-frame/", 1) + ".webp"
+
+def extract_first_frame(src, out):
+    # Read a local media file only. Do not forward S3 credentials to FFmpeg.
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y",
+                    "-protocol_whitelist", "file", "-format_whitelist", "mov,matroska,webm",
+                    "-i", str(src), "-map", "0:V:0", "-frames:v", "1",
+                    "-vf", "scale='min(960,iw)':'min(1440,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+                    "-an", "-c:v", "libwebp", "-quality", "82", str(out)],
+                   check=True, timeout=90, env={"PATH": os.environ["PATH"]})
+    if not out.is_file() or out.stat().st_size < 20:
+        raise ValueError("No decodable first frame")
+
+def first_frames(covers, folder, account):
+    import json
+    def request(action, key, *args, optional=False):
+        result = subprocess.run(["aws","s3api",action,"--bucket","sunghwanlog",
+            "--key",key,"--endpoint-url",f"https://{account}.r2.cloudflarestorage.com",
+            "--output","json",*args], text=True,capture_output=True)
+        if result.returncode:
+            if optional and "(404)" in result.stderr:
+                return None
+            raise RuntimeError(f"{action} failed: {key} {result.stderr[:250]}")
+        return json.loads(result.stdout or "{}")
+    ready = set()
+    for video in sorted(covers):
+        key = frame_key(video)
+        info = request("head-object",video)
+        tag = info["ETag"].strip('"')
+        current = request("head-object",key,optional=True)
+        if current is not None:
+            previous = current.get("Metadata",{}).get("frame-source-etag")
+            if not previous:
+                raise RuntimeError(f"Unmanaged thumbnail already exists: {key}")
+            if previous == tag:
+                ready.add(key)
+                continue
+        with tempfile.TemporaryDirectory(dir=folder) as tmp:
+            src = Path(tmp)/("video"+Path(video).suffix)
+            out = Path(tmp)/"first.webp"
+            request("get-object",video,"--if-match",info["ETag"],str(src))
+            extract_first_frame(src,out)
+            request("put-object",key,"--body",str(out),"--content-type","image/webp",
+                    "--metadata","frame-source-etag="+tag)
+            print("First frame:",key)
+            ready.add(key)
+    return ready
+
+
+def publish(keys, call=subprocess.run, covers=()):
     account = os.getenv('R2_ACCOUNT_ID','')
     if not re.fullmatch('[a-f0-9]{32}',account) or not all(os.getenv(k) for k in ('AWS_ACCESS_KEY_ID','AWS_SECRET_ACCESS_KEY')):
         raise ValueError('Check the three R2 secrets')
-    data = encode(keys)
+    keys = set(keys)
     def aws(action, key, *extra):
         return call(['aws','s3api',action,'--bucket','sunghwanlog','--key',key,
                      '--endpoint-url',f'https://{account}.r2.cloudflarestorage.com',*extra],
@@ -180,6 +236,9 @@ def publish(keys, call=subprocess.run):
         old = path.read_bytes()
         if any(not (VIDEO.fullmatch(x.strip()) or IMAGE.fullmatch(x.strip()) or REPORT.fullmatch(x.strip())) for x in old.decode('utf-8-sig').splitlines() if x.strip()):
             raise ValueError('Existing list contains unmanaged files. No changes made.')
+        if covers:
+            keys.update(first_frames(covers, Path(folder), account))
+        data = encode(keys)
         if old == data:
             print('Already synced')
             return
@@ -194,11 +253,13 @@ def publish(keys, call=subprocess.run):
         print('R2 list verified')
 
 if __name__=='__main__':
-    keys=collect(Path.cwd(),datetime.now(SEOUL))
+    covers=set()
+    keys=collect(Path.cwd(),datetime.now(SEOUL),covers)
+    print("Representative videos:",len(covers))
     print('Eligible videos:',sum(bool(VIDEO.fullmatch(k)) for k in keys))
     print('Eligible images:',sum(bool(IMAGE.fullmatch(k)) for k in keys))
     print(encode(keys).decode())
     if sys.argv[1:]==['--publish']:
-        publish(keys)
+        publish(keys,covers=covers)
     else:
         print('Preview only. R2 unchanged.')

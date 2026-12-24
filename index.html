@@ -17,8 +17,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
 
-  <!-- 홈페이지 전용 GPS 영상 중간 프레임 설정 -->
-  <script defer src="{{ '/assets/js/home-video.js' | relative_url }}"></script>
+  
 
 
 </head>
@@ -108,10 +107,9 @@
 
           {% if card_video != "" %}
             <div class="card-video-frame">
-          {% endif %}
-
-          <!-- 대표 이미지 또는 대체 배경 -->
-          {% if card_image != "" %}
+              {% include first-frame.html video=card_video title=post.title css="card-image-real" fallback=card_image %}
+            </div>
+          {% elsif card_image != "" %}
             <img class="card-image-real"
                  src="{{ card_image | relative_url }}"
                  alt="{{ post.title | escape }}">
@@ -127,16 +125,6 @@
             {% else %}
               <div class="card-placeholder placeholder-default"></div>
             {% endif %}
-          {% endif %}
-
-          <!-- GPS 영상: 자동 재생 없이 중간 프레임만 표시 -->
-          {% if card_video != "" %}
-              <video class="card-image-real home-video-preview"
-                     muted playsinline preload="metadata"
-                     aria-hidden="true">
-                <source src="{{ card_video | relative_url }}" type="video/mp4">
-              </video>
-            </div>
           {% endif %}
 
           <!-- =========================

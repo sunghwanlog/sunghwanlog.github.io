@@ -53,25 +53,7 @@ permalink: /running.html
   >
 
 
-  <!-- =========================
-       ACTIVITY VIDEO JAVASCRIPT
-       GPS 동영상 마우스 오버 재생
-
-       기본 상태 : 정지 화면
-       마우스 진입 : 동영상 한 번 재생
-       재생 완료 : 마지막 프레임에서 정지
-       마우스 이탈 : 정지 및 처음으로 복귀
-
-       모바일에서는 정지 화면 유지
-
-       defer 속성을 사용하여
-       HTML 문서 분석 완료 후 실행
-  ========================= -->
-
-  <script
-    src="{{ '/assets/js/activity-video.js' | relative_url }}"
-    defer
-  ></script>
+  
 
 
 </head>
@@ -302,7 +284,7 @@ permalink: /running.html
                       </span>
 
                       <span class="activity-stat-label">
-                        Distance
+                        TOTAL DIST
                       </span>
 
                     </div>
@@ -328,7 +310,7 @@ permalink: /running.html
                       </span>
 
                       <span class="activity-stat-label">
-                        Time
+                        TOTAL TIME
                       </span>
 
                     </div>
@@ -354,7 +336,7 @@ permalink: /running.html
                       </span>
 
                       <span class="activity-stat-label">
-                        Pace
+                        AVG PACE
                       </span>
 
                     </div>
@@ -486,68 +468,9 @@ permalink: /running.html
             ========================= -->
 
             {% if activity_video != "" %}
-
-
-              <!-- =========================
-                   GPS VIDEO
-                   GPS 동영상 미리보기
-
-                   autoplay 미사용
-                   : 기본 자동 재생 방지
-
-                   muted
-                   : 동영상 음소거
-
-                   loop 미사용
-                   : 한 번 재생 후 마지막 프레임에서 정지
-
-                   playsinline
-                   : 모바일 전체 화면 전환 방지
-
-                   preload="metadata"
-                   : 초기 동영상 로딩 최소화
-
-                   poster
-                   : 대표 이미지가 있으면
-                     재생 전 정지 화면으로 사용
-
-                   controls 미사용
-                   : 재생 컨트롤 표시하지 않음
-
-                   마우스 오버 재생 및 초기화는
-                   activity-video.js에서 관리
-              ========================= -->
-
               <div class="activity-image is-video">
-
-                <video
-                  class="activity-preview-video"
-                  muted
-                  playsinline
-                  preload="metadata"
-                  aria-label="{{ post.title | escape }} GPS 동영상 미리보기"
-                  {% if activity_image %}
-                    poster="{{ activity_image | relative_url }}"
-                  {% endif %}
-                >
-
-                  <source
-                    src="{{ activity_video | relative_url }}"
-                    type="video/mp4"
-                  >
-
-                </video>
-
+                {% include first-frame.html video=activity_video title=post.title css="activity-preview-video" fallback=activity_image %}
               </div>
-
-
-
-            <!-- =========================
-                 RUNNING IMAGE
-                 기존 GPS 및 일반 대표 이미지
-
-                 동영상이 없는 경우에 표시
-            ========================= -->
 
             {% elsif activity_image %}
 

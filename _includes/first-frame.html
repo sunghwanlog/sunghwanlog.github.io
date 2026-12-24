@@ -1,0 +1,11 @@
+{% assign ff_host = "https://sunghwanlog-media.shppppark.workers.dev/" %}
+{% assign ff_prefix = include.video | slice: 0, 48 %}
+{% assign ff_url = include.fallback %}
+{% if ff_prefix == ff_host and include.video contains '/videos/' %}
+  {% assign ff_url = include.video | replace_first: '/videos/', '/images/first-frame/' | append: '.webp' %}
+{% endif %}
+{% if ff_url and ff_url != "" %}
+  <img class="{{ include.css }}" src="{{ ff_url | relative_url | escape }}" alt="{{ include.title | escape }}" loading="lazy" decoding="async">
+{% else %}
+  <span>GPS VIDEO</span>
+{% endif %}
