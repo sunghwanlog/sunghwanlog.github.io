@@ -134,9 +134,35 @@
   }
 }
 
+/* 대제목의 기존 시작점에서 단계별로 들여쓰기 */
+.article.summary-post {
+  --heading-start: max(0px, calc(var(--summary-text-inset, 5%) - 1.25%));
+  --heading-step: 16px;
+}
+
 .summary-post .story > h2 {
-  margin-inline-start: max(
-    0px,
-    calc(var(--summary-text-inset, 5%) - 1.25%)
-  );
+  margin-inline-start: var(--heading-start);
+}
+
+.summary-post .story > h3 {
+  margin-inline-start: calc(var(--heading-start) + var(--heading-step));
+}
+
+.summary-post .story > h4 {
+  margin-inline-start: calc(var(--heading-start) + 2 * var(--heading-step));
+  margin-block: 28px 12px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-title-color, #222);
+}
+
+@media (max-width: 650px) {
+  .article.summary-post {
+    --heading-step: 8px;
+  }
+  .summary-post .story > h4 {
+    font-size: 18px;
+    margin-block: 24px 10px;
+  }
 }
