@@ -72,6 +72,12 @@ def instant(value):
         d = datetime.fromisoformat(str(value).strip())
     return d if d.tzinfo else d.replace(tzinfo=SEOUL)
 
+# One standalone Liquid include per line. Keep paths in sync with activity-video.html.
+BODY_VIDEO = re.compile(
+    r""" {0,3}\{%-?\s*include\s+activity-video\.html\s+file=(["'])([^"']+)\1"""
+    r"""(?:\s+year=(["'])([0-9]{4})\3)?\s*-?%\}\s*"""
+)
+
 def collect(root, now):
     posts = root / '_posts'
     if not posts.is_dir() or posts.is_symlink():
@@ -104,6 +110,29 @@ def collect(root, now):
         found = set(media(meta,p))
         # Standalone Markdown pictures, as used by Moments. Skip code and comments.
         body = re.sub(r'<!--.*?(?:-->|\Z)', '', '\n'.join(lines[end+1:]), flags=re.S)
+        video_body = re.sub(
+            r'\{%-?\s*(raw|comment)\s*-?%\}.*?(?:\{%-?\s*end\1\s*-?%\}|\Z)',
+            '', body, flags=re.S)
+        video_fence = None
+        for line in video_body.splitlines():
+            if video_fence:
+                if re.fullmatch(r' {0,3}' + re.escape(video_fence[0]) + '{'+str(len(video_fence))+r',}\s*',line):
+                    video_fence = None
+                continue
+            opening = re.match(r' {0,3}(`{3,}|~{3,})',line)
+            if opening:
+                video_fence = opening[1]
+                continue
+            if not re.match(r' {0,3}\{%-?\s*include\s+activity-video\.html\b',line):
+                continue
+            tag = BODY_VIDEO.fullmatch(line)
+            if not tag or meta.get('type') not in ('Running','Hiking'):
+                raise ValueError(f'Check activity-video.html syntax or type in {p}')
+            year = tag[4] or str(instant(meta.get('date',match[1])).astimezone(SEOUL).year)
+            key = f"activity/{meta['type'].lower()}/videos/{year}/{tag[2]}"
+            if not VIDEO.fullmatch(key):
+                raise ValueError(f'Unsupported inline video filename in {p}')
+            found.add(key)
         fence = None
         for line in body.splitlines():
             if fence:

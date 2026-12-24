@@ -511,6 +511,8 @@
     ========================= -->
 
     {% if hero_video %}
+      {% capture inline_marker %}data-activity-src="{{ hero_video | escape }}"{% endcapture %}
+      {% unless content contains inline_marker %}
 
       <div class="activity-hero is-gps is-video">
 
@@ -532,6 +534,7 @@
 
       </div>
 
+      {% endunless %}
     {% elsif hero_image %}
 
 

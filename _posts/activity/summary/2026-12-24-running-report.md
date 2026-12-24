@@ -6,6 +6,7 @@ category: activity
 type: Summary
 report_type: Running
 
+cover: false
 image: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web/page-01.svg
 
 r2_pages: 13
@@ -13,9 +14,29 @@ report_pdf: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/runnin
 
 report_svg_dir: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web
 
-description: "2026년 러닝 기록 및 분석 보고서"
+description: "2026년 8월 - 11월의 기록"
 ---
+
+Analysis period: 2026.08.30 - 2026.11.30 \| Updated monthly
+{: .report-period}
+
+- Total Runs **53**
+- Total Distance **215.5 km**
+- Total Duration **27.9 h**
+- Weighted Pace **7:45 min/km**
+{: .report-metrics}
+
+**Report Contents**
+{: .report-toc-label}
+
+- [1. Running Volume](#running-volume)
+- [2. Training Intensity & Load](#training-load)
+- [3. Running Performance](#running-performance)
+- [4. Running Dynamics](#running-dynamics)
+{: .report-toc}
+
 ## 1. Running Volume
+{:#running-volume}
 
 ### 1.1. Total Runs
 
@@ -34,6 +55,7 @@ description: "2026년 러닝 기록 및 분석 보고서"
 {% include report-figure.html number="04" alt="Total Duration" %}
 
 ## 2. Training Intensity & Load
+{:#training-load}
 
 ### 2.1. Total HRR-based TRIMP
 
@@ -50,6 +72,7 @@ description: "2026년 러닝 기록 및 분석 보고서"
 {% include report-figure.html number="07" alt="Heart Rate Zone Distribution" %}
 
 ## 3. Running Performance
+{:#running-performance}
 
 ### 3.1. Heart Rate Distribution
 
@@ -60,6 +83,7 @@ description: "2026년 러닝 기록 및 분석 보고서"
 {% include report-figure.html number="09" alt="Average Pace" %}
 
 ## 4. Running Dynamics
+{:#running-dynamics}
 
 ### 4.1. Cadence
 
