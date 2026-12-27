@@ -1,0 +1,146 @@
+---
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | SH's Archive</title>
+  {% assign styles = "common,header," | append: page.group | append: ",category-pages" | split: "," %}
+  {% for sheet in styles %}
+    <link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}">
+  {% endfor %}
+  <script defer src="{{ '/assets/js/category-pages.js' | relative_url }}"></script>
+</head>
+<body>
+{% include header.html %}
+{% assign group = page.group %}
+{% assign card = page.card %}
+{% assign entries = site.posts | where: "category", group %}
+{% if page.kind %}
+  {% assign entries = entries | where: "type", page.kind %}
+{% endif %}
+<main class="container">
+  <section class="{{ group }}-header">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="{{ group }}-intro">{{ page.intro | escape }}</p>
+  </section>
+  {% if group == 'activity' %}
+    <nav id="activity-years" class="archive-nav" aria-label="게시 연도" hidden></nav>
+  {% endif %}
+  <section class="{{ group }}-list" id="category-results" tabindex="-1"
+    {% if page.key == 'activity' %}data-pin-reports{% endif %}>
+    {% for post in entries %}
+      {% assign kind = post.type | downcase %}
+      {% assign summary = false %}
+      {% if kind == 'summary' or post.layout == 'summary' %}{% assign summary = true %}{% endif %}
+      {% assign link = post.url | relative_url %}
+      {% if group == 'activity' or group == 'reflections' %}
+        {% assign link = link | append: '?from=' | append: page.key %}
+      {% endif %}
+      {% assign image = post.image | default: '' | strip %}
+      {% unless group == 'daily' %}
+        <a class="{{ card }}-link" href="{{ link | escape }}" data-category-entry
+          {% if group == 'activity' %}data-year="{{ post.date | date: '%Y' }}"{% endif %}
+          {% if summary %}data-report="{{ post.report_type | default: "" | strip | downcase | escape }}"{% endif %}>
+      {% endunless %}
+      <article class="{{ card }}-post{% if kind == 'running' %} is-running{% endif %}{% if summary %} is-summary{% endif %}"
+        {% if group == 'daily' %}data-category-entry{% endif %}>
+        <div class="{{ card }}-date">
+          <span class="{{ card }}-day">{{ post.date | date: "%d" }}</span>
+          <span class="{{ card }}-month">{{ post.date | date: "%b %Y" }}</span>
+        </div>
+        <div class="{{ card }}-content">
+          {% case group %}
+          {% when 'activity' %}
+            {% if summary %}
+              {% if page.key == 'summary' and post.location and post.location != "" %}<div class="activity-location">{{ post.location }}</div>{% endif %}
+              <div class="activity-location">SUMMARY{% if post.report_type and post.report_type != "" %} · {{ post.report_type }}{% endif %}</div>
+            {% elsif page.key == 'activity' %}
+              <div class="activity-location">{{ post.type }}{% if post.location and post.location != "" %} · {{ post.location }}{% endif %}</div>
+            {% elsif post.location and post.location != "" %}
+              <div class="activity-location">{{ post.location }}</div>
+            {% endif %}
+          {% when 'reflections' %}
+            <div class="reflection-meta">
+              {% if post.type and post.type != "" %}<span>{{ post.type }}</span>{% endif %}
+              {% if post.creator and post.creator != "" %}
+                {% if post.type and post.type != "" %}<span class="reflection-dot"> · </span>{% endif %}
+                <span>{{ post.creator }}</span>
+              {% endif %}
+            </div>
+          {% when 'moments' %}
+            {% if post.location and post.location != "" %}<div class="moment-location">{{ post.location }}</div>{% endif %}
+          {% else %}
+            {% if image != '' %}
+              {% if group == 'daily' %}<a href="{{ link }}" aria-label="{{ post.title | escape }}">{% endif %}
+              <img class="category-thumb" loading="lazy" src="{{ image | relative_url | escape }}" alt="">
+              {% if group == 'daily' %}</a>{% endif %}
+            {% endif %}
+          {% endcase %}
+          {% if group == 'daily' %}<a href="{{ link }}">{% endif %}
+          <h2{% if group == 'activity' %} class="activity-title"{% endif %}>{{ post.title | escape }}</h2>
+          {% if group == 'daily' %}</a>{% endif %}
+
+          {% if group == 'activity' and summary == false %}
+            {% if kind == 'running' %}
+              {% assign fields = 'distance,duration,pace,heart_rate' | split: ',' %}
+              {% assign labels = 'TOTAL DIST,TOTAL TIME,AVG PACE,AVG HR' | split: ',' %}
+            {% elsif kind == 'hiking' %}
+              {% assign fields = 'distance,duration,elevation,heart_rate' | split: ',' %}
+              {% assign labels = 'DIST,TIME,ELEV,HR' | split: ',' %}
+            {% else %}
+              {% assign fields = 'distance,duration,pace,elevation' | split: ',' %}
+              {% assign labels = 'Distance,Time,Pace,Elevation' | split: ',' %}
+            {% endif %}
+            {% capture stats %}
+              {% for field in fields %}
+                {% assign value = post[field] | default: '' | strip %}
+                {% if value != '' %}
+                  <div class="activity-stat">
+                    <span class="activity-stat-value">{{ value | escape }}</span>
+                    <span class="activity-stat-label">{{ labels[forloop.index0] }}</span>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endcapture %}
+            {% assign stats = stats | strip %}
+            {% if stats != '' %}<div class="activity-stats">{{ stats }}</div>{% endif %}
+          {% endif %}
+          {% if post.description and post.description != "" %}<p class="{{ card }}-description">{{ post.description }}</p>{% endif %}
+          {% if group == 'daily' %}<span class="daily-category">Daily</span>{% endif %}
+        </div>
+
+        {% unless group == 'daily' or group == 'thoughts' %}
+          {% assign video = '' %}
+          {% if group == 'activity' and image == '' %}
+            {% assign video = post.gps_video | default: '' | strip %}
+            {% assign image = post.gps_image | default: '' | strip %}
+          {% endif %}
+          {% if video != '' %}
+            <div class="activity-image is-video">
+              {% include first-frame.html video=video title=post.title css="activity-preview-video" fallback=image %}
+            </div>
+          {% elsif image != '' %}
+            <div class="{{ card }}-image">
+              <img loading="lazy" src="{{ image | relative_url | escape }}" alt="{{ post.title | escape }}">
+            </div>
+          {% elsif group == 'activity' and post.pdf and post.pdf != "" %}
+            <div class="activity-image">PDF REPORT</div>
+          {% else %}
+            <div class="{{ card }}-image-empty">
+              {% if page.key == 'activity' and kind == 'hiking' %}HIKING{% elsif kind == 'running' or kind == 'hiking' %}GPS RECORD{% else %}{{ page.kind | default: card | upcase }}{% endif %}
+            </div>
+          {% endif %}
+        {% endunless %}
+      </article>
+      {% unless group == 'daily' %}</a>{% endunless %}
+    {% else %}
+      <div class="empty-{{ group }}">아직 작성된 {{ page.title }} 기록이 없습니다.</div>
+    {% endfor %}
+  </section>
+  <nav id="category-pages" class="archive-nav" aria-label="목록 페이지" hidden></nav>
+</main>
+{% include footer.html %}
+</body>
+</html>

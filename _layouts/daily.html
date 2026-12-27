@@ -301,40 +301,7 @@
 
 
 
-    <!-- =========================
-         OPTIONAL DAILY IMAGE
-         선택적 대표 사진
-
-         게시물의 Front Matter에
-         image 정보가 입력된 경우에만
-         대표 사진 영역을 생성
-
-         image 항목이 없거나 빈 값이면
-         대표 사진 영역 전체를 생략
-
-         사진이 없는 일상 기록도
-         작성할 수 있도록 기존 조건문 유지
-
-         사진 너비, 최대 높이, 모서리 둥글기
-         및 상단 여백은 daily-post.css에서
-         개별적으로 관리
-    ========================= -->
-
-    {% if page.image
-      and page.image != "" %}
-
-
-      <div class="daily-image">
-
-        <img
-          src="{{ page.image | relative_url }}"
-          alt="{{ page.title }}"
-        >
-
-      </div>
-
-
-    {% endif %}
+    <!-- image는 목록 전용 -->
 
 
 

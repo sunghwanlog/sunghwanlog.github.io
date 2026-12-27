@@ -38,16 +38,7 @@
       <h1 class="article-title">{{ page.title | escape }}</h1>
     </div>
 
-    <!-- 보고서 표지: image 값이 있고 cover가 false가 아닌 경우 -->
-    {% if page.image != blank and page.cover != false %}
-      <div class="activity-hero summary-cover">
-        <a href="{{ page.image | relative_url | escape }}"
-          target="_blank" rel="noopener">
-          <img src="{{ page.image | relative_url | escape }}"
-            alt="{{ page.title | escape }} — 보고서 표지">
-        </a>
-      </div>
-    {% endif %}
+    <!-- image는 목록 전용 -->
 
     <!-- SVG와 본문을 정렬하는 Summary 전용 본문 -->
     <div class="story">

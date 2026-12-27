@@ -14,7 +14,7 @@ report_pdf: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/runnin
 
 report_svg_dir: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web
 
-description: "26년 8월부터 11월까지의 기록"
+description: "26년 8월부터 11월까지의 러닝 기록을 요약. 12월 기록은 27년 1월에 업데이트 될 예정."
 ---
 
 Analysis period: 2026.08.30 - 2026.11.30 \| Updated monthly

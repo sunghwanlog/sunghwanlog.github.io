@@ -498,48 +498,7 @@
 
 
 
-    <!-- =========================
-         HERO IMAGE
-         게시글 상단 대표 이미지
-
-         Front Matter의 image 값 사용
-
-         대표 이미지가 있는 경우에만 표시
-
-         대표 이미지가 없는 경우
-         이미지 영역 자체를 생성하지 않음
-
-
-         [Moments 개별 이미지 디자인]
-
-         이미지 영역의 최대 너비
-         이미지의 가로세로 비율
-         이미지 모서리 둥글기
-         제목 영역과 이미지 사이의 여백
-         PC 및 모바일 이미지 크기
-
-
-         위 디자인 설정은
-         moment-post.css에서 개별 관리
-
-         alt 속성에는 게시글 제목을 사용
-
-         기존 대표 이미지 표시 구조 유지
-    ========================= -->
-
-    {% if page.image
-      and page.image != "" %}
-
-      <div class="moment-hero">
-
-        <img
-          src="{{ page.image | relative_url }}"
-          alt="{{ page.title }}"
-        >
-
-      </div>
-
-    {% endif %}
+    <!-- image는 목록 전용 -->
 
 
 

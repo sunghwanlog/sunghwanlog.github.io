@@ -160,73 +160,19 @@
 
 
 
-<!-- =========================
-     ACTIVITY HERO MEDIA
-     대표 이미지 및 GPS 동영상 선택
-
-     Running 및 Hiking 공통 표시 우선순위
-
-     1. GPS 동영상 (gps_video)
-     2. GPS 경로 이미지
-     3. 일반 대표 이미지
-
-     기타 운동 유형의 우선순위
-
-     1. 일반 대표 이미지
-     2. GPS 경로 이미지
-
-     hero_is_gps 변수는 GPS 이미지에
-     별도의 디자인을 적용하기 위해 사용
-
-     동영상과 이미지가 모두 없으면
-     대표 미디어 영역 전체를 생략
-
-     기존 대표 이미지 선택 기능 유지
-========================= -->
-
+<!-- 본문에는 GPS 미디어만 자동 표시 -->
 {% assign hero_video = nil %}
 {% assign hero_image = nil %}
 {% assign hero_is_gps = false %}
-
-
-
 {% if page.type == "Running" or page.type == "Hiking" %}
-
-
   {% assign activity_video = page.gps_video | default: "" | strip %}
-
   {% if activity_video != "" %}
-
     {% assign hero_video = activity_video %}
-
-  {% elsif page.gps_image and page.gps_image != "" %}
-
-    {% assign hero_image = page.gps_image %}
-    {% assign hero_is_gps = true %}
-
-  {% elsif page.image and page.image != "" %}
-
-    {% assign hero_image = page.image %}
-
   {% endif %}
-
-
-
-{% else %}
-
-
-  {% if page.image and page.image != "" %}
-
-    {% assign hero_image = page.image %}
-
-  {% elsif page.gps_image and page.gps_image != "" %}
-
-    {% assign hero_image = page.gps_image %}
-    {% assign hero_is_gps = true %}
-
-  {% endif %}
-
-
+{% endif %}
+{% if hero_video == nil and page.gps_image and page.gps_image != "" %}
+  {% assign hero_image = page.gps_image %}
+  {% assign hero_is_gps = true %}
 {% endif %}
 
 

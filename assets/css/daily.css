@@ -318,20 +318,19 @@
 /* 날짜 숫자 (일)
    예: 08, 11, 25 */
 
+.daily-day,
+.daily-month {
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
 .daily-day {
 
   /* 날짜 숫자를 독립적인 줄에 표시 */
   display: block;
 
 
-  /* 숫자 표시 영역은 기존 Georgia 폰트 유지
-
-     일반 텍스트 : Pretendard
-     날짜 숫자   : Georgia
-  */
-  font-family:
-    Georgia,
-    serif;
+  /* 날짜와 월·연도는 아래 공통 글꼴 설정을 사용합니다. */
 
 
   /* 날짜 숫자 크기: PC 30px / 모바일 25px

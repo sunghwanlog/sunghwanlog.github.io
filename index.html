@@ -96,7 +96,7 @@
           {% assign card_video = "" %}
           {% assign card_pdf = "" %}
           {% assign card_image = post.image | default: "" | strip %}
-          {% if post.category == "activity" %}
+          {% if post.category == "activity" and card_image == "" %}
             {% assign card_video = post.gps_video | default: "" | strip %}
             {% assign card_pdf = post.pdf | default: "" | strip %}
             {% assign gps_image = post.gps_image | default: "" | strip %}

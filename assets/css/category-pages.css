@@ -1,0 +1,49 @@
+
+#activity-years, #category-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 90px;
+}
+#activity-years { margin: 28px auto 20px; column-gap: 24px; }
+#category-pages { margin: 24px auto 0; }
+#activity-years[hidden], #category-pages[hidden],
+#category-results [data-category-entry][hidden] { display: none; }
+#activity-years:not([hidden]) + #category-results { margin-top: 0; }
+#category-results article.archive-last, #category-results .archive-last > article { border-bottom: 1px solid #eee; }
+.archive-nav button {
+  appearance: none;
+  padding: 0 4px;
+  min-height: 40px;
+  min-width: 32px;
+  font: inherit;
+  color: #666;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.archive-nav button[aria-current], .archive-nav button:enabled:hover {
+  color: #222;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.archive-nav button[aria-current] { font-weight: 600; }
+.archive-nav button:disabled { color: #aaa; cursor: default; }
+@media (max-width: 650px) {
+  #activity-years, #category-pages { font-size: 14px; gap: 2px 5px; }
+  #activity-years { column-gap: 14px; margin: 18px auto 12px; }
+}
+
+#category-results { scroll-margin-top: 90px; }
+#category-results .category-thumb {
+  float: right;
+  width: min(32%, 180px);
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin: 0 0 8px 16px;
+}

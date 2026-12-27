@@ -230,6 +230,10 @@
 
 
       {% for list_post in category_posts %}
+        {% assign is_current_post = false %}
+        {% if page.path != blank and list_post.path == page.path %}
+          {% assign is_current_post = true %}
+        {% endif %}
 
 
         <!-- 현재 읽고 있는 게시물에는
@@ -252,7 +256,7 @@
         -->
 
         <li
-          class="post-list-item{% if list_post.url == page.url %} is-current{% endif %}"
+          class="post-list-item{% if is_current_post %} is-current{% endif %}"
           data-post-type="{{ list_post.type | default: '' | escape }}"
         >
 
@@ -273,7 +277,7 @@
           <a
             class="post-list-title"
             href="{{ list_post.url | relative_url }}"
-            {% if list_post.url == page.url %}
+            {% if is_current_post %}
               aria-current="page"
             {% endif %}
           >

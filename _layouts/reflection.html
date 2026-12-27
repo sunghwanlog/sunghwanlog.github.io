@@ -460,37 +460,7 @@
 
 
 
-    <!-- =========================
-         IMAGE
-         게시글 대표 이미지
-
-         Front Matter에 image 값이 존재하는
-         경우에만 대표 이미지 영역 표시
-
-         image 항목이 없거나 빈 값이면
-         대표 이미지 영역 전체를 생략
-
-         이미지 최대 너비, 모서리 둥글기 및
-         상단 여백은 reflection-post.css에서 관리
-
-         기존 대표 이미지 표시 기능 유지
-    ========================= -->
-
-    {% if page.image
-      and page.image != "" %}
-
-
-      <div class="reflection-image">
-
-        <img
-          src="{{ page.image | relative_url }}"
-          alt="{{ page.title | escape }}"
-        >
-
-      </div>
-
-
-    {% endif %}
+    <!-- image는 목록 전용 -->
 
 
 

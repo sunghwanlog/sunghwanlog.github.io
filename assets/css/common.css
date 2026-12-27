@@ -1,3 +1,26 @@
+/* ==========================================================
+   게시글 공통 설정 | Photography · Activity · Moments · Reflections · Daily · Thoughts
+   숫자를 수정할 때는 아래 설정만 변경합니다. 목록과 홈 카드는 제외됩니다.
+   기본 제목, 행간, 문단 간격은 기존 :root 설정을 그대로 참조합니다.
+   ========================================================== */
+.article {
+  --post-width: 760px;           /* 사진, 영상, 본문 최대 너비 */
+  --post-font-size: 19.5px;     /* PC 본문 */
+  --post-mobile-size: 16.5px;    /* 모바일 본문 */
+  --post-align: justify;        /* 양쪽 정렬. 왼쪽 정렬은 left */
+  --post-radius: 0px;           /* 사진과 영상의 모서리 */
+  --post-credit-size: 15px;     /* 출처 글자 크기 */
+  --post-credit-top: 11px;       /* 대표 사진과 출처 사이 */
+  --post-credit-bottom: 40px;   /* 출처와 다음 문단 사이 */
+  --post-text-size: var(--post-font-size);
+}
+
+@media (max-width: 650px) {
+  .article {
+    --post-text-size: var(--post-mobile-size);
+  }
+}
+
 /* =========================
    COMMON STYLES
 
@@ -646,7 +669,7 @@
      게시글 제목보다 작은 크기로 표시하여
      부가 정보임을 시각적으로 표현
   */
-  --article-meta-size: 16px;
+  --article-meta-size: 17px;
 
 
   /* 게시글 상단 카테고리 및 날짜 글씨 굵기
@@ -811,7 +834,7 @@
      필요할 경우 상단 기본 정보와
      독립적으로 크기를 조정할 수 있음
   */
-  --article-extra-meta-size: 16px;
+  --article-extra-meta-size: 17px;
 
 
   /* 게시글 추가 정보 글씨 굵기
@@ -950,19 +973,9 @@
   --story-quote-font-size: 20px;
 
 
-  /* 인용문 줄 높이
-
-     글씨 크기의 1.8배
-
-     PC : 20px × 1.8 = 36px
-     모바일 : 20px × 1.8 = 36px
-
-     일반 본문보다 넓은 줄 간격 적용
-
-     값이 클수록 여러 줄의 인용문이
-     더 넓은 간격으로 표시됨
-  */
-  --story-quote-line-height: 1.8;
+  /* 인용문 굵기와 줄간격 */
+  --story-quote-font-weight: 500;
+  --story-quote-line-height: 1.4;
 
 
   /* 인용문 상하 외부 여백
@@ -1340,7 +1353,7 @@ footer {
 
        위 설정은 PC와 동일하게 유지
     */
-    --article-meta-size: 13px;
+    --article-meta-size: 14px;
 
 
 
@@ -1410,7 +1423,7 @@ footer {
        글씨 굵기 및 색상은
        PC와 동일하게 유지
     */
-    --article-extra-meta-size: 13px;
+    --article-extra-meta-size: 14px;
 
 
 
@@ -1457,4 +1470,210 @@ footer {
 
   }
 
+}
+
+/* 게시글 헤더와 본문 */
+body:has(article.article) footer {
+  margin-top: 90px;
+}
+
+.article {
+  max-width: var(--article-max-width);
+  margin: var(--article-top-margin) auto 0;
+}
+
+.article .article-header {
+  text-align: var(--article-header-align);
+}
+
+.article .article-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--text-meta-color, #888);
+  font-size: var(--article-meta-size);
+  font-weight: var(--article-meta-weight);
+}
+
+.article .article-category {
+  text-transform: var(--article-category-transform);
+  letter-spacing: var(--article-category-letter-spacing);
+}
+
+.article .article-date {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.article .article-meta .meta-dot {
+  color: inherit;
+  font-size: inherit;
+  flex-shrink: 0;
+}
+
+.article .article-title {
+  text-align: var(--article-header-align);
+  margin: var(--article-title-margin) 0;
+  color: var(--text-title-color, #222);
+  font-family: inherit;
+  font-size: var(--article-title-size);
+  font-weight: var(--article-title-weight);
+  line-height: var(--article-title-line-height);
+}
+
+
+:where(.article) .story {
+  width: 100%;
+  max-width: var(--story-max-width);
+  margin: 55px auto 0;
+  color: var(--text-body-color, #444);
+  font-size: var(--story-font-size);
+  font-weight: var(--story-font-weight);
+  line-height: var(--story-line-height);
+}
+
+:where(.article) .story p {
+  margin: 0 0 var(--story-paragraph-gap);
+}
+
+.article .story blockquote {
+  margin: var(--story-quote-margin) 0;
+  padding-left: var(--story-quote-padding-left);
+  border-left: var(--story-quote-border);
+  color: var(--text-description-color, #666);
+  font-family: inherit;
+  font-size: var(--story-quote-font-size);
+  font-weight: var(--story-quote-font-weight);
+  line-height: var(--story-quote-line-height);
+}
+
+.article .story blockquote p {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  margin: 0;
+}
+
+.article .story blockquote p + p {
+  margin-top: var(--story-paragraph-gap);
+}
+
+:where(.article:not(:has(.photo-info, .main-photo, .photo-gallery))) .story h2 {
+  margin: 55px 0 22px;
+  color: var(--text-title-color, #222);
+  font-family: inherit;
+  font-size: 25px;
+  line-height: 1.5;
+  font-weight: normal;
+}
+
+:where(.article:not(:has(.photo-info, .main-photo, .photo-gallery))) .story h3 {
+  margin: 45px 0 20px;
+  color: var(--text-title-color, #222);
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: normal;
+}
+
+/* 사진과 영상은 가로세로 비율을 유지합니다. */
+.article > :is(.moment-hero, .reflection-image, .daily-image, .main-photo, .photo-gallery, .activity-hero) img,
+.article .activity-hero.is-video .gps-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--post-radius);
+}
+
+.article:not(.summary-post) {
+  --story-max-width: var(--post-width);
+  --article-image-max-width: var(--post-width);
+}
+
+.article:not(.summary-post) > .story,
+.article:not(.summary-post) > :is(.moment-hero, .reflection-image, .daily-image, .main-photo, .photo-gallery, .activity-hero) {
+  width: 100%;
+  max-width: var(--post-width);
+  margin-inline: auto;
+}
+
+.article:not(.summary-post) > .story {
+  font-size: var(--post-text-size);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* 일반 문단의 마지막 줄과 수동 줄바꿈은 늘리지 않습니다. */
+.article:not(.summary-post) > .story > p:where(:not(.image-source, .caption, .report-links, :has(img))) {
+  text-align: var(--post-align);
+  text-align-last: auto;
+  text-justify: auto;
+}
+
+/* 본문 이미지 */
+.article:not(.summary-post) > .story img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: var(--post-radius);
+  margin-inline: auto;
+}
+
+.article:not(.summary-post) > .story > p:has(img),
+.article:not(.summary-post) > .story > img {
+  max-width: 100%;
+  margin-inline: auto;
+  left: auto;
+  transform: none;
+}
+
+.article:not(.summary-post) > .story > p:has(img),
+.article:not(.summary-post) > .story > p.caption {
+  text-align: center;
+}
+
+/* 출처 문단은 본문과 분리해 사진 바로 아래에 표시합니다. */
+.article:not(.summary-post) > :is(.moment-hero, .reflection-image, .daily-image, .main-photo, .photo-gallery, .activity-hero) + .story:has(> .image-source:first-child) {
+  margin-top: var(--post-credit-top);
+}
+
+.article:not(.summary-post) > .story p.image-source {
+  text-align: center;
+  font-size: var(--post-credit-size);
+  font-weight: 400;
+  color: #888;
+  line-height: 1.5;
+  margin: 0 0 var(--post-credit-bottom);
+}
+
+.article:not(.summary-post) > .story .image-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 본문 영상 */
+.article:not(.summary-post) > .story .activity-inline-video video {
+  /* 기존 include의 인라인 스타일을 덮어씁니다. */
+  border-radius: var(--post-radius) !important;
+}
+
+.article:not(.summary-post) > .activity-hero.is-gps.is-video {
+  max-width: var(--post-width);
+}
+
+/* Summary의 그래프, 목차, 지표, 주석과 PDF 링크는 전용 서식을 유지합니다. */
+.article.summary-post > .story > p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
+  width: min(100%, var(--post-width));
+  max-width: 100%;
+  margin-inline: auto;
+  font-size: var(--post-text-size);
+  text-align: var(--post-align);
+  text-align-last: auto;
+  overflow-wrap: anywhere;
 }

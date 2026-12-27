@@ -281,21 +281,7 @@
 
 
 
-    <!-- =========================
-         PHOTO
-         게시글 사진 표시 영역
-
-         Front Matter에 images 항목이 있으면
-         여러 장의 사진을 갤러리 형태로 표시
-
-         images 항목이 없으면
-         image 항목의 대표 사진 한 장을 표시
-
-         사진 너비, 최대 높이, 모서리 둥글기,
-         사진 사이 간격 및 상단 여백은
-         photo-post.css에서 개별적으로 관리
-    ========================= -->
-
+    <!-- 본문 갤러리는 images만 사용 -->
     {% if page.images %}
 
 
@@ -325,26 +311,6 @@
 
         {% endfor %}
 
-
-      </div>
-
-
-    {% else %}
-
-
-      <!-- =========================
-           SINGLE PHOTO
-           단일 대표 사진
-
-           Front Matter의 image 항목 참조
-      ========================= -->
-
-      <div class="main-photo">
-
-        <img
-          src="{{ page.image | relative_url }}"
-          alt="{{ page.title }}"
-        >
 
       </div>
 

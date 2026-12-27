@@ -649,16 +649,6 @@
 
 .activity-stat-value {
 
-  /* 운동 기록 수치에는 기존 Georgia 폰트 유지
-
-     일반 텍스트와 숫자 표시 영역을
-     시각적으로 구분하기 위한 설정
-  */
-  font-family:
-    Georgia,
-    serif;
-
-
   /* 운동 기록 수치 글씨 크기
 
      값이 클수록 거리, 시간, 페이스 등의
@@ -680,6 +670,14 @@
 }
 
 
+
+/* 모든 활동 카드의 날짜와 러닝·하이킹 운동 수치 */
+.activity-post .activity-day,
+.activity-post .activity-month,
+.activity-post .activity-stat-value {
+  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
 
 /* 운동 기록 항목 이름
    DISTANCE / DURATION / PACE / ELEVATION */
