@@ -47,7 +47,7 @@
         {% if group == 'daily' %}data-category-entry{% endif %}>
         <div class="{{ card }}-date">
           <span class="{{ card }}-day">{{ post.date | date: "%d" }}</span>
-          <span class="{{ card }}-month">{{ post.date | date: "%b %Y" }}</span>
+          <span class="{{ card }}-month"><span class="date-month">{{ post.date | date: "%b" }}</span> <span class="date-year">{{ post.date | date: "%Y" }}</span></span>
         </div>
         <div class="{{ card }}-content">
           {% case group %}

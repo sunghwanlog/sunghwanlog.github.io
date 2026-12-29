@@ -14,7 +14,7 @@ report_pdf: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/runnin
 
 report_svg_dir: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web
 
-description: "요약 기간: 26년 8월 - 11월<br>[ 27년 1월 업데이트 예정 ]"
+description: "26년 8월 - 11월 [ 27년 1월 업데이트 예정 ]"
 ---
 
 <p class="report-links">

@@ -353,8 +353,40 @@ footer {
     padding: 30px;
   }
 
+  .site-header .logo {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
   .section-title h2 {
-    font-size: 23px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .card h3 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .card p,
+  .archive-intro p {
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .card .date {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .card .category {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  footer {
+    font-size: 12px;
+    font-weight: 400;
   }
 
   .hero h1 {
@@ -377,14 +409,14 @@ footer {
   }
 
   .archive-intro h2 {
-    font-size: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
   }
 
-  .archive-intro p {
-    font-size: 17px;
+  .archive-intro p br {
+    display: none;
   }
-
-  .archive-intro p br { display: none; }
 
 }
 

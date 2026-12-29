@@ -149,9 +149,9 @@ def collect(root, now, covers=None):
         if found and instant(meta.get('date',match[1])) <= now:
             keys.update(found)
             if covers is not None:
-                video = str(meta.get("gps_video") or "").strip()
-                if video.startswith(HOST):
-                    covers.add(video[len(HOST):])
+                # Generate posters for every published video, including secondary
+                # activity-video.html embeds that are not the card's gps_video.
+                covers.update(key for key in found if VIDEO.fullmatch(key))
     # Explicit public assets outside posts, e.g. the home banner.
     static = root / '.github' / 'public-images.txt'
     if static.exists():
@@ -255,7 +255,7 @@ def publish(keys, call=subprocess.run, covers=()):
 if __name__=='__main__':
     covers=set()
     keys=collect(Path.cwd(),datetime.now(SEOUL),covers)
-    print("Representative videos:",len(covers))
+    print("Videos requiring first-frame posters:",len(covers))
     print('Eligible videos:',sum(bool(VIDEO.fullmatch(k)) for k in keys))
     print('Eligible images:',sum(bool(IMAGE.fullmatch(k)) for k in keys))
     print(encode(keys).decode())

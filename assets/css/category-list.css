@@ -569,3 +569,131 @@
 }
 
 footer { margin-top: 90px; }
+
+
+/* MOBILE CATEGORY CARDS — shared date, typography and image sizing */
+@media (max-width: 650px) {
+  :is(.activity-post, .moment-post, .reflection-post, .daily-post, .thought-post) {
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 15px;
+    align-items: start;
+    padding: 24px 0;
+  }
+
+  :is(.activity-date, .moment-date, .reflection-date, .daily-date, .thought-date) {
+    padding-top: 0;
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.activity-day, .moment-day, .reflection-day, .daily-day, .thought-day) {
+    font-size: 27px;
+    font-weight: 500;
+  }
+
+  :is(.activity-month, .moment-month, .reflection-month, .daily-month, .thought-month) {
+    margin-top: 0;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: #777;
+  }
+
+  :is(.date-month, .date-year) {
+    display: block;
+  }
+
+  :is(.activity-content, .moment-content, .reflection-content, .daily-content, .thought-content) {
+    align-self: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Match the visible top of the small location/meta text to the day numeral,
+     while keeping the site's common 1.6 line height. */
+  :is(.activity-location, .moment-location, .reflection-meta) {
+    padding-top: 5px;
+    margin: 0 0 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #777;
+    letter-spacing: 0.65px;
+  }
+
+  :is(.activity-content, .moment-content, .reflection-content, .daily-content, .thought-content) h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    font-weight: 650;
+    color: #222;
+  }
+
+  /* Dates and the title align even on cards without a location/creator. */
+  :is(.activity-content, .moment-content, .reflection-content, .daily-content, .thought-content):not(:has(> :is(.activity-location, .moment-location, .reflection-meta))) {
+    padding-top: 2px;
+  }
+
+  .activity-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 8px;
+    margin: 8px 0 9px;
+  }
+
+  .activity-stat {
+    min-width: 0;
+    justify-self: start;
+    width: max-content;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+
+  .activity-stat-value {
+    width: 100%;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.25px;
+    color: #292929;
+    overflow-wrap: anywhere;
+  }
+
+  .activity-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.35px;
+    font-weight: 500;
+    color: #777;
+  }
+
+  :is(.activity-description, .moment-description, .reflection-description, .daily-description, .thought-description) {
+    font-size: 14px;
+    font-weight: 400;
+    color: #555;
+  }
+
+  /* Video thumbnail was 130px tall on mobile; reveal more of the source frame. */
+  .activity-image.is-video {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  :is(.activity-image, .activity-image-empty, .moment-image, .moment-image-empty, .reflection-image, .reflection-image-empty) {
+    margin-top: 0;
+  }
+
+  /* Honor the full original image for regular photographs and report covers. */
+  .activity-post.is-summary .activity-image img {
+    height: auto;
+  }
+}
+
+@media (min-width: 370px) and (max-width: 650px) {
+  /* Three monthly running metrics fit together; four metrics stay in a 2-by-2 grid. */
+  .activity-stats:has(> .activity-stat:nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

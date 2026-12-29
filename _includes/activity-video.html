@@ -2,9 +2,11 @@
 {%- assign av_year = page.date | date: "%Y" -%}
 {%- assign av_year = include.year | default: av_year -%}
 {%- assign av_src = "https://sunghwanlog-media.shppppark.workers.dev/activity/" | append: av_kind | append: "/videos/" | append: av_year | append: "/" | append: include.file -%}
+{%- assign av_poster = av_src | replace_first: '/videos/', '/images/first-frame/' | append: '.webp' -%}
 <div class="activity-inline-video" style="width:100%;margin:28px auto;">
   <video controls playsinline preload="metadata" controlslist="nodownload"
     data-activity-src="{{ av_src | escape }}" src="{{ av_src | escape }}"
+    poster="{{ av_poster | escape }}"
     aria-label="{{ page.title | escape }} — {{ include.file | escape }}"
     style="display:block;width:100%;height:auto;border-radius:10px;">
     <a href="{{ av_src | escape }}">동영상 열기</a>

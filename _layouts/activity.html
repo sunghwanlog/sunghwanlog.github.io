@@ -22,6 +22,14 @@
 {% if hero_video %}
       {% capture inline_marker %}data-activity-src="{{ hero_video | escape }}"{% endcapture %}
       {% unless content contains inline_marker %}
+      {% assign hero_poster = page.gps_image | default: "" | strip %}
+      {% if hero_poster == "" %}
+        {% assign hero_media_host = 'https://sunghwanlog-media.shppppark.workers.dev/' %}
+        {% assign hero_media_prefix = hero_video | slice: 0, 48 %}
+        {% if hero_media_prefix == hero_media_host and hero_video contains '/videos/' %}
+          {% assign hero_poster = hero_video | replace_first: '/videos/', '/images/first-frame/' | append: '.webp' %}
+        {% endif %}
+      {% endif %}
       <div class="activity-hero is-gps is-video">
         <video
           class="gps-video"
@@ -30,8 +38,8 @@
           playsinline
           preload="metadata"
           aria-label="{{ page.title | escape }} GPS 동영상"
-          {% if page.gps_image and page.gps_image != "" %}
-            poster="{{ page.gps_image | relative_url }}"
+          {% if hero_poster != "" %}
+            poster="{{ hero_poster | relative_url | escape }}"
           {% endif %}
         >
           <source src="{{ hero_video | relative_url }}" type="video/mp4">
