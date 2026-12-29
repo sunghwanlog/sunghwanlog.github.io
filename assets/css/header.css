@@ -277,12 +277,29 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
     gap: 0;
     margin-top: 14px;
   }
-  #site-menu .menu-item { border-top: 1px solid #eee; }
+  #site-menu .menu-item { border-top: 1px solid #d5d7da; }
   #site-menu .menu-item > a {
     display: flex;
     align-items: center;
-    min-height: 46px;
+    min-height: 52px;
     font-size: 16px;
+  }
+
+  #site-menu :is(.activity-menu, .reflections-menu) > a {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-top: 9px;
+  }
+  #site-menu .menu-item .reflections-dropdown > a { padding-bottom: 15px; }
+  #site-menu :is(.activity-dropdown, .reflections-dropdown) > a + a::before {
+    content: "";
+    position: absolute;
+    left: -13px;
+    width: 1px;
+    height: 13px;
+    background: #c1c4c8;
+    transform: skewX(-19deg);
+    pointer-events: none;
   }
 
   /* 터치 화면에서는 하위 링크를 상위 항목 아래에 바로 표시 */
@@ -290,9 +307,9 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
     position: static;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 18px;
+    gap: 0 26px;
     width: auto;
-    padding: 0 0 4px 12px;
+    padding: 0 0 0 12px;
     box-shadow: none;
     visibility: visible;
     opacity: 1;
@@ -304,8 +321,10 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
   #site-menu :is(.activity-dropdown, .reflections-dropdown) > a {
     display: flex;
     align-items: center;
+    position: relative;
+    box-sizing: border-box;
     min-height: 44px;
-    padding: 0;
+    padding: 0 0 12px;
     font-size: 14px;
   }
 
@@ -351,7 +370,7 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
     display: block;
     box-sizing: border-box;
     margin: 0;
-    padding: 0 5% max(10px, env(safe-area-inset-bottom));
+    padding: 12px 5% max(10px, env(safe-area-inset-bottom));
     max-height: calc(100vh - var(--menu-top));
     max-height: calc(100dvh - var(--menu-top));
     overflow-y: auto;
