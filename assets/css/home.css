@@ -334,14 +334,27 @@ footer {
 
 @media (max-width: 650px) {
   .container {
-    width: 92%;
+    width: min(92vw, 100%);
+  }
+
+  /* 제목의 행간에 포함된 위쪽 여백을 보정 */
+  .section-title {
+    margin-top: 26px;
+    margin-bottom: 15px;
   }
 
   .hero {
-    height: 330px;
+    /* 기존 사진의 확대 비율을 유지하면서 위쪽 68px, 아래쪽 22px 잘라 표시 */
+    height: 240px;
+    background-size: cover, max(100%, 569px) auto;
+    background-position: center, center 75%;
 
     /* 모바일 대표 이미지 내부의 상하좌우 여백 */
     padding: 30px;
+  }
+
+  .section-title h2 {
+    font-size: 23px;
   }
 
   .hero h1 {
@@ -358,7 +371,20 @@ footer {
 
   .archive-intro {
     padding: 35px 25px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
+
+  .archive-intro h2 {
+    font-size: 20px;
+  }
+
+  .archive-intro p {
+    font-size: 17px;
+  }
+
+  .archive-intro p br { display: none; }
 
 }
 
@@ -382,4 +408,73 @@ footer {
 
 .card-video-frame.is-ready .home-video-preview {
   visibility: visible;
+}
+
+/* Recent Stories */
+@media (min-width: 650.01px) {
+  #recent-stories > .post-link:nth-child(n+4) { display: none; }
+}
+
+@media (max-width: 650px) {
+  #recent-stories .card-image-real,
+  #recent-stories .card-video-frame,
+  #recent-stories .card-placeholder {
+    height: clamp(215px, 60vw, 265px);
+  }
+  #recent-stories .card:hover,
+  #recent-stories .card:hover .card-image-real { transform: none; box-shadow: none; }
+  #recent-stories.carousel {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+  #recent-stories.carousel > .post-link {
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #recent-stories.carousel > .post-link[inert] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .story-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .story-controls button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 40px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: #666;
+  }
+  .story-controls button::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ccc;
+  }
+  .story-controls [aria-current="true"]::before { background: #222; }
+  .story-controls .rotation::before {
+    width: 4px;
+    height: 11px;
+    border-radius: 0;
+    border-inline: 3px solid;
+    box-sizing: content-box;
+    background: none;
+  }
+  .story-controls .rotation.paused::before {
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-right: 0;
+    border-left: 9px solid currentColor;
+  }
 }

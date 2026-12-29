@@ -196,6 +196,18 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* 모바일에서는 스크롤바를 포함한 화면 전체를 기준으로 가운데 정렬 */
+@media (max-width: 650px) {
+  html {
+    scrollbar-gutter: stable both-edges;
+    scrollbar-width: thin;
+  }
+
+  .container {
+    width: min(90vw, 100%);
+  }
+}
+
 /* FOOTER */
 
 footer {
@@ -206,6 +218,14 @@ footer {
   text-align: center;
   color: var(--text-muted-color);
   font-size: 15px;
+}
+
+/* 모바일 푸터 */
+@media (max-width: 650px) {
+  footer {
+    font-size: 12px;
+    padding: 24px 0;
+  }
 }
 
 /* COMMON MOBILE VARIABLES */

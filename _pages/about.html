@@ -60,7 +60,7 @@ permalink: /about.html
           What I keep here
         </h2>
       </div>
-      <div class="category-grid">
+      <div class="category-grid" id="about-category-list">
         <a
           class="category-item"
           href="{{ '/photography.html' | relative_url }}"
@@ -169,6 +169,40 @@ permalink: /about.html
     </section>
   </section>
 </main>
+<script>
+(() => {
+  const title = document.querySelector('.about-categories-header h2');
+  const list = document.getElementById('about-category-list');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const label = title.textContent.trim();
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'about-toggle';
+  toggle.textContent = label;
+  toggle.setAttribute('aria-controls', list.id);
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  toggle.append(icon);
+
+  function setExpanded(expanded) {
+    toggle.setAttribute('aria-expanded', String(expanded));
+    list.hidden = !expanded;
+  }
+  function syncLayout() {
+    title.replaceChildren(mobile.matches ? toggle : label);
+    setExpanded(!mobile.matches);
+  }
+  toggle.addEventListener('click', () => setExpanded(list.hidden));
+  list.addEventListener('keydown', event => {
+    if (mobile.matches && event.key === 'Escape') {
+      setExpanded(false);
+      toggle.focus();
+    }
+  });
+  mobile.addEventListener('change', syncLayout);
+  syncLayout();
+})();
+</script>
 {% include footer.html %}
 </body>
 </html>

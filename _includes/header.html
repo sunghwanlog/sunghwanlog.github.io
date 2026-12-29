@@ -1,12 +1,16 @@
-<header>
+<header class="site-header">
   <div class="container">
-    <nav>
+    <nav aria-label="Main">
       <div class="logo">
         <a href="{{ '/' | relative_url }}">
           SH's Archive
         </a>
       </div>
-      <div class="menu">
+      <button type="button" class="menu-toggle" aria-controls="site-menu"
+              aria-expanded="false" aria-label="메뉴 열기">
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="menu" id="site-menu">
         <div class="menu-item">
           <a
             href="{{ '/' | relative_url }}"
@@ -180,4 +184,93 @@
       </div>
     </nav>
   </div>
+  <div class="menu-shade" aria-hidden="true"></div>
 </header>
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const button = header.querySelector('.menu-toggle');
+  const menu = header.querySelector('#site-menu');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+  function alignPanel() {
+    const bottom = header.getBoundingClientRect().height;
+    header.style.setProperty("--menu-width", header.offsetWidth + "px");
+    header.style.setProperty('--menu-top', bottom + 'px');
+  }
+
+  function setOpen(open) {
+    if (open) {
+      reveal();
+      alignPanel();
+      menu.scrollTop = 0;
+    }
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    header.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('site-menu-lock', open);
+    menu.inert = mobile.matches && !open;
+  }
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  header.querySelector('.menu-shade').addEventListener('click', () => {
+    setOpen(false);
+    button.focus({preventScroll: true});
+  });
+  header.addEventListener('click', event => {
+    if (isOpen() && event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      setOpen(false);
+      button.focus({preventScroll: true});
+    } else if (event.key === 'Tab') {
+      const links = header.querySelectorAll('a, button');
+      const first = links[0];
+      const last = links[links.length - 1];
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({preventScroll: true});
+        menu.scrollTop = event.shiftKey ? menu.scrollHeight : 0;
+      }
+    }
+  });
+  // 짧은 손떨림과 화면 끝의 탄성 스크롤은 무시합니다.
+  let anchor = 0;
+  function scrollPosition() {
+    const limit = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(window.scrollY, limit));
+  }
+  function reveal() {
+    anchor = scrollPosition();
+    header.classList.remove('header-away');
+  }
+  function onScroll() {
+    if (!mobile.matches || isOpen()) return;
+    const y = scrollPosition();
+    const hidden = header.classList.contains('header-away');
+    if (y <= 8 || (hidden && y <= anchor - 8)) {
+      reveal();
+    } else if (hidden) {
+      anchor = Math.max(anchor, y);
+    } else {
+      anchor = Math.min(anchor, y);
+      const height = header.offsetHeight;
+      if (y > height && y - anchor >= 16) {
+        header.style.setProperty('--header-away-top', -(height + 1) + 'px');
+        header.classList.add('header-away');
+        anchor = y;
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  header.addEventListener('focusin', reveal);
+  mobile.addEventListener('change', () => { setOpen(false); reveal(); });
+  window.addEventListener('resize', () => { if (isOpen()) alignPanel(); });
+  window.addEventListener('pageshow', () => { setOpen(false); reveal(); });
+  setOpen(false);
+  header.classList.add('menu-ready');
+})();
+</script>

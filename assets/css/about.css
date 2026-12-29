@@ -283,8 +283,73 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .category-item {
-    padding: 24px 0;
+
+
+}
+
+/* About 카테고리 펼치기 */
+.about-categories .category-grid[hidden] {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  footer { margin-top: 20px; }
+  .about-categories-header { margin-bottom: 18px; }
+  .category-item { padding: 16px 0; }
+  .category-item:nth-last-child(-n+2) { border-bottom: 0; }
+  @media (max-width: 650px) {
+    .category-item:nth-last-child(2) { border-bottom: 1px solid #eee; }
+  }
+  .category-name {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .category-description { font-size: 15px; }
+  .category-submenu {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .category-submenu a { padding-block: 2px; }
+  .about .divider { margin-bottom: 18px; }
+
+  .about-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(19px, 5.3vw, 22px);
+    text-align: left;
+    cursor: pointer;
   }
 
+  .about-toggle span {
+    box-sizing: border-box;
+    position: relative;
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  .about-toggle span::before,
+  .about-toggle span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .about-toggle[aria-expanded="false"] span::before {
+    box-shadow: 0 -6px currentColor, 0 6px currentColor;
+  }
+  .about-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
+  .about-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
 }

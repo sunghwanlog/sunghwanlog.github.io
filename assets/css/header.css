@@ -1,7 +1,5 @@
 /* COMMON HEADER */
 
-/* COMMON HEADER */
-
 header {
   padding: 28px 0;
   border-bottom: 1px solid #eeeeee;
@@ -226,38 +224,156 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
 }
 
 /* TABLET / MOBILE */
+.site-header .menu-shade,
+.site-header .menu-toggle {
+  display: none;
+}
 
 @media (max-width: 900px) {
-  header nav {
+  .site-header { padding: 14px 0; }
+  .site-header nav { flex-wrap: wrap; }
+  .site-header .logo { font-size: clamp(21px, 6vw, 24px); }
+
+  /* 스크립트가 꺼져 있으면 메뉴를 펼친 상태로 유지 */
+  .site-header.menu-ready .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text-title-color, #222);
+    cursor: pointer;
+  }
+
+  .site-header .menu-toggle span,
+  .site-header .menu-toggle span::before,
+  .site-header .menu-toggle span::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .site-header .menu-toggle span { position: relative; }
+  .site-header .menu-toggle span::before,
+  .site-header .menu-toggle span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .site-header .menu-toggle span::before { transform: translateY(-6px); }
+  .site-header .menu-toggle span::after { transform: translateY(6px); }
+  .site-header [aria-expanded="true"] span { background: transparent; }
+  .site-header [aria-expanded="true"] span::before { transform: rotate(45deg); }
+  .site-header [aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+  #site-menu {
+    flex: 0 0 100%;
     flex-direction: column;
-
-    /* 로고와 메뉴를 왼쪽으로 정렬 */
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 14px;
+  }
+  #site-menu .menu-item { border-top: 1px solid #eee; }
+  #site-menu .menu-item > a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    font-size: 16px;
   }
 
-  header .menu {
-    margin-top: 18px;
-
-    /* 태블릿 및 모바일에서 메뉴를 왼쪽으로 정렬 */
-    justify-content: flex-start;
-    column-gap: 18px;
-    row-gap: 8px;
+  /* 터치 화면에서는 하위 링크를 상위 항목 아래에 바로 표시 */
+  #site-menu :is(.activity-dropdown, .reflections-dropdown) {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    width: auto;
+    padding: 0 0 4px 12px;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
   }
-
-  header .menu .menu-item {
-    /* 개별 메뉴의 외부 여백 제거 */
-    margin: 0;
-
-    /* 개별 메뉴의 내부 여백 제거 */
+  #site-menu :is(.activity-dropdown, .reflections-dropdown)::before { display: none; }
+  #site-menu :is(.activity-dropdown, .reflections-dropdown) > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0;
+    font-size: 14px;
   }
 
-  header .menu .menu-item > a {
-    /* 메뉴 링크의 외부 여백 제거 */
+  /* 헤더 아래부터 본문 위에 겹쳐지는 모바일 메뉴 */
+  html.site-menu-lock {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  .site-header.menu-ready {
+    position: sticky;
+    top: 0;
+    transition: top .28s cubic-bezier(.22, .61, .36, 1);
+    z-index: 10000;
+    --menu-top: 73px;
+  }
+  .site-header.menu-ready.header-away:not(.menu-open) {
+    top: var(--header-away-top, -80px);
+  }
+  .site-header.menu-ready.menu-open {
+    transition: none;
+  }
+  .site-header.menu-ready .menu-shade,
+  .site-header.menu-ready #site-menu {
+    position: fixed;
+    inset: var(--menu-top) auto auto 0;
+    width: var(--menu-width, 100%);
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .24s ease, visibility 0s .24s;
+  }
+  .site-header.menu-ready .menu-shade {
+    display: block;
+    bottom: 0;
+    z-index: 1;
+    background: rgba(20, 24, 29, .18);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    touch-action: none;
+  }
+  .site-header.menu-ready #site-menu {
+    z-index: 2;
+    display: block;
+    box-sizing: border-box;
     margin: 0;
-
-    /* 메뉴 링크의 내부 여백 제거 */
-    padding: 0;
+    padding: 0 5% max(10px, env(safe-area-inset-bottom));
+    max-height: calc(100vh - var(--menu-top));
+    max-height: calc(100dvh - var(--menu-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(255, 255, 255, .92);
+    border-radius: 0 0 16px 16px;
+    clip-path: inset(0 0 100%);
+    transition: clip-path .28s ease-in-out, opacity .22s ease, visibility 0s .28s;
   }
-
+  #site-menu :is(.activity-dropdown, .reflections-dropdown) { background: transparent; }
+  #site-menu .menu-item:first-child { border-top: 0; }
+  .site-header.menu-open .menu-shade,
+  .site-header.menu-open #site-menu {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  .site-header.menu-open #site-menu { clip-path: inset(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header.menu-ready,
+    .site-header.menu-ready .menu-shade,
+    .site-header.menu-ready #site-menu { transition: none; }
+  }
 }

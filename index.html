@@ -44,7 +44,7 @@
 
   <!-- =========================
        RECENT STORIES
-       전체 최대 3개, 상위 카테고리별 최대 1개
+       PC 최대 3개, 모바일 최대 4개, 상위 카테고리별 최대 1개
        Daily 및 Thoughts 제외
        Running / Hiking은 Activity로 통합
        Films / Books / Papers는 Reflections로 통합
@@ -54,10 +54,10 @@
     <h2>Recent Stories</h2>
   </div>
 
-  <section class="posts">
+  <section class="posts" id="recent-stories" aria-label="Recent Stories">
 
     <!-- 전체 최대 게시물 수 및 중복 카테고리 관리 -->
-    {% assign recent_limit = 3 %}
+    {% assign recent_limit = 4 %}
     {% assign recent_count = 0 %}
     {% assign allowed_categories = "photography,activity,moments,reflections" | split: "," %}
     {% assign displayed_categories = "|" %}
@@ -158,6 +158,9 @@
       </a>
     {% endfor %}
   </section>
+
+  <div class="story-controls" hidden></div>
+  <script src="{{ '/assets/js/recent-stories.js' | relative_url }}" defer></script>
 
   <!-- =========================
        ARCHIVE INTRO
