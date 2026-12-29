@@ -1,53 +1,13 @@
-<!-- =========================
-     COMMON HEADER
-     홈페이지 공통 헤더
-
-     [메인 메뉴 배치 순서]
-
-     1. Home
-     2. About
-     3. Photography
-     4. Activity
-        - Running
-        - Hiking
-     5. Moments
-     6. Reflections
-        - Films
-        - Books
-        - Papers
-     7. Daily
-     8. Thoughts
-
-     메뉴 디자인 및 간격 : header.css
-========================= -->
-
 <header>
-
   <div class="container">
-
     <nav>
-
-      <!-- LOGO -->
-
       <div class="logo">
-
         <a href="{{ '/' | relative_url }}">
           SH's Archive
         </a>
-
       </div>
-
-
-
-      <!-- MAIN MENU -->
-
       <div class="menu">
-
-
-        <!-- HOME -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/' | relative_url }}"
             {% if page.url == "/" %}
@@ -56,15 +16,8 @@
           >
             Home
           </a>
-
         </div>
-
-
-
-        <!-- ABOUT -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/about.html' | relative_url }}"
             {% if page.url == "/about.html" %}
@@ -73,15 +26,8 @@
           >
             About
           </a>
-
         </div>
-
-
-
-        <!-- PHOTOGRAPHY -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/photography.html' | relative_url }}"
             {% if page.url == "/photography.html"
@@ -92,20 +38,8 @@
           >
             Photography
           </a>
-
         </div>
-
-
-
-        <!-- =========================
-             ACTIVITY DROPDOWN
-        ========================= -->
-
         <div class="menu-item activity-menu">
-
-
-          <!-- ACTIVITY -->
-
           <a
             class="activity-link{% if page.url == '/activity.html'
               or page.url == '/running.html'
@@ -117,14 +51,7 @@
           >
             Activity
           </a>
-
-          <!-- DROPDOWN -->
-
           <div class="activity-dropdown">
-
-
-            <!-- RUNNING -->
-
             <a
               href="{{ '/running.html' | relative_url }}"
               {% if page.url == "/running.html" %}
@@ -137,11 +64,6 @@
             >
               Running
             </a>
-
-
-
-            <!-- HIKING -->
-
             <a
               href="{{ '/hiking.html' | relative_url }}"
               {% if page.url == "/hiking.html" %}
@@ -154,9 +76,6 @@
             >
               Hiking
             </a>
-            
-            <!-- SUMMARY -->
-
             <a
               href="{{ '/summary.html' | relative_url }}"
               {% if page.url == "/summary.html" %}
@@ -169,19 +88,9 @@
             >
               Summary
             </a>
-            
-
           </div>
-
-
         </div>
-
-
-
-        <!-- MOMENTS -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/moments.html' | relative_url }}"
             {% if page.url == "/moments.html"
@@ -192,20 +101,8 @@
           >
             Moments
           </a>
-
         </div>
-
-
-
-        <!-- =========================
-             REFLECTIONS DROPDOWN
-        ========================= -->
-
         <div class="menu-item reflections-menu">
-
-
-          <!-- REFLECTIONS -->
-
           <a
             class="reflections-link{% if page.url == '/reflections.html'
               or page.url == '/films.html'
@@ -217,16 +114,7 @@
           >
             Reflections
           </a>
-
-
-
-          <!-- DROPDOWN -->
-
           <div class="reflections-dropdown">
-
-
-            <!-- FILMS -->
-
             <a
               href="{{ '/films.html' | relative_url }}"
               {% if page.url == "/films.html" %}
@@ -239,11 +127,6 @@
             >
               Films
             </a>
-
-
-
-            <!-- BOOKS -->
-
             <a
               href="{{ '/books.html' | relative_url }}"
               {% if page.url == "/books.html" %}
@@ -256,11 +139,6 @@
             >
               Books
             </a>
-
-
-
-            <!-- PAPERS -->
-
             <a
               href="{{ '/papers.html' | relative_url }}"
               {% if page.url == "/papers.html" %}
@@ -273,19 +151,9 @@
             >
               Papers
             </a>
-
-
           </div>
-
-
         </div>
-
-
-
-        <!-- DAILY -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/daily.html' | relative_url }}"
             {% if page.url == "/daily.html"
@@ -296,15 +164,8 @@
           >
             Daily
           </a>
-
         </div>
-
-
-
-        <!-- THOUGHTS -->
-
         <div class="menu-item">
-
           <a
             href="{{ '/thoughts.html' | relative_url }}"
             {% if page.url == "/thoughts.html"
@@ -315,14 +176,8 @@
           >
             Thoughts
           </a>
-
         </div>
-
-
       </div>
-
     </nav>
-
   </div>
-
 </header>

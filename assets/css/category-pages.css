@@ -1,4 +1,3 @@
-
 #activity-years, #category-pages {
   display: flex;
   justify-content: center;
@@ -40,10 +39,3 @@
 }
 
 #category-results { scroll-margin-top: 90px; }
-#category-results .category-thumb {
-  float: right;
-  width: min(32%, 180px);
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  margin: 0 0 8px 16px;
-}

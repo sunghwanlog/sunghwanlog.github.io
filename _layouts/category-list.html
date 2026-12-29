@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} | SH's Archive</title>
-  {% assign styles = "common,header," | append: page.group | append: ",category-pages" | split: "," %}
+  {% assign styles = "common,header,category-list,category-pages" | split: "," %}
   {% for sheet in styles %}
     <link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}">
   {% endfor %}
@@ -38,13 +38,12 @@
       {% if group == 'activity' or group == 'reflections' %}
         {% assign link = link | append: '?from=' | append: page.key %}
       {% endif %}
-      {% assign image = post.image | default: '' | strip %}
       {% unless group == 'daily' %}
         <a class="{{ card }}-link" href="{{ link | escape }}" data-category-entry
           {% if group == 'activity' %}data-year="{{ post.date | date: '%Y' }}"{% endif %}
           {% if summary %}data-report="{{ post.report_type | default: "" | strip | downcase | escape }}"{% endif %}>
       {% endunless %}
-      <article class="{{ card }}-post{% if kind == 'running' %} is-running{% endif %}{% if summary %} is-summary{% endif %}"
+      <article class="{{ card }}-post{% if kind == 'running' %} is-running{% elsif kind == 'hiking' %} is-hiking{% endif %}{% if summary %} is-summary{% endif %}"
         {% if group == 'daily' %}data-category-entry{% endif %}>
         <div class="{{ card }}-date">
           <span class="{{ card }}-day">{{ post.date | date: "%d" }}</span>
@@ -71,12 +70,6 @@
             </div>
           {% when 'moments' %}
             {% if post.location and post.location != "" %}<div class="moment-location">{{ post.location }}</div>{% endif %}
-          {% else %}
-            {% if image != '' %}
-              {% if group == 'daily' %}<a href="{{ link }}" aria-label="{{ post.title | escape }}">{% endif %}
-              <img class="category-thumb" loading="lazy" src="{{ image | relative_url | escape }}" alt="">
-              {% if group == 'daily' %}</a>{% endif %}
-            {% endif %}
           {% endcase %}
           {% if group == 'daily' %}<a href="{{ link }}">{% endif %}
           <h2{% if group == 'activity' %} class="activity-title"{% endif %}>{{ post.title | escape }}</h2>
@@ -88,7 +81,7 @@
               {% assign labels = 'TOTAL DIST,TOTAL TIME,AVG PACE,AVG HR' | split: ',' %}
             {% elsif kind == 'hiking' %}
               {% assign fields = 'distance,duration,elevation,heart_rate' | split: ',' %}
-              {% assign labels = 'DIST,TIME,ELEV,HR' | split: ',' %}
+              {% assign labels = 'TOTAL DIST,TOTAL TIME,TOTAL ELEV,HR' | split: ',' %}
             {% else %}
               {% assign fields = 'distance,duration,pace,elevation' | split: ',' %}
               {% assign labels = 'Distance,Time,Pace,Elevation' | split: ',' %}
@@ -99,7 +92,7 @@
                 {% if value != '' %}
                   <div class="activity-stat">
                     <span class="activity-stat-value">{{ value | escape }}</span>
-                    <span class="activity-stat-label">{{ labels[forloop.index0] }}</span>
+                    <span class="activity-stat-label" data-stat="{{ field }}">{{ labels[forloop.index0] }}</span>
                   </div>
                 {% endif %}
               {% endfor %}
@@ -111,7 +104,8 @@
           {% if group == 'daily' %}<span class="daily-category">Daily</span>{% endif %}
         </div>
 
-        {% unless group == 'daily' or group == 'thoughts' %}
+        {% if page.show_thumbnail != false %}
+          {% assign image = post.image | default: '' | strip %}
           {% assign video = '' %}
           {% if group == 'activity' and image == '' %}
             {% assign video = post.gps_video | default: '' | strip %}
@@ -132,7 +126,7 @@
               {% if page.key == 'activity' and kind == 'hiking' %}HIKING{% elsif kind == 'running' or kind == 'hiking' %}GPS RECORD{% else %}{{ page.kind | default: card | upcase }}{% endif %}
             </div>
           {% endif %}
-        {% endunless %}
+        {% endif %}
       </article>
       {% unless group == 'daily' %}</a>{% endunless %}
     {% else %}

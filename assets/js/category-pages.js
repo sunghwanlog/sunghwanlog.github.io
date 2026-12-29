@@ -13,7 +13,10 @@
     }
   }
 
-  const size = 5; // 페이지당 게시글 수
+  // 기본 5개, Photography 등은 목록의 data-page-size로 지정
+  const limit = Number(list.getAttribute('data-page-size'));
+  const size = Number.isSafeInteger(limit) && limit > 0 ? limit : 5;
+  const gallery = list.classList.contains('gallery');
   const years = [...new Set(items.map(item => item.dataset.year))].sort().reverse();
   const filters = document.getElementById('activity-years');
   const pages = document.getElementById('category-pages');
@@ -48,7 +51,7 @@
     const visible = rows.slice((page - 1) * size, page * size);
     for (const item of items) {
       item.hidden = !visible.includes(item);
-      item.classList.toggle('archive-last', item === visible[visible.length - 1]);
+      item.classList.toggle('archive-last', !gallery && item === visible[visible.length - 1]);
     }
     list.setAttribute('aria-label', '게시글 목록 ' + page + ' / ' + count);
     if (filters) {

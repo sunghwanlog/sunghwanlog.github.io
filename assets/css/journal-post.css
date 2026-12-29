@@ -1,0 +1,130 @@
+/* moment reflection daily thought 공통 스타일 및 개별 예외 */
+
+:where(.post-moment) .article-header {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+:where(.post-reflection) .article-header {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+:where(.post-moment) .article-extra-meta,
+:where(.post-reflection) .article-extra-meta {
+  color: var(--text-meta-color, #888);
+  font-size: var(--article-extra-meta-size);
+  font-weight: var(--article-extra-meta-weight);
+  text-align: var(--article-header-align);
+}
+
+:where(.post-moment) .article-location {
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+:where(.post-moment) .story p {
+  text-align: center;
+}
+
+:where(.post-reflection) .article-creator {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(.post-reflection) .story h2 {
+  margin: 50px 0 20px;
+}
+
+:where(.post-reflection) .story h3 {
+  margin: 40px 0 18px;
+  line-height: inherit;
+}
+
+:where(.post-reflection) .story img {
+  margin: 40px auto;
+}
+
+:where(.post-daily) .story h2 {
+  margin: 50px 0 20px;
+  font-weight: revert;
+}
+
+:where(.post-daily) .story h3 {
+  margin: 40px 0 18px;
+  font-weight: revert;
+}
+
+:where(.post-daily) .story img {
+  margin: 30px auto;
+}
+
+:where(.post-thought) .article-header {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+:where(.post-thought) .story {
+  margin: 65px auto 0;
+}
+
+:where(.post-thought) .story img {
+  margin: 45px auto;
+}
+
+:where(.post-moment) .story a,
+:where(.post-thought) .story a {
+  color: var(--text-body-color, #444);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:where(.post-moment) .story p:has(img) {
+  width: var(--article-image-max-width);
+  margin: 48px auto;
+}
+
+:where(.post-moment) .story p:has(img) img {
+  width: 100%;
+  margin: 0 auto 10px;
+}
+
+:where(.post-moment) .story > img {
+  width: var(--article-image-max-width);
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+:where(.post-moment) .story em {
+  color: var(--text-meta-color, #888);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 650px) {
+
+  :where(.post-moment) .story {
+    margin-top: 45px;
+  }
+
+  :where(.post-moment) .story p:has(img) {
+    width: 100%;
+    margin: 38px auto;
+  }
+
+  :where(.post-moment) .story > img {
+    width: 100%;
+    margin-top: 38px;
+    margin-bottom: 38px;
+  }
+
+  :where(.post-reflection) .story {
+    margin-top: 40px;
+  }
+
+  :where(.post-thought) .story {
+    margin-top: 48px;
+  }
+
+}

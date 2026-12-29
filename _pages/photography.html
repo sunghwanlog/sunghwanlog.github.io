@@ -1,171 +1,74 @@
 ---
 permalink: /photography.html
 ---
-
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
-
   <meta charset="UTF-8">
-
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
-
   <title>Photography | SH's Archive</title>
-
-
-  <!-- =========================
-       COMMON CSS
-  ========================= -->
-
   <link
     rel="stylesheet"
     href="{{ '/assets/css/common.css' | relative_url }}"
   >
-
-
-  <!-- =========================
-       COMMON HEADER CSS
-  ========================= -->
-
   <link
     rel="stylesheet"
     href="{{ '/assets/css/header.css' | relative_url }}"
   >
-
-
-  <!-- =========================
-       PHOTOGRAPHY CSS
-  ========================= -->
-
   <link
     rel="stylesheet"
     href="{{ '/assets/css/photography.css' | relative_url }}"
   >
-
+  <link rel="stylesheet" href="{{ '/assets/css/category-pages.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/category-pages.js' | relative_url }}"></script>
 </head>
-
-
-
 <body>
-
-
-<!-- =========================
-     COMMON HEADER
-========================= -->
-
 {% include header.html %}
-
-
-
-<!-- =========================
-     MAIN
-========================= -->
-
 <main class="container">
-
-
-  <!-- =========================
-       PAGE HEADER
-  ========================= -->
-
   <section class="page-header">
-
     <h1>
       Photography
     </h1>
-
     <p>
       Moments through my viewfinder, captured on film
     </p>
-
   </section>
-
-
-
-  <!-- =========================
-       GALLERY
-  ========================= -->
-
-  <section class="gallery">
-
-
+  <section class="gallery" id="category-results" data-page-size="9" tabindex="-1">
     {% assign photo_posts = site.posts
       | where: "category", "photography" %}
-
-
     {% for post in photo_posts %}
-
-
       <a
-        class="photo-link"
+        class="photo-link" data-category-entry
         href="{{ post.url | relative_url }}"
       >
-
-
         <article class="photo-card">
-
-
           <img
-            src="{{ post.image | relative_url }}"
-            alt="{{ post.title }}"
+            loading="lazy" src="{{ post.image | relative_url | escape }}"
+            alt="{{ post.title | escape }}"
           >
-
-
           <div class="photo-content">
-
-
             {% if post.shooting_date
               and post.shooting_date != "" %}
-
               <span class="photo-date">
                 {{ post.shooting_date }}
               </span>
-
             {% endif %}
-
-
-
             <h2>
               {{ post.title }}
             </h2>
-
-
-
             <p>
               {{ post.description }}
             </p>
-
-
           </div>
-
-
         </article>
-
-
       </a>
-
-
     {% endfor %}
-
-
   </section>
-
-
+  <nav id="category-pages" class="archive-nav" aria-label="목록 페이지" hidden></nav>
 </main>
-
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
 {% include footer.html %}
-
-
 </body>
-
 </html>
