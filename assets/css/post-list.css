@@ -269,12 +269,22 @@
   /* 게시물 날짜 줄 높이 */
   line-height: var(--post-list-line-height);
 
+  /* 모든 날짜 숫자의 폭을 통일하여 연·월·일의 위치를 맞춤 */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+
   /* 날짜를 오른쪽 정렬 */
   text-align: right;
 
   /* 날짜가 여러 줄로 나뉘지 않도록 설정 */
   white-space: nowrap;
 
+}
+
+/* 현재 날짜도 동일한 글꼴 굵기로 폭을 유지하고, 글자 폭을 바꾸지 않는 강조 효과 적용 */
+.post-list-item.is-current .post-list-date {
+  font-weight: 400;
+  text-shadow: 0.22px 0 currentColor, -0.22px 0 currentColor;
 }
 
 /* POST LIST FOOTER */

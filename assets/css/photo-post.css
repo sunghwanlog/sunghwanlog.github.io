@@ -55,3 +55,33 @@
 .story {
   margin: 50px auto 0;
 }
+
+
+/* MOBILE PHOTO METADATA — compact centered rows under the gallery */
+@media (max-width: 650px) {
+  .photo-info {
+    font-size: 12.5px;
+    margin: 12px auto 0;
+    gap: 2px;
+    width: 100%;
+    max-width: var(--post-width);
+    text-align: center;
+  }
+
+  .photo-info-row {
+    justify-content: center;
+    align-items: baseline;
+    gap: 0 5px;
+  }
+
+  /* Keep separators attached to the following item on narrow screens. */
+  .photo-info-row > .photo-info-dot {
+    display: none;
+  }
+
+  .photo-info-row > span:not(.photo-info-dot) ~ span:not(.photo-info-dot)::before {
+    content: "·";
+    display: inline-block;
+    margin-right: 5px;
+  }
+}

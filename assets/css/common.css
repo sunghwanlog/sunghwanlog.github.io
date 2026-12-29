@@ -482,3 +482,134 @@ body:has(article.article) footer {
   text-align-last: auto;
   overflow-wrap: anywhere;
 }
+
+
+/* MOBILE POST TYPOGRAPHY — all article categories
+   일반 본문, 인용문, 소제목, 본문 이미지 및 출처는 이곳의 값으로 통일합니다.
+   Summary 보고서 지표/목차/그래프 등 전용 요소는 기존 설정을 유지합니다. */
+@media (max-width: 650px) {
+  .article {
+    --post-mobile-size: 16.5px;             /* 일반 본문 */
+    --story-font-weight: 400;
+    --story-paragraph-gap: 1em;             /* 문단 사이 */
+    --story-quote-font-size: 17px;          /* 인용문 */
+    --story-quote-font-weight: 500;
+    --story-quote-margin: 24px;
+    --story-quote-padding-left: 16px;
+    --post-credit-size: 12.5px;             /* 사진 출처 및 캡션 */
+    --post-credit-bottom: 28px;
+    --mobile-story-top: 40px;
+    --mobile-story-image-gap: 28px;
+    --mobile-story-h2-size: 23px;
+    --mobile-story-h3-size: 20px;
+    --mobile-story-h4-size: 18px;
+  }
+
+  /* Loaded before category styles; scope to post pages to keep the common
+     typography authoritative without overriding author-written inline styles. */
+  body[class^="post-"] article.article > .story {
+    font-family: inherit;
+    font-size: var(--post-text-size);
+    font-weight: var(--story-font-weight);
+    margin-top: var(--mobile-story-top);
+    overflow-wrap: anywhere;
+  }
+
+  /* 사진 바로 아래의 출처는 기존처럼 좁은 간격으로 배치. */
+  body[class^="post-"] article.article > :is(.moment-hero, .reflection-image, .daily-image, .main-photo, .photo-gallery, .activity-hero) + .story:has(> .image-source:first-child) {
+    margin-top: var(--post-credit-top);
+  }
+
+  body[class^="post-"] article.article > .story p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
+    font-size: inherit;
+    margin-block: 0 var(--story-paragraph-gap);
+  }
+
+  /* Summary의 일반 문단도 동일한 본문 글자 크기와 문단 간격을 사용합니다. */
+  body[class^="post-"] article.article.summary-post > .story > p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
+    font-size: var(--post-text-size);
+    margin-block: 0 var(--story-paragraph-gap);
+  }
+
+  body[class^="post-"] article.article > .story blockquote {
+    font-family: inherit;
+    font-size: var(--story-quote-font-size);
+    font-weight: var(--story-quote-font-weight);
+    margin-block: var(--story-quote-margin);
+    padding-left: var(--story-quote-padding-left);
+    border-left: var(--story-quote-border);
+    color: var(--text-description-color, #666);
+  }
+
+  body[class^="post-"] article.article > .story blockquote p {
+    font-size: inherit;
+    font-weight: inherit;
+    margin: 0;
+  }
+
+  body[class^="post-"] article.article > .story blockquote p + p {
+    margin-top: var(--story-paragraph-gap);
+  }
+
+  /* 일반 소제목의 크기, 굵기, 상하 간격을 같은 기준으로 사용합니다.
+     Summary의 단계별 좌우 들여쓰기는 건드리지 않습니다. */
+  body[class^="post-"] article.article > .story h2 {
+    font-size: var(--mobile-story-h2-size);
+    font-family: inherit;
+    color: var(--text-title-color, #222);
+    font-weight: 600;
+    margin-block: 42px 12px;
+  }
+
+  body[class^="post-"] article.article > .story h3 {
+    font-size: var(--mobile-story-h3-size);
+    font-family: inherit;
+    color: var(--text-title-color, #222);
+    font-weight: 500;
+    margin-block: 28px 10px;
+  }
+
+  body[class^="post-"] article.article > .story h4 {
+    font-size: var(--mobile-story-h4-size);
+    font-family: inherit;
+    color: var(--text-title-color, #222);
+    font-weight: 500;
+    margin-block: 24px 10px;
+  }
+
+  /* 본문에서 사용하는 일반 강조는 카테고리에 따라 작아지지 않게 합니다. */
+  body[class^="post-"] article.article > .story em {
+    font-size: inherit;
+    color: inherit;
+  }
+
+  body[class^="post-"] article.article:not(.summary-post) > .story > :is(p:has(img), img) {
+    margin-block: var(--mobile-story-image-gap);
+    margin-inline: auto;
+    max-width: 100%;
+  }
+
+  body[class^="post-"] article.article:not(.summary-post) > .story > p:has(img) img {
+    margin-block: 0;
+  }
+
+  body[class^="post-"] article.article > .story :is(p.image-source, p.caption) {
+    text-align: center;
+    color: var(--text-meta-color, #888);
+    font-size: var(--post-credit-size);
+    font-weight: 400;
+    margin-block: 0 var(--post-credit-bottom);
+  }
+
+  body[class^="post-"] article.article > .story :is(ul, ol):not(.report-metrics, .report-toc) {
+    font-size: inherit;
+    margin-block: 0 var(--story-paragraph-gap);
+    padding-inline-start: 1.5em;
+  }
+
+  body[class^="post-"] article.article > .story a:where(:not(.report-toc a, .report-links a, .report-figure a)) {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

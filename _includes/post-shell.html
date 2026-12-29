@@ -6,7 +6,7 @@
   <title>{{ page.title | escape }} | SH's Archive</title>
   {% assign sheets = 'common,header,' | append: include.sheet | append: ',post-list' %}
   {% if include.kind == 'summary' %}{% assign sheets = sheets | append: ',summary-post' %}{% endif %}
-  {% assign sheets = sheets | split: ',' %}
+  {% assign sheets = sheets | append: ',mobile-post-bounds' | split: ',' %}
   {% for sheet in sheets %}
     <link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endfor %}

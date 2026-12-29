@@ -224,8 +224,23 @@
 
 /* 08. 모바일 화면 */
 @media (max-width: 650px) {
+  /* Mobile report only: give SVG charts and summary metrics more usable width. */
+  body.post-summary main.container {
+    width: min(96vw, 100%);
+  }
+
   .article.summary-post {
+    --summary-text-inset: 1.5%;
+    --heading-start: var(--summary-text-inset);
     --heading-step: 8px;
+  }
+
+  .summary-post .story > h3 {
+    max-width: calc(100% - 2 * var(--summary-text-inset) - var(--heading-step));
+  }
+
+  .summary-post .story > h4 {
+    max-width: calc(100% - 2 * var(--summary-text-inset) - 2 * var(--heading-step));
   }
 
   .article.summary-post .story {

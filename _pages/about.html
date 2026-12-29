@@ -22,6 +22,14 @@ permalink: /about.html
     rel="stylesheet"
     href="{{ '/assets/css/about.css' | relative_url }}?v={{ site.time | date: '%s' }}"
   >
+  <style>
+    /* Keep the original natural wrapping on mobile. */
+    @media (max-width: 650px) {
+      .about-short br.about-desktop-break {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 {% include header.html %}
@@ -44,10 +52,12 @@ permalink: /about.html
     <div class="about-intro">
       <div class="about-short">
         <p>
-          삶의 시간은 생각보다 너무 빠르게 흐르고, 소중하게 경험했던 많은 것들이 잊혀져 간다.
+          삶의 시간은 생각보다 너무 빠르게 흐르고,<br class="about-desktop-break">
+          소중하게 경험했던 많은 것들이 잊혀져 간다.
         </p>
         <p style="margin-top: 21px;">
-          앞으로 남은 생애 동안에는 잊고 싶지 않은 순간들과 생각들을 기록하기로 다짐했다.
+          앞으로 남은 생애 동안에는<br class="about-desktop-break">
+          잊고 싶지 않은 순간들과 생각들을 기록하기로 다짐했다.
         </p>
       </div>
     </div>
@@ -68,6 +78,17 @@ permalink: /about.html
           </h3>
           <p class="category-description">
             Moments through my viewfinder.
+          </p>
+        </a>
+        <a
+          class="category-item"
+          href="{{ '/moments.html' | relative_url }}"
+        >
+          <h3 class="category-name">
+            Moments
+          </h3>
+          <p class="category-description">
+            Moments I want to remember.
           </p>
         </a>
         <div class="category-item">
@@ -100,17 +121,6 @@ permalink: /about.html
             </a>
           </div>
         </div>
-        <a
-          class="category-item"
-          href="{{ '/moments.html' | relative_url }}"
-        >
-          <h3 class="category-name">
-            Moments
-          </h3>
-          <p class="category-description">
-            Moments I want to remember.
-          </p>
-        </a>
         <div class="category-item">
           <a
             class="category-main-link"

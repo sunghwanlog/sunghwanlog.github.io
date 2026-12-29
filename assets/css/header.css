@@ -396,3 +396,105 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
     .site-header.menu-ready #site-menu { transition: none; }
   }
 }
+
+
+/* MOBILE HEADER — compact logo and menu button */
+@media (max-width: 650px) {
+  /* 공통 페이지 대제목: 모바일에서만 38px → 36px.
+     common.css의 기존 본문 및 인용문 설정을 보존합니다. */
+  :root { --page-title-size: 36px; }
+
+  .site-header {
+    padding: 11px 0;
+  }
+
+  .site-header .logo {
+    font-size: clamp(19px, calc(6vw - 2px), 22px);
+  }
+
+  /* 하나의 버튼으로 아이콘과 MENU/CLOSE 텍스트를 함께 클릭합니다. */
+  .site-header.menu-ready .menu-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    gap: 8px;
+    width: auto;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+  }
+
+  /* 테두리 없이 아이콘과 텍스트를 하나의 메뉴 요소처럼 정렬. */
+  .site-header.menu-ready .menu-toggle > span {
+    flex-shrink: 0;
+    margin-inline: 0;
+  }
+
+  .site-header.menu-ready .menu-toggle::after {
+    content: "MENU";
+    flex: 0 0 46px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: var(--text-title-color, #222);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .site-header.menu-ready .menu-toggle[aria-expanded="true"]::after {
+    content: "CLOSE";
+  }
+
+  .site-header .menu-toggle span,
+  .site-header .menu-toggle span::before,
+  .site-header .menu-toggle span::after {
+    width: 18px;
+  }
+
+  /* 닫힌 메뉴: 위쪽 긴 선, 아래쪽 짧은 선(오른쪽 정렬). */
+  .site-header .menu-toggle > span { background: transparent; }
+  .site-header .menu-toggle span::before { transform: translateY(-3.5px); }
+  .site-header .menu-toggle span::after {
+    width: 11px;
+    left: auto;
+    right: 0;
+    transform: translateY(3.5px);
+  }
+
+  /* 열린 메뉴: 두 선을 동일한 길이로 복원해 X 모양을 표시 */
+  .site-header [aria-expanded="true"] span::before { transform: rotate(45deg); }
+  .site-header [aria-expanded="true"] span::after {
+    width: 18px;
+    left: 0;
+    transform: rotate(-45deg);
+  }
+
+  .site-header.menu-ready { --menu-top: 63px; }
+}
+
+
+/* MOBILE CATEGORY IMAGES — consistent with the 14px Home card radius.
+   Does not affect media within individual articles. */
+@media (max-width: 650px) {
+  :root { --mobile-category-card-radius: 14px; }
+
+  main.container .about .profile-image img {
+    border-radius: var(--mobile-category-card-radius);
+  }
+
+  main.container :is(.activity-post, .moment-post, .reflection-post) :is(
+    .activity-image, .moment-image, .reflection-image,
+    .activity-image-empty, .moment-image-empty, .reflection-image-empty
+  ) {
+    border-radius: var(--mobile-category-card-radius);
+  }
+
+  main.container .activity-post.is-summary .activity-image,
+  main.container .activity-post .activity-image.is-video .activity-preview-video {
+    border-radius: var(--mobile-category-card-radius);
+  }
+}

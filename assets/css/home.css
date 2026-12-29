@@ -333,34 +333,57 @@ footer {
 /* MOBILE */
 
 @media (max-width: 650px) {
+  :root {
+    --mobile-home-edge-gap: 28px;
+  }
+
   .container {
     width: min(92vw, 100%);
   }
 
   /* 제목의 행간에 포함된 위쪽 여백을 보정 */
   .section-title {
-    margin-top: 26px;
-    margin-bottom: 15px;
+    /* 글자 자체의 위쪽 행간 여백 7px을 빼서 시각적으로 간격을 맞춤 */
+    margin-top: calc(var(--mobile-home-edge-gap) - 7px);
+    margin-bottom: 11px;
+    justify-content: center;
+    text-align: center;
   }
 
   .hero {
-    /* 기존 사진의 확대 비율을 유지하면서 위쪽 68px, 아래쪽 22px 잘라 표시 */
-    height: 240px;
+    /* 모바일 대표 사진의 위아래를 조금 더 잘라 표시 */
+    height: 205px;
+    margin-top: var(--mobile-home-edge-gap);
     background-size: cover, max(100%, 569px) auto;
-    background-position: center, center 75%;
+    background-position: center, center 72%;
 
     /* 모바일 대표 이미지 내부의 상하좌우 여백 */
     padding: 30px;
   }
 
-  .site-header .logo {
-    font-size: 24px;
-    font-weight: 700;
+  /* Recent Stories: 첫 글자에만 기울기와 은은한 색상 포인트 */
+  .section-title h2 {
+    display: block;
+    font-size: clamp(19px, 5.5vw, 21px);
+    font-weight: 650;
+    letter-spacing: 0.35px;
+    text-align: center;
+    white-space: nowrap;
   }
 
-  .section-title h2 {
-    font-size: 21px;
-    font-weight: 700;
+  .section-title h2 .story-initial {
+    display: inline-block;
+    transform: rotate(-11deg);
+    transform-origin: 50% 65%;
+    font-weight: 750;
+  }
+
+  .section-title h2 .story-initial-r {
+    color: #965d47;
+  }
+
+  .section-title h2 .story-initial-s {
+    color: #52705a;
   }
 
   .card h3 {
@@ -385,6 +408,7 @@ footer {
   }
 
   footer {
+    margin-top: var(--mobile-home-edge-gap);
     font-size: 12px;
     font-weight: 400;
   }
@@ -402,6 +426,7 @@ footer {
   }
 
   .archive-intro {
+    margin-top: 52px;
     padding: 35px 25px;
     word-break: keep-all;
     overflow-wrap: anywhere;
@@ -448,10 +473,14 @@ footer {
 }
 
 @media (max-width: 650px) {
+  #recent-stories .card {
+    position: relative;
+    --mobile-story-image-height: clamp(230px, 65vw, 285px);
+  }
   #recent-stories .card-image-real,
   #recent-stories .card-video-frame,
   #recent-stories .card-placeholder {
-    height: clamp(215px, 60vw, 265px);
+    height: var(--mobile-story-image-height);
   }
   #recent-stories .card:hover,
   #recent-stories .card:hover .card-image-real { transform: none; box-shadow: none; }
@@ -508,5 +537,119 @@ footer {
     border: 6px solid transparent;
     border-right: 0;
     border-left: 9px solid currentColor;
+  }
+}
+
+
+/* MOBILE RECENT STORIES — same film date stamp as Photography. */
+@font-face {
+  font-family: "FilmDate Segments";
+  src: url("../fonts/FilmDateSegments.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@media (max-width: 650px) {
+  #recent-stories .card .date {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--mobile-story-image-height) - 8px);
+    right: 8px;
+    left: auto;
+    transform: translateY(-100%);
+    max-width: calc(100% - 16px);
+    font-family: "FilmDate Segments", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    word-spacing: -1.4px;
+    text-align: right;
+    text-transform: uppercase;
+    color: #f2b17c;
+    text-shadow:
+      0 0 1px rgba(255, 150, 70, 0.35),
+      0 0 2px rgba(22, 13, 7, 0.95),
+      0 1px 2px rgba(22, 13, 7, 0.9),
+      1px 0 1px rgba(22, 13, 7, 0.75),
+      -1px 0 1px rgba(22, 13, 7, 0.75);
+    pointer-events: none;
+  }
+
+  /* Soft local contrast, without a hard label box or altering the photograph. */
+  #recent-stories .card .date::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3px -6px;
+    background: radial-gradient(ellipse at center,
+      rgba(20, 13, 8, 0.46) 0%,
+      rgba(20, 13, 8, 0.28) 58%,
+      transparent 100%);
+    pointer-events: none;
+  }
+
+  /* 날짜를 썸네일로 옮겼으므로 제목 위의 중복 여백 제거. */
+  #recent-stories .card h3 {
+    margin-top: 0;
+  }
+}
+
+
+/* DESKTOP RECENT STORIES — film date on the image and a taller thumbnail. */
+@media (min-width: 951px) {
+  #recent-stories .card {
+    position: relative;
+    --desktop-story-image-height: 296px;
+  }
+
+  #recent-stories .card-image-real,
+  #recent-stories .card-video-frame,
+  #recent-stories .card-placeholder {
+    height: var(--desktop-story-image-height);
+  }
+
+  #recent-stories .card .date {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--desktop-story-image-height) - 10px);
+    right: 10px;
+    left: auto;
+    transform: translateY(-100%);
+    max-width: calc(100% - 20px);
+    font-family: "FilmDate Segments", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    word-spacing: -1.4px;
+    text-align: right;
+    text-transform: uppercase;
+    color: #f2b17c;
+    text-shadow:
+      0 0 1px rgba(255, 150, 70, 0.35),
+      0 0 2px rgba(22, 13, 7, 0.95),
+      0 1px 2px rgba(22, 13, 7, 0.9),
+      1px 0 1px rgba(22, 13, 7, 0.75),
+      -1px 0 1px rgba(22, 13, 7, 0.75);
+    pointer-events: none;
+  }
+
+  #recent-stories .card .date::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3px -6px;
+    background: radial-gradient(ellipse at center,
+      rgba(20, 13, 8, 0.46) 0%,
+      rgba(20, 13, 8, 0.28) 58%,
+      transparent 100%);
+    pointer-events: none;
+  }
+
+  /* 날짜를 이미지 안으로 이동한 만큼 본문은 제목부터 시작합니다. */
+  #recent-stories .card h3 {
+    margin-top: 0;
   }
 }

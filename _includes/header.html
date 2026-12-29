@@ -43,6 +43,18 @@
             Photography
           </a>
         </div>
+        <div class="menu-item">
+          <a
+            href="{{ '/moments.html' | relative_url }}"
+            {% if page.url == "/moments.html"
+              or page.category == "moments"
+            %}
+              class="active"
+            {% endif %}
+          >
+            Moments
+          </a>
+        </div>
         <div class="menu-item activity-menu">
           <a
             class="activity-link{% if page.url == '/activity.html'
@@ -93,18 +105,6 @@
               Summary
             </a>
           </div>
-        </div>
-        <div class="menu-item">
-          <a
-            href="{{ '/moments.html' | relative_url }}"
-            {% if page.url == "/moments.html"
-              or page.category == "moments"
-            %}
-              class="active"
-            {% endif %}
-          >
-            Moments
-          </a>
         </div>
         <div class="menu-item reflections-menu">
           <a
