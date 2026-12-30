@@ -1,7 +1,5 @@
 /* ABOUT */
 
-/* ABOUT */
-
 .about {
   max-width: var(--page-header-width);
   margin: var(--page-header-margin) auto 0;
@@ -13,23 +11,7 @@
   text-align: var(--page-header-align);
 }
 
-.about-header h1 {
-  color: var(--text-title-color);
-  margin: 0 0 var(--page-title-bottom-margin);
-
-  /* common.css의 기본 폰트(Pretendard) 사용 */
-  font-family: inherit;
-  font-size: var(--page-title-size);
-  font-weight: var(--page-title-weight);
-  line-height: var(--page-title-line-height);
-}
-
 .about-label {
-  max-width: var(--page-intro-width);
-  margin: 0 auto;
-  color: var(--page-intro-color);
-  font-size: var(--page-intro-size);
-  line-height: var(--page-intro-line-height);
   letter-spacing: normal;
   text-transform: none;
 }
@@ -282,7 +264,6 @@ footer {
   .category-grid {
     grid-template-columns: 1fr;
   }
-
 
 
 }

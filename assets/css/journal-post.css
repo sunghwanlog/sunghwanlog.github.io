@@ -23,10 +23,6 @@
   letter-spacing: 0.7px;
 }
 
-:where(.post-moment) .story p {
-  text-align: center;
-}
-
 :where(.post-reflection) .article-creator {
   color: inherit;
   font-size: inherit;

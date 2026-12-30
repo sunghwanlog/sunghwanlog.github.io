@@ -182,7 +182,7 @@
   gap: var(--post-list-column-gap);
 
   /* 개별 게시물 행의 상하 내부 여백 */
-  padding: var(--post-list-row-padding) 0;
+  padding: 0;
 
   /* 개별 게시물 행의 하단 구분선 */
   border-bottom:
@@ -218,18 +218,26 @@
   /* 링크의 기본 밑줄 제거 */
   text-decoration: none;
 
-  /* 게시물 제목을 한 줄로 표시 */
-  white-space: nowrap;
-
-  /* 제목이 길면 영역 밖의 텍스트 숨김 */
-  overflow: hidden;
-
-  /* 숨겨진 제목의 끝에 말줄임표 표시 */
-  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--post-list-column-gap);
+  width: 100%;
+  padding: var(--post-list-row-padding) 0;
+  white-space: normal;
+  cursor: pointer;
 
   /* 색상 변화를 부드럽게 전환 */
   transition: color 0.15s ease;
 
+}
+
+.post-list-title-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 게시물 제목에 마우스를 올렸을 때 */
@@ -269,22 +277,12 @@
   /* 게시물 날짜 줄 높이 */
   line-height: var(--post-list-line-height);
 
-  /* 모든 날짜 숫자의 폭을 통일하여 연·월·일의 위치를 맞춤 */
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1;
-
   /* 날짜를 오른쪽 정렬 */
   text-align: right;
 
   /* 날짜가 여러 줄로 나뉘지 않도록 설정 */
   white-space: nowrap;
 
-}
-
-/* 현재 날짜도 동일한 글꼴 굵기로 폭을 유지하고, 글자 폭을 바꾸지 않는 강조 효과 적용 */
-.post-list-item.is-current .post-list-date {
-  font-weight: 400;
-  text-shadow: 0.22px 0 currentColor, -0.22px 0 currentColor;
 }
 
 /* POST LIST FOOTER */
@@ -461,6 +459,10 @@
   }
 
   .post-list-title {
+    align-items: flex-start;
+  }
+
+  .post-list-title-text {
     white-space: normal;
 
     /* PC의 말줄임표 설정 해제 */

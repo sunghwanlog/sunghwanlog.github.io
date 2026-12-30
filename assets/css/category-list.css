@@ -1,40 +1,5 @@
 /* activity moments reflections daily thoughts 공통 스타일 및 개별 예외 */
 
-.activity-header,
-.moments-header,
-.reflections-header,
-.daily-header,
-.thoughts-header {
-  max-width: var(--page-header-width);
-  margin: var(--page-header-margin) auto 0;
-  text-align: var(--page-header-align);
-}
-
-.activity-header h1,
-.moments-header h1,
-.reflections-header h1,
-.daily-header h1,
-.thoughts-header h1 {
-  color: var(--text-title-color, #222);
-  font-family: inherit;
-  font-size: var(--page-title-size);
-  font-weight: var(--page-title-weight);
-  line-height: var(--page-title-line-height);
-  margin: 0 0 var(--page-title-bottom-margin);
-}
-
-.activity-intro,
-.moments-intro,
-.reflections-intro,
-.daily-intro,
-.thoughts-intro {
-  max-width: var(--page-intro-width);
-  margin: 0 auto;
-  color: var(--page-intro-color);
-  font-size: var(--page-intro-size);
-  line-height: var(--page-intro-line-height);
-}
-
 .activity-list,
 .moments-list,
 .reflections-list,
@@ -53,26 +18,8 @@
   text-decoration: none;
 }
 
-.activity-post {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) 240px;
-  gap: 30px;
-  align-items: center;
-  padding: 32px 0;
-  border-top: 1px solid #eeeeee;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.moment-post {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr) 240px;
-  gap: 30px;
-  align-items: center;
-  padding: 34px 0;
-  border-top: 1px solid #eeeeee;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
+.activity-post,
+.moment-post,
 .reflection-post {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr) 240px;
@@ -80,8 +27,11 @@
   align-items: center;
   padding: 32px 0;
   border-top: 1px solid #eeeeee;
-  transition: transform 0.2s;
+  transition: transform 0.2s, opacity 0.2s;
 }
+
+.moment-post { padding: 34px 0; }
+.reflection-post { transition: transform 0.2s; }
 
 .daily-post {
   display: grid;
@@ -536,7 +486,10 @@
 
 .activity-post.is-summary .activity-image {
   background: #ffffff;
-  border-radius: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  /* A crisp, subtle outline makes white report covers visible on white pages. */
+  box-shadow: 0 0 0 1px #e3e3e3;
 }
 
 .activity-post.is-summary .activity-image img {
@@ -695,5 +648,184 @@ footer { margin-top: 90px; }
   /* Three monthly running metrics fit together; four metrics stay in a 2-by-2 grid. */
   .activity-stats:has(> .activity-stat:nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* PC CATEGORY LIST — stronger post titles and slightly larger descriptions. */
+@media (min-width: 650.01px) {
+  :is(.activity-content, .moment-content, .reflection-content, .daily-content, .thought-content) h2 {
+    font-weight: 650;
+  }
+
+  :is(.activity-description, .moment-description, .reflection-description, .daily-description, .thought-description) {
+    font-size: calc(var(--list-description-size) + 1px);
+    font-weight: 400;
+  }
+
+  .activity-post .activity-stat-value {
+    font-weight: 600;
+  }
+
+  .activity-post .activity-stat-label {
+    font-weight: 500;
+  }
+}
+
+
+/* CATEGORY THUMBNAILS — metadata within real photo and video previews. */
+:is(.activity-image, .moment-image, .reflection-image):has(> .category-image-subtitle) {
+  position: relative;
+  overflow: hidden;
+}
+
+.category-image-subtitle {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 16px 7px 6px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, .68));
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.category-image-subtitle :is(.activity-location, .moment-location, .reflection-meta) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .35px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+}
+
+.category-image-subtitle .reflection-meta {
+  justify-content: center;
+  display: block;
+}
+
+.category-image-subtitle .reflection-dot {
+  color: inherit;
+}
+
+@media (max-width: 650px) {
+  .category-image-subtitle {
+    padding: 18px 9px 7px;
+  }
+
+}
+
+
+/* Do not show metadata on a text-only media placeholder. */
+:is(.activity-image, .moment-image, .reflection-image):not(:has(img, video)) > .category-image-subtitle {
+  display: none;
+}
+
+/* CATEGORY DATE GROUP — tighter spacing and a consistent visual hierarchy. */
+#category-results :is(.activity-date, .moment-date, .reflection-date, .daily-date, .thought-date) {
+  justify-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  align-self: start;
+  padding-top: 4px;
+}
+
+#category-results :is(.activity-day, .moment-day, .reflection-day, .daily-day, .thought-day) {
+  font-size: 26px;
+  line-height: 1.2 !important;
+  color: #666;
+}
+
+#category-results :is(.activity-month, .moment-month, .reflection-month, .daily-month, .thought-month,
+                     .date-month, .date-year) {
+  line-height: 1.2 !important;
+}
+
+#category-results :is(.activity-month, .moment-month, .reflection-month, .daily-month, .thought-month) {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+#category-results :is(.activity-content, .moment-content, .reflection-content, .daily-content, .thought-content) {
+  align-self: start;
+  padding-top: 0;
+}
+
+@media (min-width: 900.01px) {
+  #category-results :is(.activity-post, .moment-post, .reflection-post) {
+    grid-template-columns: 76px minmax(0, 1fr) 240px;
+    column-gap: 22px;
+  }
+
+  #category-results :is(.daily-post, .thought-post) {
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 22px;
+  }
+}
+
+@media (min-width: 650.01px) and (max-width: 900px) {
+  #category-results :is(.activity-post, .moment-post, .reflection-post) {
+    grid-template-columns: 66px minmax(0, 1fr) 190px;
+    column-gap: 18px;
+  }
+
+  #category-results :is(.daily-post, .thought-post) {
+    grid-template-columns: 66px minmax(0, 1fr);
+    column-gap: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  #category-results :is(.activity-post, .moment-post, .reflection-post, .daily-post, .thought-post) {
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  #category-results :is(.activity-date, .moment-date, .reflection-date, .daily-date, .thought-date) {
+    padding-top: 3px;
+  }
+
+  #category-results :is(.activity-day, .moment-day, .reflection-day, .daily-day, .thought-day) {
+    font-size: 23px;
+  }
+
+  #category-results :is(.activity-month, .moment-month, .reflection-month, .daily-month, .thought-month) {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+}
+
+
+/* MOBILE RUNNING THUMBNAIL CROP */
+@media (max-width: 650px) {
+  /* Move the visible source area upward without changing the thumbnail dimensions.
+     The first-frame image and any video fallback use the same framing. */
+  .activity-post.is-running:not(.is-summary) .activity-image :is(img, video, .activity-preview-video) {
+    object-position: center 42%;
+  }
+}
+
+
+/* MOMENTS AND REFLECTIONS - keep mobile photographs at a consistent 3:2 thumbnail size. */
+@media (max-width: 650px) {
+  :is(.moment-image, .reflection-image) {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+  }
+
+  :is(.moment-image, .reflection-image) img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
   }
 }

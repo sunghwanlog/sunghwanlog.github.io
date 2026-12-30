@@ -400,10 +400,6 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
 
 /* MOBILE HEADER — compact logo and menu button */
 @media (max-width: 650px) {
-  /* 공통 페이지 대제목: 모바일에서만 38px → 36px.
-     common.css의 기존 본문 및 인용문 설정을 보존합니다. */
-  :root { --page-title-size: 36px; }
-
   .site-header {
     padding: 11px 0;
   }
@@ -474,27 +470,4 @@ header .menu .reflections-menu:focus-within .reflections-dropdown {
   }
 
   .site-header.menu-ready { --menu-top: 63px; }
-}
-
-
-/* MOBILE CATEGORY IMAGES — consistent with the 14px Home card radius.
-   Does not affect media within individual articles. */
-@media (max-width: 650px) {
-  :root { --mobile-category-card-radius: 14px; }
-
-  main.container .about .profile-image img {
-    border-radius: var(--mobile-category-card-radius);
-  }
-
-  main.container :is(.activity-post, .moment-post, .reflection-post) :is(
-    .activity-image, .moment-image, .reflection-image,
-    .activity-image-empty, .moment-image-empty, .reflection-image-empty
-  ) {
-    border-radius: var(--mobile-category-card-radius);
-  }
-
-  main.container .activity-post.is-summary .activity-image,
-  main.container .activity-post .activity-image.is-video .activity-preview-video {
-    border-radius: var(--mobile-category-card-radius);
-  }
 }

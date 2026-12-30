@@ -13,6 +13,7 @@ html, body, body :not(:where(svg, svg *, img, video, canvas, iframe, audio)) {
   --post-width: 760px;           /* 사진, 영상, 본문 최대 너비 */
   --post-font-size: 19.5px;     /* PC 본문 */
   --post-mobile-size: 16.5px;    /* 모바일 본문 */
+  --post-prose-width: 98%;       /* 사진/영상 기준 일반 본문 너비 */
   --post-align: justify;        /* 양쪽 정렬. 왼쪽 정렬은 left */
   --post-radius: 0px;           /* 사진과 영상의 모서리 */
   --post-credit-size: 15px;     /* 출처 글자 크기 */
@@ -24,6 +25,7 @@ html, body, body :not(:where(svg, svg *, img, video, canvas, iframe, audio)) {
 @media (max-width: 650px) {
   .article {
     --post-text-size: var(--post-mobile-size);
+    --post-credit-top: 14px;
   }
 }
 
@@ -238,7 +240,7 @@ footer {
     /* MOBILE PAGE TITLE */
 
     /* 모바일 페이지 대제목 글씨 크기 — 공통 행간 적용 */
-    --page-title-size: 38px;
+    --page-title-size: 36px;
 
     /* MOBILE PAGE LIST */
     --page-list-margin: 45px;
@@ -408,15 +410,34 @@ body:has(article.article) footer {
 
 .article:not(.summary-post) > .story {
   font-size: var(--post-text-size);
-  text-align: start;
+  text-align: var(--post-align);
+  word-break: normal;
   overflow-wrap: anywhere;
 }
 
 /* 일반 문단의 마지막 줄과 수동 줄바꿈은 늘리지 않습니다. */
-.article:not(.summary-post) > .story > p:where(:not(.image-source, .caption, .report-links, :has(img))) {
+.article:not(.summary-post) > .story > p:where(:not(.image-source, .caption, .report-links)) {
   text-align: var(--post-align);
   text-align-last: auto;
   text-justify: auto;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Body text is slightly inset from the full-width photo/video area. */
+.article:not(.summary-post) > .story > :is(p, blockquote, ul, ol, h2, h3, h4, h5, h6):where(:not(.image-source, .caption, .report-links, .report-figure, :has(img, video, iframe))) {
+  box-sizing: border-box;
+  width: var(--post-prose-width);
+  max-width: var(--post-prose-width);
+  margin-inline: auto;
+}
+
+/* Markdown prose in a paragraph that also contains a full-width photo/video. */
+.article:not(.summary-post) > .story .post-image-prose {
+  display: block;
+  box-sizing: border-box;
+  width: var(--post-prose-width);
+  margin-inline: auto;
 }
 
 /* 본문 이미지 */
@@ -437,7 +458,6 @@ body:has(article.article) footer {
   transform: none;
 }
 
-.article:not(.summary-post) > .story > p:has(img),
 .article:not(.summary-post) > .story > p.caption {
   text-align: center;
 }
@@ -474,142 +494,157 @@ body:has(article.article) footer {
 
 /* Summary의 그래프, 목차, 지표, 주석과 PDF 링크는 전용 서식을 유지합니다. */
 .article.summary-post > .story > p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
-  width: min(100%, var(--post-width));
-  max-width: 100%;
+  width: min(var(--post-prose-width), calc(var(--post-width) * 0.98));
+  max-width: var(--post-prose-width);
   margin-inline: auto;
   font-size: var(--post-text-size);
   text-align: var(--post-align);
   text-align-last: auto;
+  word-break: normal;
   overflow-wrap: anywhere;
 }
 
 
-/* MOBILE POST TYPOGRAPHY — all article categories
-   일반 본문, 인용문, 소제목, 본문 이미지 및 출처는 이곳의 값으로 통일합니다.
-   Summary 보고서 지표/목차/그래프 등 전용 요소는 기존 설정을 유지합니다. */
+/* MOBILE IMAGE CREDITS - slight separation from the source image. */
 @media (max-width: 650px) {
-  .article {
-    --post-mobile-size: 16.5px;             /* 일반 본문 */
-    --story-font-weight: 400;
-    --story-paragraph-gap: 1em;             /* 문단 사이 */
-    --story-quote-font-size: 17px;          /* 인용문 */
-    --story-quote-font-weight: 500;
-    --story-quote-margin: 24px;
-    --story-quote-padding-left: 16px;
-    --post-credit-size: 12.5px;             /* 사진 출처 및 캡션 */
-    --post-credit-bottom: 28px;
-    --mobile-story-top: 40px;
-    --mobile-story-image-gap: 28px;
-    --mobile-story-h2-size: 23px;
-    --mobile-story-h3-size: 20px;
-    --mobile-story-h4-size: 18px;
+  /* Markdown image and source text may be in the same paragraph. */
+  .article:not(.summary-post) > .story p.image-source img:last-of-type {
+    margin-bottom: 11px;
   }
 
-  /* Loaded before category styles; scope to post pages to keep the common
-     typography authoritative without overriding author-written inline styles. */
-  body[class^="post-"] article.article > .story {
-    font-family: inherit;
-    font-size: var(--post-text-size);
-    font-weight: var(--story-font-weight);
-    margin-top: var(--mobile-story-top);
-    overflow-wrap: anywhere;
+  /* Also handle separate image and credit paragraphs without altering their text. */
+  .article:not(.summary-post) > .story > :is(img, p:has(img), figure:has(img)) + p.image-source:not(:has(img)) {
+    padding-top: 11px;
+  }
+}
+
+
+/* OPTIONAL POST ALIGNMENT - Kramdown classes.
+   Use only {: .center-100 } for centered prose. */
+.article > .story > p.center-100:not(:is(.image-source, .caption, .report-links)),
+.article > .story > blockquote.center-100 {
+  text-align: center;
+  text-align-last: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+
+.article > .story > :is(p, blockquote).center-100:not(:has(img, video, iframe)) {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Center text inside a marked blockquote as well, including its last line. */
+.article > .story > blockquote.center-100 p {
+  text-align: center;
+  text-align-last: center;
+}
+
+/* POST IMAGE-TO-PROSE SPACING - 85% of the common paragraph gap.
+   Inline text nodes cannot be matched by CSS selectors; the small post script
+   identifies whether the prose belongs to the image paragraph or the next one. */
+.article:not(.summary-post) > .story > p img.post-image-followed-by-prose {
+  margin-bottom: calc(var(--story-paragraph-gap) * 0.85);
+}
+
+.article:not(.summary-post) > .story > p.post-image-before-prose,
+.article:not(.summary-post) > .story > img:has(+ p:not(.image-source, .caption, .report-links, :has(img))) {
+  margin-bottom: calc(var(--story-paragraph-gap) * 0.85);
+}
+
+.article:not(.summary-post) > .story > p.post-image-before-prose img.post-image-last {
+  margin-bottom: 0;
+}
+
+/* Keep the explicit center classes consistent even if JavaScript is disabled. */
+.article:not(.summary-post) > .story > :is(img, p:has(img)):has(+ p.center-100) {
+  margin-bottom: calc(var(--story-paragraph-gap) * 0.85);
+}
+
+.article:not(.summary-post) > .story > p:has(img):has(+ p.center-100) img:last-of-type:not(.post-image-followed-by-prose) {
+  margin-bottom: 0;
+}
+
+
+/* Text runs sharing a Markdown paragraph with media use the same width. */
+.article:not(.summary-post) > .story > p.center-100 .post-image-prose {
+  width: 100%;
+}
+
+
+/* Shared page headings: About, Photography and category lists. */
+:is(.page-header, .activity-header, .moments-header, .reflections-header, .daily-header, .thoughts-header) {
+  max-width: var(--page-header-width);
+  margin: var(--page-header-margin) auto 0;
+  text-align: var(--page-header-align);
+}
+
+:is(.page-header, .about-header, .activity-header, .moments-header, .reflections-header, .daily-header, .thoughts-header) h1 {
+  margin: 0 0 var(--page-title-bottom-margin);
+  color: var(--text-title-color, #222);
+  font-family: inherit;
+  font-size: var(--page-title-size);
+  font-weight: var(--page-title-weight);
+  line-height: var(--page-title-line-height);
+}
+
+.page-header p,
+.about-label,
+.activity-intro,
+.moments-intro,
+.reflections-intro,
+.daily-intro,
+.thoughts-intro {
+  max-width: var(--page-intro-width);
+  margin: 0 auto;
+  color: var(--page-intro-color);
+  font-size: var(--page-intro-size);
+  line-height: var(--page-intro-line-height);
+}
+
+
+/* MOBILE CATEGORY IMAGES — consistent with the 14px Home card radius.
+   Does not affect media within individual articles. */
+@media (max-width: 650px) {
+  :root { --mobile-category-card-radius: 14px; }
+
+  main.container .about .profile-image img {
+    border-radius: var(--mobile-category-card-radius);
   }
 
-  /* 사진 바로 아래의 출처는 기존처럼 좁은 간격으로 배치. */
-  body[class^="post-"] article.article > :is(.moment-hero, .reflection-image, .daily-image, .main-photo, .photo-gallery, .activity-hero) + .story:has(> .image-source:first-child) {
-    margin-top: var(--post-credit-top);
+  main.container :is(.activity-post, .moment-post, .reflection-post) :is(
+    .activity-image, .moment-image, .reflection-image,
+    .activity-image-empty, .moment-image-empty, .reflection-image-empty
+  ) {
+    border-radius: var(--mobile-category-card-radius);
   }
 
-  body[class^="post-"] article.article > .story p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
-    font-size: inherit;
-    margin-block: 0 var(--story-paragraph-gap);
+  main.container .activity-post.is-summary .activity-image,
+  main.container .activity-post .activity-image.is-video .activity-preview-video {
+    border-radius: var(--mobile-category-card-radius);
   }
+}
 
-  /* Summary의 일반 문단도 동일한 본문 글자 크기와 문단 간격을 사용합니다. */
-  body[class^="post-"] article.article.summary-post > .story > p:where(:not(.report-period, .report-toc-label, .report-note, .report-figure, .report-links, .image-source, .caption, :has(img))) {
-    font-size: var(--post-text-size);
-    margin-block: 0 var(--story-paragraph-gap);
-  }
+@font-face {
+  font-family: "FilmDate Segments";
+  src: url("../fonts/FilmDateSegments.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-  body[class^="post-"] article.article > .story blockquote {
-    font-family: inherit;
-    font-size: var(--story-quote-font-size);
-    font-weight: var(--story-quote-font-weight);
-    margin-block: var(--story-quote-margin);
-    padding-left: var(--story-quote-padding-left);
-    border-left: var(--story-quote-border);
-    color: var(--text-description-color, #666);
-  }
-
-  body[class^="post-"] article.article > .story blockquote p {
-    font-size: inherit;
-    font-weight: inherit;
-    margin: 0;
-  }
-
-  body[class^="post-"] article.article > .story blockquote p + p {
-    margin-top: var(--story-paragraph-gap);
-  }
-
-  /* 일반 소제목의 크기, 굵기, 상하 간격을 같은 기준으로 사용합니다.
-     Summary의 단계별 좌우 들여쓰기는 건드리지 않습니다. */
-  body[class^="post-"] article.article > .story h2 {
-    font-size: var(--mobile-story-h2-size);
-    font-family: inherit;
-    color: var(--text-title-color, #222);
-    font-weight: 600;
-    margin-block: 42px 12px;
-  }
-
-  body[class^="post-"] article.article > .story h3 {
-    font-size: var(--mobile-story-h3-size);
-    font-family: inherit;
-    color: var(--text-title-color, #222);
-    font-weight: 500;
-    margin-block: 28px 10px;
-  }
-
-  body[class^="post-"] article.article > .story h4 {
-    font-size: var(--mobile-story-h4-size);
-    font-family: inherit;
-    color: var(--text-title-color, #222);
-    font-weight: 500;
-    margin-block: 24px 10px;
-  }
-
-  /* 본문에서 사용하는 일반 강조는 카테고리에 따라 작아지지 않게 합니다. */
-  body[class^="post-"] article.article > .story em {
-    font-size: inherit;
-    color: inherit;
-  }
-
-  body[class^="post-"] article.article:not(.summary-post) > .story > :is(p:has(img), img) {
-    margin-block: var(--mobile-story-image-gap);
-    margin-inline: auto;
-    max-width: 100%;
-  }
-
-  body[class^="post-"] article.article:not(.summary-post) > .story > p:has(img) img {
-    margin-block: 0;
-  }
-
-  body[class^="post-"] article.article > .story :is(p.image-source, p.caption) {
-    text-align: center;
-    color: var(--text-meta-color, #888);
-    font-size: var(--post-credit-size);
-    font-weight: 400;
-    margin-block: 0 var(--post-credit-bottom);
-  }
-
-  body[class^="post-"] article.article > .story :is(ul, ol):not(.report-metrics, .report-toc) {
-    font-size: inherit;
-    margin-block: 0 var(--story-paragraph-gap);
-    padding-inline-start: 1.5em;
-  }
-
-  body[class^="post-"] article.article > .story a:where(:not(.report-toc a, .report-links a, .report-figure a)) {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+/* Film date stamp palette shared by Home and Photography. */
+:root {
+  --film-date-ink: #f2b17c;
+  --film-date-shadow: 0 0 1px rgba(255, 150, 70, 0.35),
+      0 0 2px rgba(22, 13, 7, 0.95),
+      0 1px 2px rgba(22, 13, 7, 0.9),
+      1px 0 1px rgba(22, 13, 7, 0.75),
+      -1px 0 1px rgba(22, 13, 7, 0.75);
+  --film-date-contrast: radial-gradient(ellipse at center,
+      rgba(20, 13, 8, 0.46) 0%,
+      rgba(20, 13, 8, 0.28) 58%,
+      transparent 100%);
 }

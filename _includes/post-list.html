@@ -39,20 +39,20 @@
           data-post-type="{{ list_post.type | default: '' | escape }}"
         >
           <a
-            class="post-list-title"
+            class="post-list-title post-list-row-link"
             href="{{ list_post.url | relative_url }}"
             {% if is_current_post %}
               aria-current="page"
             {% endif %}
           >
-            {{ list_post.title | escape }}
+            <span class="post-list-title-text">{{ list_post.title | escape }}</span>
+            <time
+              class="post-list-date"
+              datetime="{{ list_post.date | date: '%Y-%m-%d' }}"
+            >
+              {{ list_post.date | date: "%Y. %m. %d." }}
+            </time>
           </a>
-          <time
-            class="post-list-date"
-            datetime="{{ list_post.date | date: '%Y-%m-%d' }}"
-          >
-            {{ list_post.date | date: "%Y. %m. %d." }}
-          </time>
         </li>
       {% endfor %}
     </ul>

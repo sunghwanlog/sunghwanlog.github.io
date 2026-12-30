@@ -34,6 +34,49 @@
       {% assign kind = post.type | downcase %}
       {% assign summary = false %}
       {% if kind == 'summary' or post.layout == 'summary' %}{% assign summary = true %}{% endif %}
+      {% assign image = '' %}
+      {% assign video = '' %}
+      {% if page.show_thumbnail != false %}
+        {% assign image = post.image | default: '' | strip %}
+        {% if group == 'activity' and image == '' %}
+          {% assign video = post.gps_video | default: '' | strip %}
+          {% assign image = post.gps_image | default: '' | strip %}
+        {% endif %}
+      {% endif %}
+      {% capture category_meta %}
+          {% case group %}
+          {% when 'activity' %}
+            {% if summary %}
+              {% if page.key == 'summary' and post.location and post.location != "" %}<div class="activity-location">{{ post.location }}</div>{% endif %}
+              <div class="activity-location">SUMMARY{% if post.report_type and post.report_type != "" %} · {{ post.report_type }}{% endif %}</div>
+            {% elsif page.key == 'activity' %}
+              <div class="activity-location">{{ post.type }}{% if post.location and post.location != "" %} · {{ post.location }}{% endif %}</div>
+            {% elsif post.location and post.location != "" %}
+              <div class="activity-location">{{ post.location }}</div>
+            {% endif %}
+          {% when 'reflections' %}
+            {% assign meta_type = post.type | default: '' | strip %}
+            {% assign meta_creator = post.creator | default: '' | strip %}
+            {% if meta_type != '' or meta_creator != '' %}
+              <div class="reflection-meta">
+                {% if meta_type != '' %}<span>{{ meta_type | escape }}</span>{% endif %}
+                {% if meta_creator != '' %}
+                  {% if meta_type != '' %}<span class="reflection-dot"> · </span>{% endif %}
+                  <span>{{ meta_creator | escape }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% when 'moments' %}
+            {% if post.location and post.location != "" %}<div class="moment-location">{{ post.location }}</div>{% endif %}
+          {% endcase %}
+      {% endcapture %}
+      {% assign category_meta = category_meta | strip %}
+      {% assign overlay_meta = false %}
+      {% if category_meta != '' %}
+        {% if image != '' or video != '' %}
+          {% assign overlay_meta = true %}
+        {% endif %}
+      {% endif %}
       {% assign link = post.url | relative_url %}
       {% if group == 'activity' or group == 'reflections' %}
         {% assign link = link | append: '?from=' | append: page.key %}
@@ -50,27 +93,6 @@
           <span class="{{ card }}-month"><span class="date-month">{{ post.date | date: "%b" }}</span> <span class="date-year">{{ post.date | date: "%Y" }}</span></span>
         </div>
         <div class="{{ card }}-content">
-          {% case group %}
-          {% when 'activity' %}
-            {% if summary %}
-              {% if page.key == 'summary' and post.location and post.location != "" %}<div class="activity-location">{{ post.location }}</div>{% endif %}
-              <div class="activity-location">SUMMARY{% if post.report_type and post.report_type != "" %} · {{ post.report_type }}{% endif %}</div>
-            {% elsif page.key == 'activity' %}
-              <div class="activity-location">{{ post.type }}{% if post.location and post.location != "" %} · {{ post.location }}{% endif %}</div>
-            {% elsif post.location and post.location != "" %}
-              <div class="activity-location">{{ post.location }}</div>
-            {% endif %}
-          {% when 'reflections' %}
-            <div class="reflection-meta">
-              {% if post.type and post.type != "" %}<span>{{ post.type }}</span>{% endif %}
-              {% if post.creator and post.creator != "" %}
-                {% if post.type and post.type != "" %}<span class="reflection-dot"> · </span>{% endif %}
-                <span>{{ post.creator }}</span>
-              {% endif %}
-            </div>
-          {% when 'moments' %}
-            {% if post.location and post.location != "" %}<div class="moment-location">{{ post.location }}</div>{% endif %}
-          {% endcase %}
           {% if group == 'daily' %}<a href="{{ link }}">{% endif %}
           <h2{% if group == 'activity' %} class="activity-title"{% endif %}>{{ post.title | escape }}</h2>
           {% if group == 'daily' %}</a>{% endif %}
@@ -105,19 +127,15 @@
         </div>
 
         {% if page.show_thumbnail != false %}
-          {% assign image = post.image | default: '' | strip %}
-          {% assign video = '' %}
-          {% if group == 'activity' and image == '' %}
-            {% assign video = post.gps_video | default: '' | strip %}
-            {% assign image = post.gps_image | default: '' | strip %}
-          {% endif %}
           {% if video != '' %}
             <div class="activity-image is-video">
               {% include first-frame.html video=video title=post.title css="activity-preview-video" fallback=image %}
+              {% if overlay_meta %}<div class="category-image-subtitle">{{ category_meta }}</div>{% endif %}
             </div>
           {% elsif image != '' %}
             <div class="{{ card }}-image">
               <img loading="lazy" src="{{ image | relative_url | escape }}" alt="{{ post.title | escape }}">
+              {% if overlay_meta %}<div class="category-image-subtitle">{{ category_meta }}</div>{% endif %}
             </div>
           {% elsif group == 'activity' and post.pdf and post.pdf != "" %}
             <div class="activity-image">PDF REPORT</div>

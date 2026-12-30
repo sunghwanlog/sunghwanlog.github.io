@@ -1,32 +1,5 @@
 /* PHOTOGRAPHY */
 
-/* PAGE HEADER */
-
-.page-header {
-  max-width: var(--page-header-width);
-  margin: var(--page-header-margin) auto 0;
-  text-align: var(--page-header-align);
-}
-
-.page-header h1 {
-  margin: 0 0 var(--page-title-bottom-margin);
-  color: var(--text-title-color);
-
-  /* common.css의 기본 폰트(Pretendard) 사용 */
-  font-family: inherit;
-  font-size: var(--page-title-size);
-  font-weight: var(--page-title-weight);
-  line-height: var(--page-title-line-height);
-}
-
-.page-header p {
-  max-width: var(--page-intro-width);
-  margin: 0 auto;
-  color: var(--page-intro-color);
-  font-size: var(--page-intro-size);
-  line-height: var(--page-intro-line-height);
-}
-
 /* GALLERY */
 
 .gallery {
@@ -102,16 +75,18 @@
 .photo-content h2 {
   margin: 10px 0 8px;
   color: var(--text-title-color);
-  font-size: 21px;
-  font-weight: 500;
+  font-size: var(--list-title-size);
+  font-weight: var(--list-title-weight);
+  line-height: var(--list-title-line-height);
 }
 
 .photo-content p {
   /* 문단의 기본 외부 여백 제거 */
   margin: 0;
   color: var(--text-description-color);
-  line-height: 1.7;
+  line-height: var(--list-description-line-height);
   font-size: var(--list-description-size);
+  font-weight: 400;
 }
 
 /* FOOTER */
@@ -130,15 +105,33 @@ footer {
 
 }
 
-/* MOBILE */
+/* Common film stamp appearance at the two existing image-date breakpoints. */
+@media (max-width: 650px), (min-width: 901px) {
+  .photo-link .photo-card .photo-date {
+    position: absolute;
+    z-index: 1;
+    left: auto;
+    transform: translateY(-100%);
+    font-family: "FilmDate Segments", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    word-spacing: -1.4px;
+    text-align: right;
+    text-transform: uppercase;
+    color: var(--film-date-ink);
+    text-shadow: var(--film-date-shadow);
+    pointer-events: none;
+  }
 
-/* Original seven-segment font, used for the film date. */
-@font-face {
-  font-family: "FilmDate Segments";
-  src: url("../fonts/FilmDateSegments.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  .photo-link .photo-card .photo-date::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -3px -6px;
+    background: var(--film-date-contrast);
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 650px) {
@@ -152,10 +145,6 @@ footer {
     --mobile-photo-image-height: 260px;
   }
 
-  .photo-card {
-    border-radius: 14px; /* 홈 Recent Stories 카드와 통일 */
-  }
-
   .photo-card > img {
     height: var(--mobile-photo-image-height);
   }
@@ -166,52 +155,25 @@ footer {
   }
 
   .photo-link .photo-card .photo-date {
-    position: absolute;
-    z-index: 1;
     top: calc(var(--mobile-photo-image-height) + 1px - 8px);
     right: 9px;
-    left: auto;
-    transform: translateY(-100%);
     max-width: calc(100% - 18px);
-    font-family: "FilmDate Segments", ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
     font-size: 12.5px;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    word-spacing: -1.4px;
-    text-align: right;
-    text-transform: uppercase;
-    color: #f2b17c;
-    text-shadow:
-      0 0 1px rgba(255, 150, 70, 0.35),
-      0 0 2px rgba(22, 13, 7, 0.95),
-      0 1px 2px rgba(22, 13, 7, 0.9),
-      1px 0 1px rgba(22, 13, 7, 0.75),
-      -1px 0 1px rgba(22, 13, 7, 0.75);
-    pointer-events: none;
   }
 
-  /* Soft local contrast, without a hard label box or altering the photograph. */
-  .photo-link .photo-card .photo-date::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -3px -6px;
-    background: radial-gradient(ellipse at center,
-      rgba(20, 13, 8, 0.46) 0%,
-      rgba(20, 13, 8, 0.28) 58%,
-      transparent 100%);
-    pointer-events: none;
-  }
 
   /* 날짜를 분리했으므로 제목과 설명을 하나의 정보 그룹으로 묶습니다. */
   .photo-content h2 {
     margin: 0;
-    font-weight: 650; /* 모바일 공통 카테고리 제목과 통일 */
+    font-size: 21px;
+    font-weight: 650;
+    color: #222;
   }
 
   #category-results .photo-content p {
-    font-size: 17px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #555;
   }
 
 }
@@ -228,46 +190,29 @@ footer {
   }
 
   .photo-link .photo-card .photo-date {
-    position: absolute;
-    z-index: 1;
     top: calc(var(--desktop-photo-image-height) - 10px);
     right: 10px;
-    left: auto;
-    transform: translateY(-100%);
     max-width: calc(100% - 20px);
-    font-family: "FilmDate Segments", ui-monospace, monospace;
-    font-variant-numeric: tabular-nums;
     font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-    word-spacing: -1.4px;
-    text-align: right;
-    text-transform: uppercase;
-    color: #f2b17c;
-    text-shadow:
-      0 0 1px rgba(255, 150, 70, 0.35),
-      0 0 2px rgba(22, 13, 7, 0.95),
-      0 1px 2px rgba(22, 13, 7, 0.9),
-      1px 0 1px rgba(22, 13, 7, 0.75),
-      -1px 0 1px rgba(22, 13, 7, 0.75);
-    pointer-events: none;
   }
 
-  /* Soft local contrast, without a hard label box or altering the photograph. */
-  .photo-link .photo-card .photo-date::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -3px -6px;
-    background: radial-gradient(ellipse at center,
-      rgba(20, 13, 8, 0.46) 0%,
-      rgba(20, 13, 8, 0.28) 58%,
-      transparent 100%);
-    pointer-events: none;
-  }
 
   /* 날짜가 차지하던 공간을 사진으로 이전하고 제목부터 표시합니다. */
   .photo-content h2 {
     margin-top: 0;
+  }
+}
+
+
+/* PC PHOTOGRAPHY — match the other category lists. */
+@media (min-width: 650.01px) {
+  .photo-content h2 {
+    font-weight: 650;
+    margin-bottom: 1px;
+  }
+
+  .photo-content p {
+    font-size: calc(var(--list-description-size) + 1px);
+    font-weight: 400;
   }
 }

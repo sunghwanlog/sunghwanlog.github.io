@@ -6,10 +6,11 @@
   <title>{{ page.title | escape }} | SH's Archive</title>
   {% assign sheets = 'common,header,' | append: include.sheet | append: ',post-list' %}
   {% if include.kind == 'summary' %}{% assign sheets = sheets | append: ',summary-post' %}{% endif %}
-  {% assign sheets = sheets | append: ',mobile-post-bounds' | split: ',' %}
+  {% assign sheets = sheets | split: ',' %}
   {% for sheet in sheets %}
     <link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endfor %}
+  <script defer src="{{ '/assets/js/post-image-spacing.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script defer src="{{ '/assets/js/post-list.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body class="post-{{ include.kind }}"{% if include.kind == 'summary' %} id="top"{% endif %}>
