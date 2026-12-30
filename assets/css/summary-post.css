@@ -148,7 +148,9 @@
 
 /* 05. 섹션 제목과 목차 이동 위치 */
 .summary-post .story > h2 {
-  margin-block: 64px 15px;
+  margin-block: 36px 15px;
+  padding-block-start: 27px;
+  border-top: 1px solid #b8b8b8;
   color: var(--text-title-color, #222);
   font-size: 27px;
   font-weight: 600;
@@ -226,40 +228,75 @@
 @media (max-width: 650px) {
   /* Mobile report only: give SVG charts and summary metrics more usable width. */
   body.post-summary main.container {
-    width: min(96vw, 100%);
+    width: 100%;
+  }
+
+  /* Preserve the standard mobile post-list width independently of the report. */
+  .article.summary-post > .post-list {
+    width: min(90vw, 100%);
   }
 
   .article.summary-post {
     --summary-text-inset: 1.5%;
-    --heading-start: var(--summary-text-inset);
+    --summary-overview-inset: 5%;
+    --heading-start: var(--summary-overview-inset);
     --heading-step: 8px;
   }
 
+  /* Keep the first-page metrics and contents comfortably inset. */
+  .summary-post .story > :is(.report-period, .report-metrics, .report-toc-label, .report-toc, .report-note) {
+    margin-inline: var(--summary-overview-inset);
+    max-width: calc(100% - 2 * var(--summary-overview-inset));
+  }
+
+  .summary-post .story > h2 {
+    max-width: calc(100% - 2 * var(--heading-start));
+  }
+
   .summary-post .story > h3 {
-    max-width: calc(100% - 2 * var(--summary-text-inset) - var(--heading-step));
+    max-width: calc(100% - 2 * var(--heading-start) - var(--heading-step));
   }
 
   .summary-post .story > h4 {
-    max-width: calc(100% - 2 * var(--summary-text-inset) - 2 * var(--heading-step));
+    max-width: calc(100% - 2 * var(--heading-start) - 2 * var(--heading-step));
   }
 
   .article.summary-post .story {
     margin-top: 28px;
   }
 
+  /* Match the Report Contents weight to the main section headings. */
+  .article.summary-post .story > p.report-toc-label {
+    font-size: 18px;
+  }
+
+  .article.summary-post .story > p.report-toc-label strong {
+    font-weight: 600;
+  }
+
   .summary-post .story > h2 {
-    font-size: 23px;
-    margin-block: 42px 12px;
+    font-size: 18px;
+    margin-block: 22px 12px;
+    padding-block-start: 19px;
   }
 
   .summary-post .story > h3 {
-    font-size: 20px;
+    font-size: 16px;
     margin-block: 28px 10px;
   }
 
   .summary-post .story > h4 {
-    font-size: 18px;
+    font-size: 15px;
     margin-block: 24px 10px;
+  }
+
+  /* Tighten adjacent heading levels without changing spacing after charts. */
+  .summary-post .story > h2 + h3 {
+    margin-block-start: 13px;
+  }
+
+  .summary-post .story > h3 + h4 {
+    margin-block-start: 12px;
   }
 
   .summary-post .story p.report-figure {
@@ -278,10 +315,6 @@
 
   .summary-post .report-metrics > li {
     padding-block: 11px 14px;
-  }
-
-  .summary-post .story > p.report-toc-label {
-    font-size: 19px;
   }
 
   .summary-post .story > p.report-note {

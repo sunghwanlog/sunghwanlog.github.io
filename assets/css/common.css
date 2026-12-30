@@ -26,6 +26,9 @@ html, body, body :not(:where(svg, svg *, img, video, canvas, iframe, audio)) {
   .article {
     --post-text-size: var(--post-mobile-size);
     --post-credit-top: 14px;
+    --story-quote-font-size: calc(var(--post-mobile-size) + 1px);
+    --story-quote-margin: 24px;
+    --story-quote-padding-left: 16px;
   }
 }
 
