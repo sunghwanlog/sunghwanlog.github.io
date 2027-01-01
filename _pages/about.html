@@ -44,10 +44,23 @@ permalink: /about.html
       </div>
     </div>
     <div class="profile-image">
-      <img
-        src="{{ '/images/about.jpg' | relative_url }}"
-        alt="Portrait of Sunghwan"
+      <video
+        autoplay
+        muted
+        playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        tabindex="-1"
+        preload="metadata"
+        poster="{{ '/images/about.jpg' | relative_url }}"
+        aria-label="About Sunghwan"
       >
+        <source src="{{ '/images/about.mp4' | relative_url }}" type="video/mp4">
+        <img
+          src="{{ '/images/about.jpg' | relative_url }}"
+          alt="Portrait of Sunghwan"
+        >
+      </video>
     </div>
     <div class="about-intro">
       <div class="about-short">
@@ -179,6 +192,12 @@ permalink: /about.html
 </main>
 <script>
 (() => {
+  const profileVideo = document.querySelector('.profile-image video');
+  if (profileVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    profileVideo.autoplay = false;
+    profileVideo.pause();
+  }
+
   const title = document.querySelector('.about-categories-header h2');
   const list = document.getElementById('about-category-list');
   const mobile = window.matchMedia('(max-width: 900px)');

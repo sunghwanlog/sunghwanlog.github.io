@@ -27,6 +27,7 @@ Thumbs.db
 # Fixed website images - GitHub Pages
 !/images/hero.jpg
 !/images/about.jpg
+!/images/about.mp4
 
 # R / RStudio
 .Rhistory

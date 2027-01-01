@@ -1,20 +1,16 @@
 ---
 layout: summary
-title: "2026 Running Report"
-date: 2026-12-23
+title: 2026 Running Report
+date: '2026-12-23'
 category: activity
 type: Summary
 report_type: Running
-
 cover: false
 image: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web/page-01.svg
-
 r2_pages: 13
 report_pdf: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web/2026_annual_running_report.pdf
-
 report_svg_dir: https://sunghwanlog-media.shppppark.workers.dev/pdfs/activity/running/2026_annual_running_report_web
-
-description: "26년 8월 - 11월 [ 27년 1월 업데이트 예정 ]"
+description: 26년 8월 - 12월
 ---
 
 <p class="report-links">
@@ -26,10 +22,10 @@ description: "26년 8월 - 11월 [ 27년 1월 업데이트 예정 ]"
 Analysis period: 2026.08.30 - 2026.11.30 \| Updated monthly
 {: .report-period}
 
-- Total Runs **53**
-- Total Distance **215.5 km**
-- Total Duration **27.9 h**
-- Weighted Pace **7:45 min/km**
+- Total Runs **73**
+- Total Distance **336.3 km**
+- Total Duration **41.6 h**
+- Weighted Pace **7:25 min/km**
 {: .report-metrics}
 
 **Report Contents**
